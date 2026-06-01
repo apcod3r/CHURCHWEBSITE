@@ -4,7 +4,7 @@ import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import AnimatedNumber from '../../components/ui/AnimatedNumber'
 import {
-  Tv, Radio, Phone, ArrowRight, Play,
+  ArrowRight, Play,
   Users, MapPin, Clock, ChevronDown, Sparkles
 } from 'lucide-react'
 import { mockNews, mockEvents, mockPrograms } from '../../data/mockData'
@@ -132,39 +132,6 @@ export default function Home() {
               {t('pages:home.heroSubtitle')}
             </motion.p>
 
-            {/* CTA Buttons */}
-            <motion.div
-              variants={fadeUpVariant} initial="hidden" animate="visible" custom={3}
-              className="flex flex-wrap gap-4"
-            >
-              <a
-                href="#live-tv"
-                className="btn-primary group"
-              >
-                <Tv size={18} />
-                <span>{t('cta.watchLiveTV')}</span>
-                <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-              </a>
-              <a href="#radio" className="btn-outline flex items-center gap-2">
-                <Radio size={18} />
-                <span>{t('cta.listenRadio')}</span>
-              </a>
-              <Link to="/mawasiliano" className="btn-ghost flex items-center gap-2">
-                <Phone size={18} />
-                <span>{t('cta.contactUs')}</span>
-              </Link>
-            </motion.div>
-
-            {/* Live badge */}
-            <motion.div
-              variants={fadeUpVariant} initial="hidden" animate="visible" custom={4}
-              className="mt-10"
-            >
-              <span className="badge-live">{t('common.liveNow')}</span>
-              <span className="text-sm ml-3" style={{ color: 'var(--color-muted)' }}>
-                Ibada inaendelea sasa hivi kwenye YouTube & Facebook
-              </span>
-            </motion.div>
           </div>
         </motion.div>
 
