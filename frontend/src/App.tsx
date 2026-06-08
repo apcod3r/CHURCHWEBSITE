@@ -4,6 +4,7 @@ import { Toaster } from 'react-hot-toast'
 // Layouts
 import MainLayout from './components/layout/MainLayout'
 import AdminLayout from './components/layout/AdminLayout'
+import ProtectedRoute from './components/layout/ProtectedRoute'
 
 // Public pages
 import Home from './pages/public/Home'
@@ -17,6 +18,7 @@ import Idara from './pages/public/Idara'
 import Mawasiliano from './pages/public/Mawasiliano'
 
 // Admin pages
+import AdminLogin from './pages/admin/Login'
 import Dashboard from './pages/admin/Dashboard'
 import ContentEditor from './pages/admin/ContentEditor'
 
@@ -53,7 +55,7 @@ export default function App() {
         }}
       />
       <Routes>
-        {/* Public routes */}
+        {/* ── Public routes ── */}
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />
           <Route path="/historia" element={<Historia />} />
@@ -70,21 +72,26 @@ export default function App() {
           <Route path="/mawasiliano" element={<Mawasiliano />} />
         </Route>
 
-        {/* Admin routes */}
-        <Route path="/admin" element={<AdminLayout />}>
-          <Route index element={<Dashboard />} />
-          <Route path="news" element={<ContentEditor type="news" />} />
-          <Route path="news/new" element={<ContentEditor type="news" />} />
-          <Route path="events" element={<ContentEditor type="events" />} />
-          <Route path="events/new" element={<ContentEditor type="events" />} />
-          <Route path="leaders" element={<ContentEditor type="leaders" />} />
-          <Route path="leaders/new" element={<ContentEditor type="leaders" />} />
-          <Route path="programs" element={<ContentEditor type="programs" />} />
-          <Route path="branches" element={<ContentEditor type="branches" />} />
-          <Route path="media" element={<ContentEditor type="media" />} />
-          <Route path="gallery" element={<ContentEditor type="gallery" />} />
-          <Route path="users" element={<ContentEditor type="users" />} />
-          <Route path="settings" element={<ContentEditor type="settings" />} />
+        {/* ── Admin login (public) ── */}
+        <Route path="/admin/login" element={<AdminLogin />} />
+
+        {/* ── Admin routes (protected) ── */}
+        <Route path="/admin" element={<ProtectedRoute />}>
+          <Route element={<AdminLayout />}>
+            <Route index element={<Dashboard />} />
+            <Route path="news" element={<ContentEditor type="news" />} />
+            <Route path="news/new" element={<ContentEditor type="news" />} />
+            <Route path="events" element={<ContentEditor type="events" />} />
+            <Route path="events/new" element={<ContentEditor type="events" />} />
+            <Route path="leaders" element={<ContentEditor type="leaders" />} />
+            <Route path="leaders/new" element={<ContentEditor type="leaders" />} />
+            <Route path="programs" element={<ContentEditor type="programs" />} />
+            <Route path="branches" element={<ContentEditor type="branches" />} />
+            <Route path="media" element={<ContentEditor type="media" />} />
+            <Route path="gallery" element={<ContentEditor type="gallery" />} />
+            <Route path="users" element={<ContentEditor type="users" />} />
+            <Route path="settings" element={<ContentEditor type="settings" />} />
+          </Route>
         </Route>
 
         <Route path="*" element={<NotFound />} />

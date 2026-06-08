@@ -1,6 +1,7 @@
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { useAuth } from '../../contexts/AuthContext'
 import {
   LayoutDashboard, Newspaper, Calendar, Users, Image,
   GitBranch, Building2, Radio, Settings, LogOut,
@@ -24,6 +25,7 @@ const ADMIN_NAV = [
 export default function AdminLayout() {
   const location = useLocation()
   const navigate = useNavigate()
+  const { user, logout } = useAuth()
   const [sidebarOpen, setSidebarOpen] = useState(true)
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false)
 
@@ -85,13 +87,13 @@ export default function AdminLayout() {
           </div>
           {sidebarOpen && (
             <div className="min-w-0">
-              <div className="text-white text-sm font-medium truncate">Admin User</div>
-              <div className="text-xs truncate" style={{ color: 'var(--color-muted)' }}>admin@kanisa.or.ke</div>
+              <div className="text-white text-sm font-medium truncate">{user?.name ?? 'Admin'}</div>
+              <div className="text-xs truncate" style={{ color: 'var(--color-muted)' }}>{user?.email ?? ''}</div>
             </div>
           )}
         </div>
         <button
-          onClick={() => navigate('/')}
+          onClick={() => { logout(); navigate('/admin/login') }}
           className={cn(
             'flex items-center gap-2 w-full px-3 py-2 rounded-xl text-sm transition-all duration-200 cursor-pointer',
             'text-slate-400 hover:text-red-400 hover:bg-red-500/10',

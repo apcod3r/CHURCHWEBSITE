@@ -3,20 +3,23 @@ import { useTranslation } from 'react-i18next'
 import { motion } from 'framer-motion'
 import { MapPin, Phone, Mail, MessageCircle, Clock, Send, CheckCircle } from 'lucide-react'
 import toast, { Toaster } from 'react-hot-toast'
+import { useSendMessage } from '../../hooks/useContent'
 
 export default function Mawasiliano() {
   const { t } = useTranslation(['common', 'pages'])
   const [form, setForm] = useState({ name: '', email: '', phone: '', subject: '', message: '' })
   const [sent, setSent] = useState(false)
-  const [sending, setSending] = useState(false)
+  const sendMessage = useSendMessage()
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setSending(true)
-    await new Promise(r => setTimeout(r, 1500))
-    setSent(true)
-    setSending(false)
-    toast.success(t('pages:contact.messageSent'))
+    try {
+      await sendMessage.mutateAsync(form)
+      setSent(true)
+      toast.success(t('pages:contact.messageSent'))
+    } catch {
+      toast.error('Hitilafu imetokea. Jaribu tena.')
+    }
   }
 
   const CONTACT_INFO = [
@@ -216,10 +219,10 @@ export default function Mawasiliano() {
                     </div>
                     <button
                       type="submit"
-                      disabled={sending}
+                      disabled={sendMessage.isPending}
                       className="btn-primary w-full justify-center flex items-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
                     >
-                      {sending ? (
+                      {sendMessage.isPending ? (
                         <>
                           <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                           <span>Inatuma...</span>

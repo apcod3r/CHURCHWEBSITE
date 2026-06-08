@@ -1,0 +1,140 @@
+import { api } from './api'
+
+export interface PaginatedResponse<T> {
+  total: number
+  page: number
+  per_page: number
+  pages: number
+  items: T[]
+}
+
+// ── Generic paginated fetch ──────────────────────────────────────────────────
+async function getList<T>(
+  endpoint: string,
+  params?: Record<string, unknown>
+): Promise<PaginatedResponse<T>> {
+  const { data } = await api.get<PaginatedResponse<T>>(endpoint, { params })
+  return data
+}
+
+async function getOne<T>(endpoint: string, id: number): Promise<T> {
+  const { data } = await api.get<T>(`${endpoint}/${id}`)
+  return data
+}
+
+async function create<T>(endpoint: string, payload: unknown): Promise<T> {
+  const { data } = await api.post<T>(endpoint, payload)
+  return data
+}
+
+async function update<T>(endpoint: string, id: number, payload: unknown): Promise<T> {
+  const { data } = await api.patch<T>(`${endpoint}/${id}`, payload)
+  return data
+}
+
+async function remove(endpoint: string, id: number): Promise<void> {
+  await api.delete(`${endpoint}/${id}`)
+}
+
+// ── News ─────────────────────────────────────────────────────────────────────
+export const newsService = {
+  list: (p?: { page?: number; per_page?: number; category?: string; featured?: boolean }) =>
+    getList('/news', p),
+  get: (id: number) => getOne('/news', id),
+  create: (body: unknown) => create('/news', body),
+  update: (id: number, body: unknown) => update('/news', id, body),
+  remove: (id: number) => remove('/news', id),
+}
+
+// ── Events ───────────────────────────────────────────────────────────────────
+export const eventsService = {
+  list: (p?: { page?: number; per_page?: number }) => getList('/events', p),
+  get: (id: number) => getOne('/events', id),
+  create: (body: unknown) => create('/events', body),
+  update: (id: number, body: unknown) => update('/events', id, body),
+  remove: (id: number) => remove('/events', id),
+}
+
+// ── Leaders ──────────────────────────────────────────────────────────────────
+export const leadersService = {
+  list: () => api.get('/leaders').then((r) => r.data),
+  get: (id: number) => getOne('/leaders', id),
+  create: (body: unknown) => create('/leaders', body),
+  update: (id: number, body: unknown) => update('/leaders', id, body),
+  remove: (id: number) => remove('/leaders', id),
+}
+
+// ── Programs ─────────────────────────────────────────────────────────────────
+export const programsService = {
+  list: (p?: { page?: number; per_page?: number }) => getList('/programs', p),
+  get: (id: number) => getOne('/programs', id),
+  create: (body: unknown) => create('/programs', body),
+  update: (id: number, body: unknown) => update('/programs', id, body),
+  remove: (id: number) => remove('/programs', id),
+}
+
+// ── Branches ─────────────────────────────────────────────────────────────────
+export const branchesService = {
+  list: () => api.get('/branches').then((r) => r.data),
+  get: (id: number) => getOne('/branches', id),
+  create: (body: unknown) => create('/branches', body),
+  update: (id: number, body: unknown) => update('/branches', id, body),
+  remove: (id: number) => remove('/branches', id),
+}
+
+// ── Departments ──────────────────────────────────────────────────────────────
+export const departmentsService = {
+  list: () => api.get('/departments').then((r) => r.data),
+  get: (id: number) => getOne('/departments', id),
+  create: (body: unknown) => create('/departments', body),
+  update: (id: number, body: unknown) => update('/departments', id, body),
+  remove: (id: number) => remove('/departments', id),
+}
+
+// ── Sermons ──────────────────────────────────────────────────────────────────
+export const sermonsService = {
+  list: (p?: { page?: number; per_page?: number }) => getList('/sermons', p),
+  get: (id: number) => getOne('/sermons', id),
+  create: (body: unknown) => create('/sermons', body),
+  update: (id: number, body: unknown) => update('/sermons', id, body),
+  remove: (id: number) => remove('/sermons', id),
+}
+
+// ── Gallery ──────────────────────────────────────────────────────────────────
+export const galleryService = {
+  list: (p?: { page?: number; per_page?: number }) => getList('/gallery', p),
+  get: (id: number) => getOne('/gallery', id),
+  create: (body: unknown) => create('/gallery', body),
+  update: (id: number, body: unknown) => update('/gallery', id, body),
+  remove: (id: number) => remove('/gallery', id),
+}
+
+// ── Contact ──────────────────────────────────────────────────────────────────
+export const contactService = {
+  sendMessage: (body: unknown) => api.post('/contact/message', body).then((r) => r.data),
+  sendPrayer: (body: unknown) => api.post('/contact/prayer', body).then((r) => r.data),
+  listMessages: () => api.get('/contact/messages').then((r) => r.data),
+  listPrayers: () => api.get('/contact/prayers').then((r) => r.data),
+}
+
+// ── Media upload ─────────────────────────────────────────────────────────────
+export const mediaService = {
+  upload: (file: File) => {
+    const form = new FormData()
+    form.append('file', file)
+    return api.post<{ filename: string; url: string; size: number }>(
+      '/media/upload',
+      form,
+      { headers: { 'Content-Type': 'multipart/form-data' } }
+    ).then((r) => r.data)
+  },
+  delete: (filename: string) => api.delete(`/media/files/${filename}`),
+}
+
+// ── Users (admin only) ───────────────────────────────────────────────────────
+export const usersService = {
+  list: () => api.get('/users').then((r) => r.data),
+  create: (body: unknown) => create('/users', body),
+  update: (id: number, body: unknown) => update('/users', id, body),
+  remove: (id: number) => remove('/users', id),
+}
