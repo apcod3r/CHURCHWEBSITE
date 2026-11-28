@@ -6,6 +6,8 @@ import swCommon from './locales/sw/common.json'
 import swPages from './locales/sw/pages.json'
 import enCommon from './locales/en/common.json'
 import enPages from './locales/en/pages.json'
+import swAdmin from './locales/sw/admin.json'
+import enAdmin from './locales/en/admin.json'
 
 export const LANGUAGES = {
   sw: { label: 'Kiswahili', flag: '🇹🇿' },
@@ -19,8 +21,8 @@ i18n
   .use(initReactI18next)
   .init({
     resources: {
-      sw: { common: swCommon, pages: swPages },
-      en: { common: enCommon, pages: enPages },
+      sw: { common: swCommon, pages: swPages, admin: swAdmin },
+      en: { common: enCommon, pages: enPages, admin: enAdmin },
     },
     defaultNS: 'common',
     fallbackLng: 'sw',
