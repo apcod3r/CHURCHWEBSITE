@@ -107,6 +107,8 @@ git commit -m "chore: commit pending admin, hero and translate work; ignore venv
 
 ### Task P2: Backend test harness
 
+> **Changed when built (2026-11-28):** the owner can't run `sudo` (they use Remote Control from a phone), so the tests use a `kanisa_test` schema inside `churchdb` instead of a `churchdb_test` database. The app's connection gets `search_path=kanisa_test` only, `public` is refused, and cleanup names the schema explicitly. Set `TEST_DATABASE_URL` to use a separate database later. See `backend/tests/conftest.py`.
+
 **Files:**
 - Create: `backend/tests/conftest.py`
 - Create: `backend/tests/test_harness.py`
