@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import toast from 'react-hot-toast'
 import AdminShell from '../../../components/admin/AdminShell'
 import AdminModal, {
-  FormField, TextInput, Toggle, BilingualRow, RowActions,
+  FormField, TextInput, Toggle, BilingualRow, RowActions, ImageUpload,
 } from '../../../components/admin/AdminModal'
 import { useLeaders, useCreateLeader, useUpdateLeader, useDeleteLeader } from '../../../hooks/useContent'
 
@@ -150,10 +150,8 @@ export default function LeadersAdmin() {
           <FormField label="Nambari ya Mpangilio">
             <TextInput value={String(form.sort_order)} onChange={v => f('sort_order')(Number(v))} type="number" placeholder="0" />
           </FormField>
-          <FormField label="Picha (URL)">
-            <TextInput value={form.image} onChange={f('image') as (v: string) => void} placeholder="https://..." />
-          </FormField>
         </div>
+        <ImageUpload label="Picha ya Kiongozi" value={form.image} onChange={f('image') as (v: string) => void} />
 
         <Toggle value={form.is_active} onChange={f('is_active') as (v: boolean) => void} label="Kiongozi amilifu" />
       </AdminModal>

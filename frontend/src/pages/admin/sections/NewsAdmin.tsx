@@ -3,7 +3,7 @@ import { Newspaper } from 'lucide-react'
 import toast from 'react-hot-toast'
 import AdminShell from '../../../components/admin/AdminShell'
 import AdminModal, {
-  FormField, TextInput, SelectInput, Toggle, BilingualRow,
+  FormField, TextInput, SelectInput, Toggle, BilingualRow, ImageUpload,
   AdminTable, AdminTr, AdminTd, RowActions, StatusBadge,
 } from '../../../components/admin/AdminModal'
 import { useNews, useCreateNews, useUpdateNews, useDeleteNews } from '../../../hooks/useContent'
@@ -161,10 +161,11 @@ export default function NewsAdmin() {
           </FormField>
         </div>
 
-        <FormField label="Kiungo cha Picha (URL)">
-          <TextInput value={form.image} onChange={f('image') as (v: string) => void}
-            placeholder="https://..." />
-        </FormField>
+        <ImageUpload
+          label="Picha ya Habari"
+          value={form.image}
+          onChange={f('image') as (v: string) => void}
+        />
 
         <div className="flex gap-6">
           <Toggle value={form.featured} onChange={f('featured') as (v: boolean) => void} label="Habari Maarufu" />

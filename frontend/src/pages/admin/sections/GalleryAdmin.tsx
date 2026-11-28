@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import toast from 'react-hot-toast'
 import AdminShell from '../../../components/admin/AdminShell'
 import AdminModal, {
-  FormField, TextInput, SelectInput, BilingualRow, RowActions,
+  FormField, TextInput, SelectInput, BilingualRow, RowActions, ImageUpload,
 } from '../../../components/admin/AdminModal'
 import { useGallery } from '../../../hooks/useContent'
 import { galleryService } from '../../../services/content.service'
@@ -190,9 +190,7 @@ export default function GalleryAdmin() {
           </FormField>
         </div>
 
-        <FormField label="Picha ya Jalada (URL)">
-          <TextInput value={form.cover_image} onChange={f('cover_image')} placeholder="https://..." />
-        </FormField>
+        <ImageUpload label="Picha ya Jalada la Albamu" value={form.cover_image} onChange={f('cover_image')} hint="JPG, PNG, WEBP · max 10 MB · Inayopendekezwa: 1200×800" />
       </AdminModal>
     </>
   )

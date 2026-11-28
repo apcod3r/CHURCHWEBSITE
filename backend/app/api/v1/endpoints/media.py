@@ -1,12 +1,26 @@
-import os, uuid, shutil
+import os
+import uuid
 from fastapi import APIRouter, Depends, UploadFile, File, HTTPException
 from app.dependencies import get_current_editor
 from app.config import settings
 
 router = APIRouter(prefix="/media", tags=["Media"])
 
-ALLOWED_TYPES = {"image/jpeg", "image/png", "image/webp", "image/gif",
-                 "video/mp4", "audio/mpeg", "audio/mp4"}
+ALLOWED_TYPES = {
+    # Images
+    "image/jpeg", "image/png", "image/webp", "image/gif", "image/svg+xml",
+    # Video
+    "video/mp4", "video/webm", "video/ogg", "video/quicktime",
+    "video/x-msvideo", "video/x-ms-wmv",
+    # Audio
+    "audio/mpeg", "audio/mp4", "audio/ogg", "audio/wav",
+    "audio/webm", "audio/x-m4a",
+}
+
+
+def _safe_filename(filename: str) -> str:
+    """Return just the basename, stripping any path components."""
+    return os.path.basename(filename)
 
 
 @router.post("/upload", dependencies=[Depends(get_current_editor)])
@@ -19,11 +33,13 @@ async def upload_file(file: UploadFile = File(...)):
     if len(contents) > max_bytes:
         raise HTTPException(status_code=413, detail=f"File exceeds {settings.MAX_UPLOAD_SIZE_MB} MB limit.")
 
-    ext = os.path.splitext(file.filename or "file")[1]
+    safe_name = _safe_filename(file.filename or "file")
+    ext = os.path.splitext(safe_name)[1]
     filename = f"{uuid.uuid4().hex}{ext}"
-    dest = os.path.join(settings.MEDIA_DIR, filename)
-    os.makedirs(settings.MEDIA_DIR, exist_ok=True)
+    media_dir = os.path.abspath(settings.MEDIA_DIR)
+    dest = os.path.join(media_dir, filename)
 
+    os.makedirs(media_dir, exist_ok=True)
     with open(dest, "wb") as f:
         f.write(contents)
 
@@ -32,8 +48,17 @@ async def upload_file(file: UploadFile = File(...)):
 
 @router.delete("/files/{filename}", dependencies=[Depends(get_current_editor)])
 def delete_file(filename: str):
-    path = os.path.join(settings.MEDIA_DIR, filename)
+    media_dir = os.path.abspath(settings.MEDIA_DIR)
+    safe_name = _safe_filename(filename)
+    if not safe_name or safe_name != filename:
+        raise HTTPException(status_code=400, detail="Invalid filename.")
+
+    path = os.path.abspath(os.path.join(media_dir, safe_name))
+    if not path.startswith(media_dir + os.sep):
+        raise HTTPException(status_code=400, detail="Invalid filename.")
+
     if not os.path.exists(path):
         raise HTTPException(status_code=404, detail="File not found.")
+
     os.remove(path)
     return {"detail": "Deleted."}

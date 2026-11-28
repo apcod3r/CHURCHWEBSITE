@@ -1,12 +1,12 @@
-import { useState, useRef } from 'react'
-import { Radio, Upload, Play, Clock, BookOpen } from 'lucide-react'
+import { useState } from 'react'
+import { Radio, Play, Clock, BookOpen } from 'lucide-react'
 import { motion } from 'framer-motion'
 import toast from 'react-hot-toast'
 import AdminShell from '../../../components/admin/AdminShell'
 import AdminModal, {
-  FormField, TextInput, Toggle, BilingualRow, StatusBadge,
+  FormField, TextInput, Toggle, BilingualRow, StatusBadge, ImageUpload, MediaFileUpload,
 } from '../../../components/admin/AdminModal'
-import { useSermons, useCreateSermon, useUploadMedia } from '../../../hooks/useContent'
+import { useSermons, useCreateSermon } from '../../../hooks/useContent'
 
 const EMPTY = {
   title_sw: '', title_en: '', preacher: '', date: '',
@@ -18,12 +18,8 @@ export default function MediaAdmin() {
   const [search, setSearch] = useState('')
   const [open, setOpen] = useState(false)
   const [form, setForm] = useState({ ...EMPTY })
-  const [uploading, setUploading] = useState(false)
-  const fileRef = useRef<HTMLInputElement>(null)
-
   const { data, isLoading, isError } = useSermons({ per_page: 50 })
   const create = useCreateSermon()
-  const upload = useUploadMedia()
 
   const items: any[] = (data?.items ?? []).filter((s: any) =>
     !search || s.title_sw?.toLowerCase().includes(search.toLowerCase())
@@ -32,21 +28,6 @@ export default function MediaAdmin() {
   const f = (k: keyof typeof form) => (v: string | boolean) => setForm(p => ({ ...p, [k]: v }))
 
   function openCreate() { setForm({ ...EMPTY }); setOpen(true) }
-
-  async function handleFileUpload(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0]
-    if (!file) return
-    setUploading(true)
-    try {
-      const res = await upload.mutateAsync(file)
-      const url = `http://localhost:8000${res.url}`
-      if (file.type.startsWith('video')) f('video_url')(url)
-      else if (file.type.startsWith('audio')) f('audio_url')(url)
-      else f('thumbnail')(url)
-      toast.success('Faili imepakiwa.')
-    } catch { toast.error('Hitilafu wakati wa kupakia faili.') }
-    finally { setUploading(false); if (fileRef.current) fileRef.current.value = '' }
-  }
 
   async function handleSubmit() {
     if (!form.title_sw || !form.date) return toast.error('Kichwa na tarehe vinahitajika')
@@ -67,14 +48,6 @@ export default function MediaAdmin() {
         search={{ value: search, onChange: setSearch, placeholder: 'Tafuta mahubiri...' }}
         emptyIcon={<Radio size={28} style={{ color: 'var(--color-accent-400)' }} />}
         emptyMessage="Hakuna mahubiri bado"
-        actions={
-          <label className="btn-outline flex items-center gap-2 cursor-pointer text-sm">
-            <Upload size={15} />
-            <span>{uploading ? 'Inapakia...' : 'Pakia Faili'}</span>
-            <input ref={fileRef} type="file" className="hidden"
-              accept="video/*,audio/*,image/*" onChange={handleFileUpload} />
-          </label>
-        }
       >
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {items.map((item: any, i: number) => (
@@ -152,17 +125,30 @@ export default function MediaAdmin() {
           sw={form.series_sw} en={form.series_en}
           onSwChange={f('series_sw')} onEnChange={f('series_en')} placeholder="Mfululizo wa Imani" />
 
-        <FormField label="URL ya Video (YouTube/Facebook)">
+        <FormField label="URL ya Video (YouTube / Facebook / au pakia moja kwa moja)">
           <TextInput value={form.video_url} onChange={f('video_url') as (v: string) => void} placeholder="https://youtube.com/..." />
         </FormField>
+        <MediaFileUpload
+          accept="video/*"
+          label="Au pakia video (MP4 · max 200 MB)"
+          onUploaded={(url) => f('video_url')(url)}
+        />
 
         <FormField label="URL ya Sauti (Audio)">
           <TextInput value={form.audio_url} onChange={f('audio_url') as (v: string) => void} placeholder="https://..." />
         </FormField>
+        <MediaFileUpload
+          accept="audio/*"
+          label="Au pakia faili la sauti (MP3 · max 50 MB)"
+          onUploaded={(url) => f('audio_url')(url)}
+        />
 
-        <FormField label="Picha Ndogo (Thumbnail URL)">
-          <TextInput value={form.thumbnail} onChange={f('thumbnail') as (v: string) => void} placeholder="https://..." />
-        </FormField>
+        <ImageUpload
+          label="Picha Ndogo (Thumbnail)"
+          value={form.thumbnail}
+          onChange={f('thumbnail') as (v: string) => void}
+          hint="JPG, PNG · 16:9 inayopendekezwa"
+        />
 
         <div className="flex gap-6">
           <Toggle value={form.featured} onChange={f('featured') as (v: boolean) => void} label="Mahubiri Maarufu" />

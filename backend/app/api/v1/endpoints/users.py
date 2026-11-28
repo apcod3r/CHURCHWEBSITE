@@ -1,35 +1,58 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
-from app.dependencies import get_db, get_current_active_admin
+
+from app.dependencies import get_db, get_current_active_admin, get_current_user
 from app.crud.user import crud_user
 from app.schemas.user import UserCreate, UserUpdate, UserResponse
+from app.utils.pagination import paginate, get_skip
 
 router = APIRouter(prefix="/users", tags=["Users"])
 
 
-@router.get("/", response_model=list[UserResponse], dependencies=[Depends(get_current_active_admin)])
-def list_users(db: Session = Depends(get_db)):
-    items, _ = crud_user.get_multi(db, limit=200)
-    return items
+@router.get("/")
+def list_users(
+    page: int = Query(1, ge=1),
+    per_page: int = Query(20, ge=1, le=100),
+    db: Session = Depends(get_db),
+    _: None = Depends(get_current_active_admin),
+):
+    items, total = crud_user.get_multi(db, skip=get_skip(page, per_page), limit=per_page)
+    return paginate([UserResponse.model_validate(u) for u in items], total, page, per_page)
 
 
 @router.post("/", response_model=UserResponse, dependencies=[Depends(get_current_active_admin)])
 def create_user(payload: UserCreate, db: Session = Depends(get_db)):
     if crud_user.get_by_email(db, payload.email):
         raise HTTPException(status_code=400, detail="Email already registered.")
-    return crud_user.create_user(db, email=payload.email, name=payload.name,
-                                  password=payload.password, role=payload.role)
+    return crud_user.create_user(
+        db, email=payload.email, name=payload.name,
+        password=payload.password, role=payload.role,
+    )
 
 
-@router.patch("/{user_id}", response_model=UserResponse, dependencies=[Depends(get_current_active_admin)])
-def update_user(user_id: int, payload: UserUpdate, db: Session = Depends(get_db)):
+@router.patch("/{user_id}", response_model=UserResponse)
+def update_user(
+    user_id: int,
+    payload: UserUpdate,
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_active_admin),
+):
     user = crud_user.get(db, user_id)
     if not user:
         raise HTTPException(status_code=404, detail="User not found.")
     return crud_user.update(db, db_obj=user, obj_in=payload.model_dump(exclude_none=True))
 
 
-@router.delete("/{user_id}", dependencies=[Depends(get_current_active_admin)])
-def delete_user(user_id: int, db: Session = Depends(get_db)):
+@router.delete("/{user_id}")
+def delete_user(
+    user_id: int,
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_active_admin),
+):
+    if current_user.id == user_id:
+        raise HTTPException(status_code=400, detail="Cannot delete your own account.")
+    user = crud_user.get(db, user_id)
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found.")
     crud_user.delete(db, id=user_id)
     return {"detail": "Deleted."}

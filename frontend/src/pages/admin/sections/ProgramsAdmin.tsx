@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import toast from 'react-hot-toast'
 import AdminShell from '../../../components/admin/AdminShell'
 import AdminModal, {
-  FormField, TextInput, SelectInput, Toggle, BilingualRow, RowActions, StatusBadge,
+  FormField, TextInput, SelectInput, Toggle, BilingualRow, RowActions, StatusBadge, ImageUpload,
 } from '../../../components/admin/AdminModal'
 import { usePrograms, useCreateProgram, useUpdateProgram } from '../../../hooks/useContent'
 
@@ -143,9 +143,7 @@ export default function ProgramsAdmin() {
           </FormField>
         </div>
 
-        <FormField label="Picha (URL)">
-          <TextInput value={form.image} onChange={f('image') as (v: string) => void} placeholder="https://..." />
-        </FormField>
+        <ImageUpload label="Picha ya Programu" value={form.image} onChange={f('image') as (v: string) => void} />
 
         <div className="flex gap-6">
           <Toggle value={form.featured} onChange={f('featured') as (v: boolean) => void} label="Programu Maarufu" />

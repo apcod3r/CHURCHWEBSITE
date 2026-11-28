@@ -9,6 +9,13 @@ export interface PaginatedResponse<T> {
 }
 
 // ── Generic paginated fetch ──────────────────────────────────────────────────
+// ── Translation ──────────────────────────────────────────────────────────────
+export async function translateText(text: string, source = 'sw', target = 'en'): Promise<string> {
+  const { data } = await api.post<{ translated: string }>('/translate', { text, source, target })
+  return data.translated
+}
+
+// ── Generic paginated fetch ──────────────────────────────────────────────────
 async function getList<T>(
   endpoint: string,
   params?: Record<string, unknown>
@@ -57,7 +64,7 @@ export const eventsService = {
 
 // ── Leaders ──────────────────────────────────────────────────────────────────
 export const leadersService = {
-  list: () => api.get('/leaders').then((r) => r.data),
+  list: () => api.get('/leaders').then((r) => r.data) as Promise<unknown[]>,
   get: (id: number) => getOne('/leaders', id),
   create: (body: unknown) => create('/leaders', body),
   update: (id: number, body: unknown) => update('/leaders', id, body),
@@ -75,7 +82,7 @@ export const programsService = {
 
 // ── Branches ─────────────────────────────────────────────────────────────────
 export const branchesService = {
-  list: () => api.get('/branches').then((r) => r.data),
+  list: (p?: { page?: number; per_page?: number }) => getList('/branches', p),
   get: (id: number) => getOne('/branches', id),
   create: (body: unknown) => create('/branches', body),
   update: (id: number, body: unknown) => update('/branches', id, body),
@@ -84,7 +91,7 @@ export const branchesService = {
 
 // ── Departments ──────────────────────────────────────────────────────────────
 export const departmentsService = {
-  list: () => api.get('/departments').then((r) => r.data),
+  list: () => api.get('/departments').then((r) => r.data) as Promise<unknown[]>,
   get: (id: number) => getOne('/departments', id),
   create: (body: unknown) => create('/departments', body),
   update: (id: number, body: unknown) => update('/departments', id, body),
@@ -137,4 +144,28 @@ export const usersService = {
   create: (body: unknown) => create('/users', body),
   update: (id: number, body: unknown) => update('/users', id, body),
   remove: (id: number) => remove('/users', id),
+}
+
+// ── Hero settings ─────────────────────────────────────────────────────────────
+export const heroService = {
+  get: () => api.get('/hero').then((r) => r.data),
+  update: (body: unknown) => api.put('/hero', body).then((r) => r.data),
+  uploadImage: (file: File) => {
+    const form = new FormData()
+    form.append('file', file)
+    return api.post<{ url: string; filename: string }>(
+      '/hero/images',
+      form,
+      { headers: { 'Content-Type': 'multipart/form-data' } }
+    ).then((r) => r.data)
+  },
+  deleteImage: (filename: string) => api.delete(`/hero/images/${filename}`),
+}
+
+// ── Daily verses ──────────────────────────────────────────────────────────────
+export const verseService = {
+  list: (p?: { page?: number; per_page?: number }) => getList('/verses', p),
+  create: (body: unknown) => create('/verses', body),
+  update: (id: number, body: unknown) => api.put(`/verses/${id}`, body).then((r) => r.data),
+  remove: (id: number) => remove('/verses', id),
 }

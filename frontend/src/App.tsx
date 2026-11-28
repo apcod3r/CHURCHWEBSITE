@@ -90,6 +90,7 @@ export default function App() {
             <Route path="media" element={<ContentEditor type="media" />} />
             <Route path="gallery" element={<ContentEditor type="gallery" />} />
             <Route path="users" element={<ContentEditor type="users" />} />
+            <Route path="hero" element={<ContentEditor type="hero" />} />
             <Route path="settings" element={<ContentEditor type="settings" />} />
           </Route>
         </Route>

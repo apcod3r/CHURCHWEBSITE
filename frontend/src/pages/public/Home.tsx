@@ -5,10 +5,11 @@ import { Link } from 'react-router-dom'
 import AnimatedNumber from '../../components/ui/AnimatedNumber'
 import {
   ArrowRight, Play,
-  Users, MapPin, Clock, ChevronDown, Sparkles
+  Users, MapPin, Clock, ChevronDown, Sparkles, BookOpen
 } from 'lucide-react'
-import { mockNews, mockEvents, mockPrograms } from '../../data/mockData'
-import type { Language } from '../../i18n'
+import { useNews, useEvents, usePrograms, useHeroSettings } from '../../hooks/useContent'
+import { l } from '../../utils/lang'
+import { HeroSlider, HeroVideo } from '../../components/home/HeroBackground'
 
 const EASE_SPRING = [0.22, 1, 0.36, 1] as [number, number, number, number]
 
@@ -35,15 +36,29 @@ function StatCard({ value, label, suffix = '' }: { value: number; label: string;
 
 export default function Home() {
   const { t, i18n } = useTranslation(['common', 'pages'])
-  const lang = i18n.language as Language
+  const lang = i18n.language
   const heroRef = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] })
   const heroY = useTransform(scrollYProgress, [0, 1], [0, 120])
   const heroOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0])
 
-  const featuredNews = mockNews.filter(n => n.featured).slice(0, 3)
-  const featuredPrograms = mockPrograms.filter(p => p.featured).slice(0, 3)
-  const upcomingEvents = mockEvents.filter(e => e.featured).slice(0, 3)
+  const { data: heroData } = useHeroSettings()
+  const { data: newsData } = useNews({ page: 1, per_page: 6, featured: true })
+  const { data: programData } = usePrograms({ page: 1, per_page: 3 })
+  const { data: eventData } = useEvents({ page: 1, per_page: 3 })
+
+  // Parse hero settings with sensible fallbacks
+  const bgType: string = (heroData as any)?.bg_type ?? 'single'
+  const bgImages: string[] = (() => {
+    try { return JSON.parse((heroData as any)?.bg_images ?? '[]') } catch { return [] }
+  })()
+  const overlayOpacity: number = (heroData as any)?.overlay_opacity ?? 0.75
+  const overlayColor: string = (heroData as any)?.overlay_color ?? '#020817'
+  const todayVerse = (heroData as any)?.today_verse ?? null
+
+  const featuredNews = ((newsData?.items ?? []) as Record<string, unknown>[]).slice(0, 3)
+  const featuredPrograms = ((programData?.items ?? []) as Record<string, unknown>[]).slice(0, 3)
+  const upcomingEvents = ((eventData?.items ?? []) as Record<string, unknown>[]).slice(0, 3)
 
   return (
     <div className="overflow-x-hidden">
@@ -51,87 +66,151 @@ export default function Home() {
       {/* ── HERO ── */}
       <section ref={heroRef} className="relative min-h-screen flex items-center overflow-hidden">
 
-        {/* Real church building photo — parallax layer */}
-        <motion.div
-          className="absolute inset-0"
-          style={{ y: heroY, scale: 1.08 }}
-        >
-          <img
-            src="https://www.emct.or.tz/img/JENGO.jpg"
-            alt="Kanisa la Moravian Tanzania – Jimbo la Kusini Magharibi, Mbeya"
-            className="w-full h-full object-cover object-center"
-            loading="eager"
+        {/* ── Background layer ── */}
+        {bgType === 'video' && (heroData as any)?.bg_video_url ? (
+          <HeroVideo
+            url={(heroData as any).bg_video_url}
+            fallbackImage="https://www.emct.or.tz/img/JENGO.jpg"
           />
-        </motion.div>
+        ) : bgType === 'slider' && bgImages.length > 0 ? (
+          <HeroSlider
+            images={bgImages}
+            interval={(heroData as any)?.slider_interval ?? 5}
+            transition={(heroData as any)?.slider_transition ?? 'fade'}
+          />
+        ) : (
+          <motion.div className="absolute inset-0" style={{ y: heroY, scale: 1.08 }}>
+            <img
+              src={bgImages[0] ?? 'https://www.emct.or.tz/img/JENGO.jpg'}
+              alt="Kanisa la Moravian Tanzania"
+              className="w-full h-full object-cover object-center"
+              loading="eager"
+            />
+          </motion.div>
+        )}
 
-        {/* Multi-layer dark overlay for readability */}
-        <div className="absolute inset-0"
-          style={{
-            background: 'linear-gradient(135deg, rgba(2,8,23,0.88) 0%, rgba(5,15,39,0.75) 45%, rgba(76,29,149,0.45) 100%)',
-          }}
-        />
+        {/* Overlay */}
+        <div className="absolute inset-0" style={{
+          background: `linear-gradient(135deg, ${overlayColor}e0 0%, ${overlayColor}b0 45%, rgba(76,29,149,0.45) 100%)`,
+          opacity: overlayOpacity,
+        }} />
+        <div className="absolute inset-0" style={{
+          background: 'linear-gradient(135deg, rgba(2,8,23,0.20) 0%, rgba(5,15,39,0.10) 45%, rgba(76,29,149,0.20) 100%)',
+        }} />
 
-        {/* Bottom fade so it blends into the next section */}
+        {/* Bottom fade */}
         <div className="absolute bottom-0 left-0 right-0 h-48 pointer-events-none"
-          style={{ background: 'linear-gradient(to bottom, transparent, var(--color-primary-800))' }}
-        />
+          style={{ background: 'linear-gradient(to bottom, transparent, var(--color-primary-800))' }} />
 
-        {/* Subtle scanline texture for cinematic depth */}
+        {/* Scanline texture */}
         <div className="absolute inset-0 pointer-events-none opacity-[0.03]"
-          style={{
-            backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.4) 2px, rgba(255,255,255,0.4) 4px)',
-          }}
-        />
+          style={{ backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.4) 2px, rgba(255,255,255,0.4) 4px)' }} />
 
-        {/* Accent glow top-right */}
+        {/* Accent glows */}
         <div className="absolute -top-1/4 -right-1/4 w-[700px] h-[700px] rounded-full pointer-events-none"
           style={{ background: 'radial-gradient(circle, rgba(124,58,237,0.18) 0%, transparent 70%)' }} />
-
-        {/* Accent glow bottom-left */}
         <div className="absolute -bottom-1/4 -left-1/4 w-[500px] h-[500px] rounded-full pointer-events-none"
           style={{ background: 'radial-gradient(circle, rgba(220,38,38,0.10) 0%, transparent 70%)' }} />
 
-
+        {/* ── Hero content ── */}
         <motion.div
           style={{ y: heroY, opacity: heroOpacity }}
-          className="relative z-10 section-container py-32 pt-40"
+          className="relative z-10 w-full py-32 pt-40"
         >
-          <div className="max-w-3xl">
-            {/* Tagline chip */}
+          <div className="hero-container">
+
+            {/* 1. Daily Scripture */}
+            {todayVerse && (
+              <motion.div
+                variants={fadeUpVariant} initial="hidden" animate="visible" custom={0}
+                className="glass-purple rounded-2xl px-8 py-7 mb-10 max-w-2xl mx-auto text-center"
+              >
+                <p className="text-xs uppercase tracking-widest mb-3 flex items-center justify-center gap-2"
+                  style={{ color: 'var(--color-gold-400)', fontFamily: 'var(--font-ui)' }}>
+                  <BookOpen size={12} />
+                  {lang === 'sw' ? 'Neno la Leo' : "Today's Scripture"}
+                </p>
+                <blockquote className="text-xl italic leading-relaxed text-white mb-3"
+                  style={{ fontFamily: 'var(--font-display)' }}>
+                  "{lang === 'sw' ? todayVerse.verse_sw : todayVerse.verse_en}"
+                </blockquote>
+                <p className="font-semibold text-sm"
+                  style={{ color: 'var(--color-accent-300)', fontFamily: 'var(--font-ui)' }}>
+                  — {lang === 'sw' ? todayVerse.reference_sw : todayVerse.reference_en}
+                </p>
+                {todayVerse.reflection_sw && (
+                  <p className="mt-4 text-sm leading-relaxed" style={{ color: 'var(--color-muted)' }}>
+                    {lang === 'sw' ? todayVerse.reflection_sw : todayVerse.reflection_en}
+                  </p>
+                )}
+              </motion.div>
+            )}
+
+            {/* Divider */}
             <motion.div
-              variants={fadeUpVariant} initial="hidden" animate="visible" custom={0}
+              variants={fadeUpVariant} initial="hidden" animate="visible" custom={1}
+              className="flex items-center gap-4 mb-10 max-w-2xl mx-auto"
+            >
+              <div className="flex-1 h-px" style={{ background: 'rgba(255,255,255,0.12)' }} />
+              <div className="w-2 h-2 rounded-full" style={{ background: 'var(--color-gold-400)' }} />
+              <div className="flex-1 h-px" style={{ background: 'rgba(255,255,255,0.12)' }} />
+            </motion.div>
+
+            {/* 2. Tagline chip */}
+            <motion.div
+              variants={fadeUpVariant} initial="hidden" animate="visible" custom={2}
               className="inline-flex items-center gap-2 mb-8"
             >
               <div className="glass-purple rounded-full px-4 py-2 flex items-center gap-2">
                 <Sparkles size={14} style={{ color: 'var(--color-accent-400)' }} />
                 <span className="text-xs font-semibold tracking-widest uppercase"
                   style={{ color: 'var(--color-accent-400)', fontFamily: 'var(--font-ui)' }}>
-                  {t('pages:home.heroTagline')}
+                  {(heroData as any)?.[`tagline_${lang}`] ?? t('pages:home.heroTagline')}
                 </span>
               </div>
             </motion.div>
 
-            {/* Main heading */}
+            {/* 3. Church name */}
             <motion.h1
-              variants={fadeUpVariant} initial="hidden" animate="visible" custom={1}
+              variants={fadeUpVariant} initial="hidden" animate="visible" custom={3}
               className="section-title text-white mb-6"
               style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2.5rem, 6vw, 4.5rem)' }}
             >
-              {t('pages:home.heroTitle').split('\n').map((line, i) => (
+              {((heroData as any)?.[`church_name_${lang}`] ?? t('pages:home.heroTitle')).split('\n').map((line: string, i: number) => (
                 <span key={i} className="block">
                   {i === 1 ? <span className="text-gradient-accent">{line}</span> : line}
                 </span>
               ))}
             </motion.h1>
 
-            {/* Subtitle */}
+            {/* 4. Subtitle */}
             <motion.p
-              variants={fadeUpVariant} initial="hidden" animate="visible" custom={2}
-              className="section-subtitle text-lg mb-10"
+              variants={fadeUpVariant} initial="hidden" animate="visible" custom={4}
+              className="section-subtitle text-lg mb-10 max-w-2xl"
             >
-              {t('pages:home.heroSubtitle')}
+              {(heroData as any)?.[`subtitle_${lang}`] ?? t('pages:home.heroSubtitle')}
             </motion.p>
 
+            {/* 5. CTA buttons */}
+            <motion.div
+              variants={fadeUpVariant} initial="hidden" animate="visible" custom={5}
+              className="flex flex-wrap gap-4"
+            >
+              <Link
+                to={(heroData as any)?.btn1_href ?? '/programu'}
+                className="btn-primary"
+              >
+                <span>{(heroData as any)?.[`btn1_label_${lang}`] ?? (lang === 'sw' ? 'Huduma Zetu' : 'Our Ministries')}</span>
+                <ArrowRight size={16} />
+              </Link>
+              <Link
+                to={(heroData as any)?.btn2_href ?? '/media'}
+                className="btn-outline"
+              >
+                <Play size={16} />
+                <span>{(heroData as any)?.[`btn2_label_${lang}`] ?? (lang === 'sw' ? 'Tazama Mahubiri' : 'Watch Sermons')}</span>
+              </Link>
+            </motion.div>
           </div>
         </motion.div>
 
@@ -140,7 +219,9 @@ export default function Home() {
           className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
           animate={{ y: [0, 10, 0] }} transition={{ duration: 2, repeat: Infinity }}
         >
-          <span className="text-xs tracking-widest uppercase" style={{ color: 'var(--color-surface-500)' }}>Sogeza Chini</span>
+          <span className="text-xs tracking-widest uppercase" style={{ color: 'var(--color-surface-500)' }}>
+            {lang === 'sw' ? 'Sogeza Chini' : 'Scroll Down'}
+          </span>
           <ChevronDown size={18} style={{ color: 'var(--color-surface-500)' }} />
         </motion.div>
       </section>
@@ -150,7 +231,7 @@ export default function Home() {
         <div className="section-container">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
             <StatCard value={12500} label={t('pages:home.stats.members')} suffix="+" />
-            <StatCard value={6} label={t('pages:home.stats.branches')} />
+            <StatCard value={198} label={t('pages:home.stats.branches')} />
             <StatCard value={133} label={t('pages:home.stats.years')} />
             <StatCard value={12} label={t('pages:home.stats.programs')} />
           </div>
@@ -166,9 +247,14 @@ export default function Home() {
             subtitle={t('pages:home.latestNewsSubtitle')}
           />
           <div className="grid md:grid-cols-3 gap-6 mt-12">
-            {featuredNews.map((item, i) => (
-              <NewsCard key={item.id} item={item} lang={lang} index={i} />
-            ))}
+            {featuredNews.length > 0
+              ? featuredNews.map((item, i) => (
+                <NewsCard key={item.id as number} item={item} lang={lang} index={i} />
+              ))
+              : Array.from({ length: 3 }).map((_, i) => (
+                <div key={i} className="card-base h-72 animate-pulse" />
+              ))
+            }
           </div>
           <div className="text-center mt-10">
             <Link to="/habari" className="btn-outline inline-flex items-center gap-2">
@@ -267,37 +353,46 @@ export default function Home() {
             centered
           />
           <div className="grid md:grid-cols-3 gap-6 mt-12">
-            {featuredPrograms.map((prog, i) => (
-              <motion.div
-                key={prog.id}
-                variants={fadeUpVariant}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                custom={i}
-                className="card-base group cursor-pointer overflow-hidden"
-              >
-                <div className="relative h-44 overflow-hidden rounded-xl mb-4 bg-card-gradient flex items-center justify-center">
-                  <span className="text-xl font-bold text-white/20" style={{ fontFamily: 'var(--font-display)' }}>
-                    {prog.title[lang]}
-                  </span>
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                </div>
-                <div className="p-5">
-                  <div className="tag mb-3">{prog.category}</div>
-                  <h3 className="text-white font-semibold text-lg mb-2" style={{ fontFamily: 'var(--font-display)' }}>
-                    {prog.title[lang]}
-                  </h3>
-                  <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--color-muted)' }}>
-                    {prog.description[lang].substring(0, 100)}...
-                  </p>
-                  <div className="flex items-center gap-2 text-xs" style={{ color: 'var(--color-muted)' }}>
-                    <Clock size={12} style={{ color: 'var(--color-accent-400)' }} />
-                    <span>{prog.schedule[lang]}</span>
+            {featuredPrograms.length > 0
+              ? featuredPrograms.map((prog, i) => (
+                <motion.div
+                  key={prog.id as number}
+                  variants={fadeUpVariant}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true }}
+                  custom={i}
+                  className="card-base group cursor-pointer overflow-hidden"
+                >
+                  <div className="relative h-44 overflow-hidden rounded-xl mb-4 bg-card-gradient flex items-center justify-center">
+                    {prog.image ? (
+                      <img src={prog.image as string} alt="" className="w-full h-full object-cover" />
+                    ) : (
+                      <span className="text-xl font-bold text-white/20" style={{ fontFamily: 'var(--font-display)' }}>
+                        {l(prog, 'title', lang)}
+                      </span>
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   </div>
-                </div>
-              </motion.div>
-            ))}
+                  <div className="p-5">
+                    <div className="tag mb-3">{prog.category as string}</div>
+                    <h3 className="text-white font-semibold text-lg mb-2" style={{ fontFamily: 'var(--font-display)' }}>
+                      {l(prog, 'title', lang)}
+                    </h3>
+                    <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--color-muted)' }}>
+                      {l(prog, 'description', lang).substring(0, 100)}...
+                    </p>
+                    <div className="flex items-center gap-2 text-xs" style={{ color: 'var(--color-muted)' }}>
+                      <Clock size={12} style={{ color: 'var(--color-accent-400)' }} />
+                      <span>{l(prog, 'schedule', lang)}</span>
+                    </div>
+                  </div>
+                </motion.div>
+              ))
+              : Array.from({ length: 3 }).map((_, i) => (
+                <div key={i} className="card-base h-72 animate-pulse" />
+              ))
+            }
           </div>
           <div className="text-center mt-10">
             <Link to="/programu" className="btn-primary inline-flex items-center gap-2">
@@ -317,46 +412,51 @@ export default function Home() {
             subtitle={t('pages:home.upcomingSubtitle')}
           />
           <div className="grid md:grid-cols-3 gap-6 mt-12">
-            {upcomingEvents.map((event, i) => (
-              <motion.div
-                key={event.id}
-                variants={fadeUpVariant}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                custom={i}
-                className="card-base overflow-hidden group"
-              >
-                <div className="p-5">
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="glass rounded-xl p-3 text-center min-w-[56px]"
-                      style={{ borderColor: 'rgba(124,58,237,0.2)' }}>
-                      <div className="text-2xl font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
-                        {new Date(event.date).getDate()}
+            {upcomingEvents.length > 0
+              ? upcomingEvents.map((event, i) => (
+                <motion.div
+                  key={event.id as number}
+                  variants={fadeUpVariant}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true }}
+                  custom={i}
+                  className="card-base overflow-hidden group"
+                >
+                  <div className="p-5">
+                    <div className="flex items-start justify-between mb-4">
+                      <div className="glass rounded-xl p-3 text-center min-w-[56px]"
+                        style={{ borderColor: 'rgba(124,58,237,0.2)' }}>
+                        <div className="text-2xl font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
+                          {new Date(event.date as string).getDate()}
+                        </div>
+                        <div className="text-xs uppercase tracking-wider" style={{ color: 'var(--color-accent-400)' }}>
+                          {new Date(event.date as string).toLocaleString('sw', { month: 'short' })}
+                        </div>
                       </div>
-                      <div className="text-xs uppercase tracking-wider" style={{ color: 'var(--color-accent-400)' }}>
-                        {new Date(event.date).toLocaleString('sw', { month: 'short' })}
+                      <span className="tag">{event.category as string}</span>
+                    </div>
+                    <h3 className="text-white font-semibold text-base mb-2">{l(event, 'title', lang)}</h3>
+                    <p className="text-sm mb-4" style={{ color: 'var(--color-muted)' }}>
+                      {l(event, 'description', lang).substring(0, 100)}...
+                    </p>
+                    <div className="space-y-1.5">
+                      <div className="flex items-center gap-2 text-xs" style={{ color: 'var(--color-muted)' }}>
+                        <Clock size={12} style={{ color: 'var(--color-accent-400)' }} />
+                        <span>{event.time as string}</span>
+                      </div>
+                      <div className="flex items-center gap-2 text-xs" style={{ color: 'var(--color-muted)' }}>
+                        <MapPin size={12} style={{ color: 'var(--color-accent-400)' }} />
+                        <span>{l(event, 'location', lang)}</span>
                       </div>
                     </div>
-                    <span className="tag">{event.category}</span>
                   </div>
-                  <h3 className="text-white font-semibold text-base mb-2">{event.title[lang]}</h3>
-                  <p className="text-sm mb-4" style={{ color: 'var(--color-muted)' }}>
-                    {event.description[lang]}
-                  </p>
-                  <div className="space-y-1.5">
-                    <div className="flex items-center gap-2 text-xs" style={{ color: 'var(--color-muted)' }}>
-                      <Clock size={12} style={{ color: 'var(--color-accent-400)' }} />
-                      <span>{event.time}</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-xs" style={{ color: 'var(--color-muted)' }}>
-                      <MapPin size={12} style={{ color: 'var(--color-accent-400)' }} />
-                      <span>{event.location[lang]}</span>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
+                </motion.div>
+              ))
+              : Array.from({ length: 3 }).map((_, i) => (
+                <div key={i} className="card-base h-48 animate-pulse" />
+              ))
+            }
           </div>
         </div>
       </section>
@@ -422,7 +522,7 @@ function SectionHeader({ tag, title, subtitle, centered = false }: {
   )
 }
 
-function NewsCard({ item, lang, index }: { item: typeof mockNews[0]; lang: Language; index: number }) {
+function NewsCard({ item, lang, index }: { item: Record<string, unknown>; lang: string; index: number }) {
   return (
     <motion.article
       variants={fadeUpVariant}
@@ -432,15 +532,18 @@ function NewsCard({ item, lang, index }: { item: typeof mockNews[0]; lang: Langu
       custom={index}
       className="card-base overflow-hidden group cursor-pointer"
     >
-      <Link to={`/habari/${item.id}`}>
-        {/* Image */}
+      <Link to={`/habari/${item.id as number}`}>
         <div className="relative h-44 overflow-hidden bg-card-gradient flex items-center justify-center">
-          <span className="text-white/20 font-bold text-xl" style={{ fontFamily: 'var(--font-display)' }}>
-            {item.category}
-          </span>
-          {item.featured && (
+          {item.image ? (
+            <img src={item.image as string} alt="" className="w-full h-full object-cover" />
+          ) : (
+            <span className="text-white/20 font-bold text-xl" style={{ fontFamily: 'var(--font-display)' }}>
+              {item.category as string}
+            </span>
+          )}
+          {!!item.featured && (
             <div className="absolute top-3 left-3">
-              <span className="badge-live text-[10px]">{item.category.toUpperCase()}</span>
+              <span className="badge-live text-[10px]">{(item.category as string)?.toUpperCase()}</span>
             </div>
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
@@ -452,17 +555,19 @@ function NewsCard({ item, lang, index }: { item: typeof mockNews[0]; lang: Langu
 
         <div className="p-5">
           <div className="flex items-center gap-2 mb-3">
-            <span className="tag">{item.category}</span>
+            <span className="tag">{item.category as string}</span>
             <span className="text-xs" style={{ color: 'var(--color-surface-500)' }}>
-              {new Date(item.publishedAt).toLocaleDateString('sw-KE')}
+              {item.published_at
+                ? new Date(item.published_at as string).toLocaleDateString('sw-KE')
+                : ''}
             </span>
           </div>
           <h3 className="text-white font-semibold text-base mb-2 leading-snug group-hover:text-accent-400 transition-colors"
             style={{ fontFamily: 'var(--font-display)' }}>
-            {item.title[lang]}
+            {l(item, 'title', lang)}
           </h3>
           <p className="text-sm leading-relaxed" style={{ color: 'var(--color-muted)' }}>
-            {item.excerpt[lang].substring(0, 90)}...
+            {l(item, 'excerpt', lang).substring(0, 90)}...
           </p>
           <div className="mt-4 flex items-center gap-2 text-xs font-medium"
             style={{ color: 'var(--color-accent-400)' }}>

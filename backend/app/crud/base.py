@@ -27,8 +27,7 @@ class CRUDBase(Generic[ModelT]):
 
     def update(self, db: Session, *, db_obj: ModelT, obj_in: dict) -> ModelT:
         for field, value in obj_in.items():
-            if value is not None:
-                setattr(db_obj, field, value)
+            setattr(db_obj, field, value)
         db.commit()
         db.refresh(db_obj)
         return db_obj

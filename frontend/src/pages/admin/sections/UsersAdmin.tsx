@@ -28,7 +28,7 @@ export default function UsersAdmin() {
   const create = useCreateUser()
   const del = useDeleteUser()
 
-  const items = ((users as any[]) ?? []).filter(u =>
+  const items = ((users as any)?.items ?? (Array.isArray(users) ? users : [])).filter((u: any) =>
     !search ||
     u.name?.toLowerCase().includes(search.toLowerCase()) ||
     u.email?.toLowerCase().includes(search.toLowerCase())

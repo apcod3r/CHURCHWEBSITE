@@ -28,7 +28,7 @@ export default function BranchesAdmin() {
   const { data: branches, isLoading, isError } = useBranches()
   const qc = useQueryClient()
 
-  const items = ((branches as any[]) ?? []).filter(b =>
+  const items = ((branches as any)?.items ?? []).filter((b: any) =>
     !search || b.name?.toLowerCase().includes(search.toLowerCase())
   )
 

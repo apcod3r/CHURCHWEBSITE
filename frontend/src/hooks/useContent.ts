@@ -2,7 +2,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import {
   newsService, eventsService, leadersService, programsService,
   branchesService, departmentsService, sermonsService, galleryService,
-  contactService, usersService, mediaService,
+  contactService, usersService, mediaService, heroService, verseService,
 } from '../services/content.service'
 
 // ── Query keys ────────────────────────────────────────────────────────────────
@@ -96,15 +96,43 @@ export function useUpdateProgram(id: number) {
   const qc = useQueryClient()
   return useMutation({ mutationFn: (b: unknown) => programsService.update(id, b), onSuccess: () => qc.invalidateQueries({ queryKey: ['programs'] }) })
 }
+export function useDeleteProgram() {
+  const qc = useQueryClient()
+  return useMutation({ mutationFn: programsService.remove, onSuccess: () => qc.invalidateQueries({ queryKey: ['programs'] }) })
+}
 
 // ── Branches ─────────────────────────────────────────────────────────────────
-export function useBranches() {
-  return useQuery({ queryKey: KEYS.branches, queryFn: branchesService.list })
+export function useBranches(params?: { page?: number; per_page?: number }) {
+  return useQuery({ queryKey: [...KEYS.branches, params], queryFn: () => branchesService.list(params) })
+}
+export function useCreateBranch() {
+  const qc = useQueryClient()
+  return useMutation({ mutationFn: branchesService.create, onSuccess: () => qc.invalidateQueries({ queryKey: KEYS.branches }) })
+}
+export function useUpdateBranch(id: number) {
+  const qc = useQueryClient()
+  return useMutation({ mutationFn: (b: unknown) => branchesService.update(id, b), onSuccess: () => qc.invalidateQueries({ queryKey: KEYS.branches }) })
+}
+export function useDeleteBranch() {
+  const qc = useQueryClient()
+  return useMutation({ mutationFn: branchesService.remove, onSuccess: () => qc.invalidateQueries({ queryKey: KEYS.branches }) })
 }
 
 // ── Departments ──────────────────────────────────────────────────────────────
 export function useDepartments() {
   return useQuery({ queryKey: KEYS.departments, queryFn: departmentsService.list })
+}
+export function useCreateDepartment() {
+  const qc = useQueryClient()
+  return useMutation({ mutationFn: departmentsService.create, onSuccess: () => qc.invalidateQueries({ queryKey: KEYS.departments }) })
+}
+export function useUpdateDepartment(id: number) {
+  const qc = useQueryClient()
+  return useMutation({ mutationFn: (b: unknown) => departmentsService.update(id, b), onSuccess: () => qc.invalidateQueries({ queryKey: KEYS.departments }) })
+}
+export function useDeleteDepartment() {
+  const qc = useQueryClient()
+  return useMutation({ mutationFn: departmentsService.remove, onSuccess: () => qc.invalidateQueries({ queryKey: KEYS.departments }) })
 }
 
 // ── Sermons ──────────────────────────────────────────────────────────────────
@@ -115,10 +143,30 @@ export function useCreateSermon() {
   const qc = useQueryClient()
   return useMutation({ mutationFn: sermonsService.create, onSuccess: () => qc.invalidateQueries({ queryKey: ['sermons'] }) })
 }
+export function useUpdateSermon(id: number) {
+  const qc = useQueryClient()
+  return useMutation({ mutationFn: (b: unknown) => sermonsService.update(id, b), onSuccess: () => qc.invalidateQueries({ queryKey: ['sermons'] }) })
+}
+export function useDeleteSermon() {
+  const qc = useQueryClient()
+  return useMutation({ mutationFn: sermonsService.remove, onSuccess: () => qc.invalidateQueries({ queryKey: ['sermons'] }) })
+}
 
 // ── Gallery ──────────────────────────────────────────────────────────────────
 export function useGallery(params?: { page?: number; per_page?: number }) {
   return useQuery({ queryKey: KEYS.gallery(params), queryFn: () => galleryService.list(params) })
+}
+export function useCreateAlbum() {
+  const qc = useQueryClient()
+  return useMutation({ mutationFn: galleryService.create, onSuccess: () => qc.invalidateQueries({ queryKey: ['gallery'] }) })
+}
+export function useUpdateAlbum(id: number) {
+  const qc = useQueryClient()
+  return useMutation({ mutationFn: (b: unknown) => galleryService.update(id, b), onSuccess: () => qc.invalidateQueries({ queryKey: ['gallery'] }) })
+}
+export function useDeleteAlbum() {
+  const qc = useQueryClient()
+  return useMutation({ mutationFn: galleryService.remove, onSuccess: () => qc.invalidateQueries({ queryKey: ['gallery'] }) })
 }
 
 // ── Contact ──────────────────────────────────────────────────────────────────
@@ -139,6 +187,47 @@ export function usePrayerRequests() {
 export function useUploadMedia() {
   return useMutation({ mutationFn: mediaService.upload })
 }
+export function useDeleteMedia() {
+  return useMutation({ mutationFn: mediaService.delete })
+}
+
+// ── Hero settings ─────────────────────────────────────────────────────────────
+export function useHeroSettings() {
+  return useQuery({ queryKey: ['hero'], queryFn: heroService.get, staleTime: 60_000 })
+}
+export function useUpdateHeroSettings() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: heroService.update,
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['hero'] }),
+  })
+}
+
+// ── Daily verses ──────────────────────────────────────────────────────────────
+export function useVerses(params?: { page?: number; per_page?: number }) {
+  return useQuery({ queryKey: ['verses', params], queryFn: () => verseService.list(params) })
+}
+export function useCreateVerse() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: verseService.create,
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['verses'] }),
+  })
+}
+export function useUpdateVerse(id: number) {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: (b: unknown) => verseService.update(id, b),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['verses'] }),
+  })
+}
+export function useDeleteVerse() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: verseService.remove,
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['verses'] }),
+  })
+}
 
 // ── Users ─────────────────────────────────────────────────────────────────────
 export function useUsers() {
@@ -147,6 +236,10 @@ export function useUsers() {
 export function useCreateUser() {
   const qc = useQueryClient()
   return useMutation({ mutationFn: usersService.create, onSuccess: () => qc.invalidateQueries({ queryKey: KEYS.users }) })
+}
+export function useUpdateUser(id: number) {
+  const qc = useQueryClient()
+  return useMutation({ mutationFn: (b: unknown) => usersService.update(id, b), onSuccess: () => qc.invalidateQueries({ queryKey: KEYS.users }) })
 }
 export function useDeleteUser() {
   const qc = useQueryClient()

@@ -3,7 +3,7 @@ import { Calendar } from 'lucide-react'
 import toast from 'react-hot-toast'
 import AdminShell from '../../../components/admin/AdminShell'
 import AdminModal, {
-  FormField, TextInput, SelectInput, Toggle, BilingualRow,
+  FormField, TextInput, SelectInput, Toggle, BilingualRow, ImageUpload,
   AdminTable, AdminTr, AdminTd, RowActions, StatusBadge,
 } from '../../../components/admin/AdminModal'
 import { useEvents, useCreateEvent, useUpdateEvent, useDeleteEvent } from '../../../hooks/useContent'
@@ -135,9 +135,7 @@ export default function EventsAdmin() {
           sw={form.location_sw} en={form.location_en}
           onSwChange={f('location_sw')} onEnChange={f('location_en')} placeholder="Mahali pa tukio" />
 
-        <FormField label="Picha (URL)">
-          <TextInput value={form.image} onChange={f('image') as (v: string) => void} placeholder="https://..." />
-        </FormField>
+        <ImageUpload label="Picha ya Tukio" value={form.image} onChange={f('image') as (v: string) => void} />
 
         <div className="flex gap-6">
           <Toggle value={form.featured} onChange={f('featured') as (v: boolean) => void} label="Tukio Maarufu" />

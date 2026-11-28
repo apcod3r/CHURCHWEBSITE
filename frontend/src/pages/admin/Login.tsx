@@ -1,21 +1,30 @@
-import { useState, type FormEvent } from 'react'
+import { useState, type FormEvent, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Lock, Mail, Eye, EyeOff, AlertCircle } from 'lucide-react'
 import { useAuth } from '../../contexts/AuthContext'
 
+const ADMIN_ROLES = ['super_admin', 'admin', 'editor']
+
 export default function AdminLogin() {
-  const { login } = useAuth()
+  const { login, isAuthenticated, user, loading: authLoading } = useAuth()
   const navigate = useNavigate()
+
+  useEffect(() => {
+    if (!authLoading && isAuthenticated && user && ADMIN_ROLES.includes(user.role)) {
+      navigate('/admin', { replace: true })
+    }
+  }, [authLoading, isAuthenticated, user, navigate])
+
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPw, setShowPw] = useState(false)
-  const [loading, setLoading] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault()
-    setLoading(true)
+    setSubmitting(true)
     setError('')
     try {
       await login(email, password)
@@ -23,7 +32,7 @@ export default function AdminLogin() {
     } catch {
       setError('Barua pepe au nywila si sahihi. Jaribu tena.')
     } finally {
-      setLoading(false)
+      setSubmitting(false)
     }
   }
 
@@ -133,10 +142,10 @@ export default function AdminLogin() {
 
             <button
               type="submit"
-              disabled={loading}
+              disabled={submitting}
               className="btn-primary w-full justify-center disabled:opacity-60 disabled:cursor-not-allowed"
             >
-              {loading ? (
+              {submitting ? (
                 <span className="flex items-center gap-2">
                   <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                   Inaingia...

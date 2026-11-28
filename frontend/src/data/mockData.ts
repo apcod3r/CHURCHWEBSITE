@@ -12,15 +12,15 @@ export const mockNews: NewsItem[] = [
     id: '1',
     title: {
       sw: 'Sinodi ya Jimbo la Kusini Magharibi – Mbeya 2024',
-      en: 'Southern Western Diocese Synod – Mbeya 2024',
+      en: 'Southern Western Province Synod – Mbeya 2024',
     },
     excerpt: {
       sw: 'Sinodi ya mwaka ya Jimbo la Kusini Magharibi ilifanyika Mbeya na kushirikiana makanisa yote ya jimbo. Maamuzi muhimu yalifanywa kuhusu mwelekeo wa kanisa.',
-      en: 'The annual synod of the Southern Western Diocese was held in Mbeya, bringing together all congregations of the diocese. Key decisions were made regarding the direction of the church.',
+      en: 'The annual synod of the Southern Western Province was held in Mbeya, bringing together all congregations of the province. Key decisions were made regarding the direction of the church.',
     },
     content: {
       sw: 'Sinodi ya mwaka ya Jimbo la Kusini Magharibi ilifanyika Mbeya na kushirikiana makanisa yote ya jimbo...',
-      en: 'The annual synod of the Southern Western Diocese was held in Mbeya...',
+      en: 'The annual synod of the Southern Western Province was held in Mbeya...',
     },
     image: PLACEHOLDER(800, 450, 'Sinodi+2024'),
     category: 'matukio',
@@ -73,7 +73,7 @@ export const mockNews: NewsItem[] = [
     },
     excerpt: {
       sw: 'Vijana wa Jimbo la Kusini Magharibi wanaalikwa kwenye kambi ya vijana itakayofanyika Tukuyu mwezi huu.',
-      en: 'Youth of the Southern Western Diocese are invited to the youth camp taking place in Tukuyu this month.',
+      en: 'Youth of the Southern Western Province are invited to the youth camp taking place in Tukuyu this month.',
     },
     content: { sw: '...', en: '...' },
     image: PLACEHOLDER(800, 450, 'Vijana+Tukuyu'),
@@ -105,11 +105,11 @@ export const mockNews: NewsItem[] = [
     id: '6',
     title: {
       sw: 'Uzinduzi wa Mfumo Mpya wa Kidijitali wa Jimbo',
-      en: 'Launch of New Diocese Digital Platform',
+      en: 'Launch of New Province Digital Platform',
     },
     excerpt: {
       sw: 'Jimbo la Kusini Magharibi limezindua mfumo mpya wa kidijitali wa kusimamia huduma, habari na mawasiliano ya kanisa.',
-      en: 'The Southern Western Diocese has launched a new digital platform to manage church services, news, and communications.',
+      en: 'The Southern Western Province has launched a new digital platform to manage church services, news, and communications.',
     },
     content: { sw: '...', en: '...' },
     image: PLACEHOLDER(800, 450, 'Digital+Jimbo'),
@@ -142,7 +142,7 @@ export const mockEvents: Event[] = [
     title: { sw: 'Mkutano wa UMKV – Wanawake wa Moravian', en: 'UMKV Meeting – Moravian Women' },
     description: {
       sw: 'Mkutano wa kila mwezi wa Umoja wa Makanisa ya Kikristo Wanawake (UMKV) wa Jimbo.',
-      en: 'Monthly meeting of the Union of Christian Church Women (UMKV) of the Diocese.',
+      en: 'Monthly meeting of the Union of Christian Church Women (UMKV) of the Province.',
     },
     date: '2024-07-24',
     time: '14:00',
@@ -153,10 +153,10 @@ export const mockEvents: Event[] = [
   },
   {
     id: '3',
-    title: { sw: 'Siku ya Maombi ya Jimbo', en: 'Diocese Prayer Day' },
+    title: { sw: 'Siku ya Maombi ya Jimbo', en: 'Province Prayer Day' },
     description: {
       sw: 'Siku maalum ya maombi ya jimbo lote ambapo makanisa yote yanaabudu pamoja kwa moyo mmoja.',
-      en: 'Special diocese-wide prayer day where all congregations worship together with one heart.',
+      en: 'Special province-wide prayer day where all congregations worship together with one heart.',
     },
     date: '2024-07-26',
     time: '06:00',
@@ -170,7 +170,7 @@ export const mockEvents: Event[] = [
     title: { sw: 'Kambi ya Vijana – Tukuyu', en: 'Youth Camp – Tukuyu' },
     description: {
       sw: 'Kambi ya vijana wa Jimbo la Kusini Magharibi inayofanyika Tukuyu. Vijana wote kutoka makanisa yote wanaalikwa.',
-      en: 'Youth camp of the Southern Western Diocese taking place in Tukuyu. All youth from all churches are invited.',
+      en: 'Youth camp of the Southern Western Province taking place in Tukuyu. All youth from all churches are invited.',
     },
     date: '2024-08-02',
     time: '10:00',
@@ -186,10 +186,10 @@ export const mockLeaders: Leader[] = [
   {
     id: '1',
     name: 'Askofu Dkt. Elibariki Mwakasege',
-    role: { sw: 'Askofu wa Jimbo la Kusini Magharibi', en: 'Bishop of the Southern Western Diocese' },
+    role: { sw: 'Askofu wa Jimbo la Kusini Magharibi', en: 'Bishop of the Southern Western Province' },
     bio: {
       sw: 'Askofu wa Jimbo la Kusini Magharibi wa Kanisa la Moravian Tanzania. Ana shahada ya Daktari wa Theolojia na amehudumu kwa uaminifu kwa zaidi ya miaka 20 katika uongozi wa kanisa.',
-      en: 'Bishop of the Southern Western Diocese of the Moravian Church Tanzania. Holds a Doctor of Theology and has faithfully served in church leadership for over 20 years.',
+      en: 'Bishop of the Southern Western Province of the Moravian Church Tanzania. Holds a Doctor of Theology and has faithfully served in church leadership for over 20 years.',
     },
     image: PLACEHOLDER(400, 400, 'Askofu'),
     email: 'askofu@moravian-tz.or.tz',
@@ -199,10 +199,10 @@ export const mockLeaders: Leader[] = [
   {
     id: '2',
     name: 'Rev. Zakaria Mwailembe',
-    role: { sw: 'Katibu Mkuu wa Jimbo', en: 'Diocese General Secretary' },
+    role: { sw: 'Katibu Mkuu wa Jimbo', en: 'Province General Secretary' },
     bio: {
       sw: 'Katibu Mkuu anayesimamia shughuli za kila siku za Jimbo la Kusini Magharibi. Ana uzoefu wa miaka 15 katika usimamizi wa kanisa.',
-      en: 'General Secretary overseeing the day-to-day operations of the Southern Western Diocese. Has 15 years of church administration experience.',
+      en: 'General Secretary overseeing the day-to-day operations of the Southern Western Province. Has 15 years of church administration experience.',
     },
     image: PLACEHOLDER(400, 400, 'Katibu'),
     email: 'katibu@moravian-tz.or.tz',
@@ -215,7 +215,7 @@ export const mockLeaders: Leader[] = [
     role: { sw: 'Mchungaji – Idara ya Wanawake na Familia', en: 'Pastor – Women & Family Department' },
     bio: {
       sw: 'Anahudumu katika idara ya wanawake na familia kwa nguvu na dhamira ya kweli. Amefanya kazi katika Jimbo kwa zaidi ya miaka 12.',
-      en: 'Serves in the women and family department with strength and true purpose. Has worked in the Diocese for over 12 years.',
+      en: 'Serves in the women and family department with strength and true purpose. Has worked in the Province for over 12 years.',
     },
     image: PLACEHOLDER(400, 400, 'Magdalena'),
     email: 'wanawake@moravian-tz.or.tz',
@@ -228,7 +228,7 @@ export const mockLeaders: Leader[] = [
     role: { sw: 'Mchungaji – Idara ya Vijana', en: 'Pastor – Youth Department' },
     bio: {
       sw: 'Mchungaji anayehusika na vijana wa Jimbo. Anafanya kazi kwa bidii kuwaelekeza vijana katika njia ya Mungu na maendeleo ya kibinafsi.',
-      en: 'Pastor responsible for the Diocese youth. Works diligently to guide youth in the way of God and personal development.',
+      en: 'Pastor responsible for the Province youth. Works diligently to guide youth in the way of God and personal development.',
     },
     image: PLACEHOLDER(400, 400, 'Sostenes'),
     email: 'vijana@moravian-tz.or.tz',
@@ -238,10 +238,10 @@ export const mockLeaders: Leader[] = [
   {
     id: '5',
     name: 'Bi. Rehema Mwangoka',
-    role: { sw: 'Sekretari wa Ofisi ya Jimbo', en: 'Diocese Office Secretary' },
+    role: { sw: 'Sekretari wa Ofisi ya Jimbo', en: 'Province Office Secretary' },
     bio: {
       sw: 'Sekretari wa Ofisi ya Jimbo anayesimamia mawasiliano ya kila siku na shughuli za ofisi. Ana uzoefu wa miaka 8 katika kazi hii.',
-      en: 'Diocese Office Secretary managing daily communications and office activities. Has 8 years of experience in this role.',
+      en: 'Province Office Secretary managing daily communications and office activities. Has 8 years of experience in this role.',
     },
     image: PLACEHOLDER(400, 400, 'Rehema'),
     email: 'ofisi@moravian-tz.or.tz',
@@ -251,10 +251,10 @@ export const mockLeaders: Leader[] = [
   {
     id: '6',
     name: 'Bw. Daudi Mwamtemi',
-    role: { sw: 'Mhazini Mkuu wa Jimbo', en: 'Diocese Chief Treasurer' },
+    role: { sw: 'Mhazini Mkuu wa Jimbo', en: 'Province Chief Treasurer' },
     bio: {
       sw: 'Mhazini Mkuu anayesimamia fedha za Jimbo kwa uwazi na uaminifu. Ana CPA na uzoefu wa miaka 14 katika usimamizi wa fedha za kanisa.',
-      en: 'Chief Treasurer overseeing Diocese finances with transparency and integrity. Holds CPA and has 14 years of church financial management experience.',
+      en: 'Chief Treasurer overseeing Province finances with transparency and integrity. Holds CPA and has 14 years of church financial management experience.',
     },
     image: PLACEHOLDER(400, 400, 'Daudi'),
     email: 'hazina@moravian-tz.or.tz',
@@ -460,7 +460,7 @@ export const mockDepartments: Department[] = [
     name: { sw: 'UMKV – Wanawake wa Moravian', en: 'UMKV – Moravian Women' },
     description: {
       sw: 'Umoja wa Makanisa ya Kikristo Wanawake (UMKV) unawakuza wanawake katika imani, familia, na maendeleo ya kiuchumi. Tuna vikundi vya UMKV katika makanisa yote ya Jimbo la Kusini Magharibi.',
-      en: 'The Union of Christian Church Women (UMKV) empowers women in faith, family and economic development. We have UMKV groups in all churches of the Southern Western Diocese.',
+      en: 'The Union of Christian Church Women (UMKV) empowers women in faith, family and economic development. We have UMKV groups in all churches of the Southern Western Province.',
     },
     leader: 'Rev. Magdalena Mwakabanga',
     leaderImage: PLACEHOLDER(200, 200, 'Magdalena'),
@@ -548,7 +548,7 @@ export const mockDepartments: Department[] = [
     icon: 'Globe',
     activities: [
       { sw: 'Hospitali ya Moravian Mbeya', en: 'Moravian Hospital Mbeya' },
-      { sw: 'Shule za Moravian Jimbo', en: 'Moravian Diocese Schools' },
+      { sw: 'Shule za Moravian Jimbo', en: 'Moravian Province Schools' },
       { sw: 'Mradi wa Maji Safi – Rungwe', en: 'Clean Water Project – Rungwe' },
       { sw: 'Msaada kwa Wakulima', en: 'Farmer Support Program' },
     ],
@@ -634,7 +634,7 @@ export const mockHistory: HistoryMilestone[] = [
     title: { sw: 'Hospitali ya Moravian Inaanzishwa', en: 'Moravian Hospital Established' },
     description: {
       sw: 'Hospitali ya Moravian ilianzishwa katika eneo la Jimbo ili kutoa huduma za afya kwa watu wa mkoa wa Mbeya na jirani. Hospitali hii bado inahudumu hadi leo.',
-      en: 'Moravian Hospital was established in the Diocese area to provide health services to the people of the Mbeya region and surroundings. This hospital still serves to this day.',
+      en: 'Moravian Hospital was established in the Province area to provide health services to the people of the Mbeya region and surroundings. This hospital still serves to this day.',
     },
     type: 'achievement',
     image: PLACEHOLDER(600, 380, '1926+Hospitali'),
@@ -653,10 +653,10 @@ export const mockHistory: HistoryMilestone[] = [
   {
     id: '5',
     year: 1988,
-    title: { sw: 'Jimbo la Kusini Magharibi Linaanzishwa', en: 'Southern Western Diocese Established' },
+    title: { sw: 'Jimbo la Kusini Magharibi Linaanzishwa', en: 'Southern Western Province Established' },
     description: {
       sw: 'Jimbo la Kusini Magharibi lilianzishwa rasmi kama jimbo huru ndani ya Kanisa la Moravian Tanzania, na makao makuu yake yakiwa Mbeya.',
-      en: 'The Southern Western Diocese was formally established as an independent diocese within the Moravian Church Tanzania, with its headquarters in Mbeya.',
+      en: 'The Southern Western Province was formally established as an independent province within the Moravian Church Tanzania, with its headquarters in Mbeya.',
     },
     type: 'founding',
     image: PLACEHOLDER(600, 380, '1988+Jimbo'),
@@ -664,10 +664,10 @@ export const mockHistory: HistoryMilestone[] = [
   {
     id: '6',
     year: 2024,
-    title: { sw: 'Mfumo wa Kidijitali wa Jimbo', en: 'Diocese Digital Platform' },
+    title: { sw: 'Mfumo wa Kidijitali wa Jimbo', en: 'Province Digital Platform' },
     description: {
       sw: 'Uzinduzi wa mfumo mpya wa kidijitali wa Jimbo la Kusini Magharibi ili kuwafikia waumini wote kwa habari, ibada na mawasiliano ya kisasa ya Kikristo.',
-      en: 'Launch of the new digital platform of the Southern Western Diocese to reach all believers with news, worship and modern Christian communications.',
+      en: 'Launch of the new digital platform of the Southern Western Province to reach all believers with news, worship and modern Christian communications.',
     },
     type: 'achievement',
     image: PLACEHOLDER(600, 380, '2024+Digital'),
@@ -678,10 +678,10 @@ export const mockHistory: HistoryMilestone[] = [
 export const mockGallery: GalleryAlbum[] = [
   {
     id: '1',
-    title: { sw: 'Sinodi ya Jimbo – Mbeya 2024', en: 'Diocese Synod – Mbeya 2024' },
+    title: { sw: 'Sinodi ya Jimbo – Mbeya 2024', en: 'Province Synod – Mbeya 2024' },
     description: {
       sw: 'Picha za sinodi kuu ya mwaka ya Jimbo la Kusini Magharibi iliyofanyika Mbeya mwaka 2024.',
-      en: 'Photos from the annual major synod of the Southern Western Diocese held in Mbeya 2024.',
+      en: 'Photos from the annual major synod of the Southern Western Province held in Mbeya 2024.',
     },
     coverImage: PLACEHOLDER(600, 400, 'Sinodi+Mbeya'),
     photos: Array.from({ length: 8 }, (_, i) => PLACEHOLDER(800, 600, `Sinodi+${i + 1}`)),

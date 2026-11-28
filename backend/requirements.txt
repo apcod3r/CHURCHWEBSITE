@@ -2,16 +2,17 @@ fastapi==0.115.0
 uvicorn[standard]==0.30.6
 sqlalchemy==2.0.35
 alembic==1.13.3
-# psycopg2-binary only needed in production with PostgreSQL
-# install separately: pip install "psycopg[binary]" for production
+psycopg2-binary==2.9.10
 pydantic[email]==2.13.4
 pydantic-settings==2.14.1
 python-jose[cryptography]==3.3.0
 bcrypt==5.0.0
 python-multipart==0.0.12
-# pillow added in Docker build (needs zlib system headers)
 python-dotenv==1.0.1
 slowapi==0.1.9
+cachetools==5.5.0
 httpx==0.27.2
 pytest==8.3.3
 pytest-asyncio==0.24.0
+Pillow==11.0.0
+nh3==0.2.18

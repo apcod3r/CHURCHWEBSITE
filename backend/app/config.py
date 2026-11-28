@@ -15,9 +15,10 @@ class Settings(BaseSettings):
     ALLOWED_ORIGINS: str = "http://localhost:5173"
     API_V1_PREFIX: str = "/api/v1"
     MEDIA_DIR: str = "./media_uploads"
-    MAX_UPLOAD_SIZE_MB: int = 10
+    MAX_UPLOAD_SIZE_MB: int = 200
     FIRST_SUPERUSER_EMAIL: str = "admin@moravian-tz.or.tz"
     FIRST_SUPERUSER_PASSWORD: str = "admin123"
+    TRANSLATE_CONTACT_EMAIL: str = ""
 
     @property
     def origins(self) -> List[str]:

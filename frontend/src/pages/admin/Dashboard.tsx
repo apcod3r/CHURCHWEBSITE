@@ -57,7 +57,7 @@ export default function Dashboard() {
     { label: 'Matukio', value: (events as any)?.total ?? 0, icon: Calendar, color: 'var(--color-gold-500)', path: '/admin/events', loading: lEvents },
     { label: 'Viongozi', value: ((leaders as any[]) ?? []).length, icon: Users, color: '#10b981', path: '/admin/leaders', loading: lLeaders },
     { label: 'Programu', value: (programs as any)?.total ?? 0, icon: Activity, color: 'var(--color-crimson-500)', path: '/admin/programs', loading: lPrograms },
-    { label: 'Matawi', value: ((branches as any[]) ?? []).length, icon: GitBranch, color: '#06b6d4', path: '/admin/branches', loading: lBranches },
+    { label: 'Matawi', value: (branches as any)?.total ?? 0, icon: GitBranch, color: '#06b6d4', path: '/admin/branches', loading: lBranches },
     { label: 'Mahubiri', value: (sermons as any)?.total ?? 0, icon: Radio, color: '#8b5cf6', path: '/admin/media', loading: lSermons },
   ]
 

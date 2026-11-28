@@ -3,3 +3,7 @@ dist/
 .env
 .env.local
 *.log
+backend/venv_linux/
+backend/.venv/
+backend/media_uploads/
+frontend/.env.production

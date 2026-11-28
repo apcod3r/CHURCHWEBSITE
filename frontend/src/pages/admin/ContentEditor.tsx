@@ -6,6 +6,7 @@ import BranchesAdmin from './sections/BranchesAdmin'
 import MediaAdmin from './sections/MediaAdmin'
 import GalleryAdmin from './sections/GalleryAdmin'
 import UsersAdmin from './sections/UsersAdmin'
+import HeroAdmin from './sections/HeroAdmin'
 
 interface ContentEditorProps {
   type: string
@@ -21,6 +22,7 @@ export default function ContentEditor({ type }: ContentEditorProps) {
     case 'media':    return <MediaAdmin />
     case 'gallery':  return <GalleryAdmin />
     case 'users':    return <UsersAdmin />
+    case 'hero':     return <HeroAdmin />
     case 'settings': return <SettingsPlaceholder />
     default:         return <div className="text-white p-8">Sehemu hii haijatekelezwa bado.</div>
   }

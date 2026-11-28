@@ -1,12 +1,22 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { motion } from 'framer-motion'
 import { MapPin, Phone, Mail, Clock, User, ArrowRight } from 'lucide-react'
-import { mockBranches } from '../../data/mockData'
-import type { Language } from '../../i18n'
+import { useBranches } from '../../hooks/useContent'
+import Pagination from '../../components/ui/Pagination'
+import { l } from '../../utils/lang'
+
+const PER_PAGE = 20
 
 export default function Shirika() {
   const { t, i18n } = useTranslation(['common', 'pages'])
-  const lang = i18n.language as Language
+  const lang = i18n.language
+  const [page, setPage] = useState(1)
+
+  const { data, isLoading, isError } = useBranches({ page, per_page: PER_PAGE })
+  const branches = (data?.items ?? []) as Record<string, unknown>[]
+  const total = data?.total ?? 0
+  const pages = data?.pages ?? 1
 
   return (
     <div>
@@ -30,7 +40,7 @@ export default function Shirika() {
         <div className="section-container">
           <div className="grid grid-cols-3 gap-6 max-w-xl mx-auto text-center">
             {[
-              { value: mockBranches.length, label: 'Matawi' },
+              { value: total || '198+', label: 'Matawi' },
               { value: '4', label: 'Miji Mikubwa' },
               { value: '3,500+', label: 'Wanachama' },
             ].map(({ value, label }) => (
@@ -51,64 +61,108 @@ export default function Shirika() {
           <div className="text-center mb-12">
             <div className="tag mb-4 mx-auto w-fit">Matawi</div>
             <h2 className="section-title text-white">{t('pages:branches.allBranches')}</h2>
+            {total > 0 && (
+              <p className="mt-2 text-sm" style={{ color: 'var(--color-muted)' }}>
+                Ukurasa {page} kati ya {pages} — jumla ya matawi {total}
+              </p>
+            )}
           </div>
-          <div className="grid md:grid-cols-2 gap-6">
-            {mockBranches.map((branch, i) => (
-              <motion.div
-                key={branch.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.5 }}
-                className="card-base overflow-hidden group"
-              >
-                {/* Map placeholder */}
-                <div className="h-48 bg-card-gradient relative overflow-hidden flex items-center justify-center">
-                  <span className="text-4xl font-bold text-white/10" style={{ fontFamily: 'var(--font-display)' }}>
-                    {branch.name.charAt(0)}
-                  </span>
-                  <div className="absolute top-4 left-4">
-                    {i === 0 && <span className="badge-live">Kanisa Kuu</span>}
-                  </div>
-                  <div className="absolute bottom-4 left-4 right-4 glass rounded-xl p-3 flex items-center gap-3">
-                    <MapPin size={16} style={{ color: 'var(--color-accent-400)' }} />
-                    <span className="text-white text-sm font-medium">{branch.location[lang]}</span>
-                  </div>
-                </div>
 
-                <div className="p-6">
-                  <h3 className="text-white font-bold text-lg mb-4" style={{ fontFamily: 'var(--font-display)' }}>
-                    {branch.name}
-                  </h3>
-                  <div className="space-y-3">
-                    <InfoRow icon={User} text={branch.leader} />
-                    <InfoRow icon={Phone} text={branch.phone} />
-                    <InfoRow icon={Mail} text={branch.email} />
-                    <InfoRow icon={Clock} text={branch.serviceTime[lang]} />
-                    <InfoRow icon={MapPin} text={branch.address} />
-                  </div>
-                  <div className="mt-5 flex gap-3">
-                    <a
-                      href={branch.mapUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-primary text-sm flex items-center gap-2"
-                    >
-                      <MapPin size={14} />
-                      <span>Pata Ramani</span>
-                    </a>
-                    <a
-                      href={`tel:${branch.phone}`}
-                      className="btn-outline text-sm flex items-center gap-2"
-                    >
-                      <Phone size={14} />
-                      <span>Piga Simu</span>
-                    </a>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+          {isLoading && (
+            <div className="grid md:grid-cols-2 gap-6">
+              {Array.from({ length: PER_PAGE }).map((_, i) => (
+                <div key={i} className="card-base h-72 animate-pulse" />
+              ))}
+            </div>
+          )}
+
+          {isError && (
+            <div className="text-center py-20">
+              <p style={{ color: 'var(--color-muted)' }}>Hitilafu ya kupakia matawi. Jaribu tena.</p>
+            </div>
+          )}
+
+          {!isLoading && !isError && branches.length === 0 && (
+            <div className="text-center py-20">
+              <p style={{ color: 'var(--color-muted)' }}>Hakuna matawi yaliyoongezwa bado.</p>
+            </div>
+          )}
+
+          {!isLoading && branches.length > 0 && (
+            <>
+              <div className="grid md:grid-cols-2 gap-6">
+                {branches.map((branch: Record<string, unknown>, i: number) => (
+                  <motion.div
+                    key={branch.id as number}
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: (i % PER_PAGE) * 0.05, duration: 0.5 }}
+                    className="card-base overflow-hidden group"
+                  >
+                    {/* Map placeholder */}
+                    <div className="h-48 bg-card-gradient relative overflow-hidden flex items-center justify-center">
+                      <span className="text-4xl font-bold text-white/10" style={{ fontFamily: 'var(--font-display)' }}>
+                        {(branch.name as string)?.charAt(0)}
+                      </span>
+                      {i === 0 && page === 1 && (
+                        <div className="absolute top-4 left-4">
+                          <span className="badge-live">Kanisa Kuu</span>
+                        </div>
+                      )}
+                      <div className="absolute bottom-4 left-4 right-4 glass rounded-xl p-3 flex items-center gap-3">
+                        <MapPin size={16} style={{ color: 'var(--color-accent-400)' }} />
+                        <span className="text-white text-sm font-medium">{l(branch, 'location', lang)}</span>
+                      </div>
+                    </div>
+
+                    <div className="p-6">
+                      <h3 className="text-white font-bold text-lg mb-4" style={{ fontFamily: 'var(--font-display)' }}>
+                        {branch.name as string}
+                      </h3>
+                      <div className="space-y-3">
+                        {!!branch.leader && <InfoRow icon={User} text={branch.leader as string} />}
+                        {!!branch.phone && <InfoRow icon={Phone} text={branch.phone as string} />}
+                        {!!branch.email && <InfoRow icon={Mail} text={branch.email as string} />}
+                        <InfoRow icon={Clock} text={l(branch, 'service_time', lang)} />
+                        {!!branch.address && <InfoRow icon={MapPin} text={branch.address as string} />}
+                      </div>
+                      <div className="mt-5 flex gap-3 flex-wrap">
+                        {!!branch.map_url && (
+                          <a
+                            href={branch.map_url as string}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-primary text-sm flex items-center gap-2"
+                          >
+                            <MapPin size={14} />
+                            <span>Pata Ramani</span>
+                          </a>
+                        )}
+                        {!!branch.phone && (
+                          <a
+                            href={`tel:${branch.phone as string}`}
+                            className="btn-outline text-sm flex items-center gap-2"
+                          >
+                            <Phone size={14} />
+                            <span>Piga Simu</span>
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+
+              <Pagination
+                page={page}
+                pages={pages}
+                total={total}
+                perPage={PER_PAGE}
+                onPage={(p) => { setPage(p); window.scrollTo({ top: 0, behavior: 'smooth' }) }}
+              />
+            </>
+          )}
         </div>
       </section>
 
