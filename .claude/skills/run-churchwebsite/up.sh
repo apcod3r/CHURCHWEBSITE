@@ -10,7 +10,13 @@ NPM=$(command -v npm || echo "$HOME/.local/bin/npm")
 if [ "${1:-}" = stop ]; then
   pkill -f "uvicorn app.main:app" && echo "backend stopped" || echo "backend not running"
   pkill -f "$ROOT/frontend/node_modules/.bin/vite" && echo "frontend stopped" || echo "frontend not running"
-  exit 0
+  # Wait for the ports to close: a dying server still answers for a moment, and an
+  # immediate `up.sh` would then skip starting a new one.
+  for _ in $(seq 1 30); do
+    ss -ltn | grep -qE ':(8000|5173)\b' || exit 0
+    sleep 0.5
+  done
+  echo "warning: port 8000 or 5173 still in use"; exit 1
 fi
 
 pg_isready -q || { echo "PostgreSQL is not accepting connections (pg_isready failed)"; exit 1; }
