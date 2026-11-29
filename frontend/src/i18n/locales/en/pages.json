@@ -61,7 +61,11 @@
     "searchNews": "Search news...",
     "filterBy": "Filter by",
     "allCategories": "All Categories",
-    "noNews": "No news at this time."
+    "noNews": "No news at this time.",
+    "backToNews": "Back to all news",
+    "notFound": "This news article could not be found.",
+    "loadError": "The article could not be loaded. Please try again later.",
+    "by": "By"
   },
   "programs": {
     "pageTitle": "Programs & Projects",

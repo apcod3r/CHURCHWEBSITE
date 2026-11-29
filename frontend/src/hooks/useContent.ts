@@ -26,7 +26,11 @@ export function useNews(params?: { page?: number; per_page?: number; category?: 
   return useQuery({ queryKey: KEYS.news(params), queryFn: () => newsService.list(params) })
 }
 export function useNewsItem(id: number) {
-  return useQuery({ queryKey: KEYS.newsItem(id), queryFn: () => newsService.get(id) })
+  return useQuery({
+    queryKey: KEYS.newsItem(id),
+    queryFn: () => newsService.get(id),
+    enabled: Number.isInteger(id) && id > 0,
+  })
 }
 export function useCreateNews() {
   const qc = useQueryClient()

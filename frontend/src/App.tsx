@@ -11,6 +11,7 @@ import Home from './pages/public/Home'
 import Historia from './pages/public/Historia'
 import Utawala from './pages/public/Utawala'
 import Habari from './pages/public/Habari'
+import HabariDetail from './pages/public/HabariDetail'
 import Programu from './pages/public/Programu'
 import Media from './pages/public/Media'
 import Shirika from './pages/public/Shirika'
@@ -61,7 +62,7 @@ export default function App() {
           <Route path="/historia" element={<Historia />} />
           <Route path="/utawala" element={<Utawala />} />
           <Route path="/habari" element={<Habari />} />
-          <Route path="/habari/:id" element={<Habari />} />
+          <Route path="/habari/:id" element={<HabariDetail />} />
           <Route path="/programu" element={<Programu />} />
           <Route path="/media" element={<Media />} />
           <Route path="/media/tv" element={<Media />} />

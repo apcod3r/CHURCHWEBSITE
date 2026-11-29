@@ -61,7 +61,11 @@
     "searchNews": "Tafuta habari...",
     "filterBy": "Chuja kwa",
     "allCategories": "Kategoria Zote",
-    "noNews": "Hakuna habari kwa wakati huu."
+    "noNews": "Hakuna habari kwa wakati huu.",
+    "backToNews": "Rudi kwenye habari zote",
+    "notFound": "Habari hii haipatikani.",
+    "loadError": "Imeshindwa kupakia habari. Jaribu tena baadaye.",
+    "by": "Na"
   },
   "programs": {
     "pageTitle": "Programu na Miradi",
