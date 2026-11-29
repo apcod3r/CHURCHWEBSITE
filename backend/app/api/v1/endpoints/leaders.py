@@ -3,7 +3,7 @@ from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
-from app.dependencies import get_db, get_current_editor, get_optional_editor
+from app.dependencies import get_db, get_current_editor, get_optional_editor, get_drafts_editor
 from app.models.leader import Leader
 from app.models.user import User
 from app.crud import crud_leader
@@ -17,7 +17,7 @@ _PREFIX = "leaders:"
 @router.get("/", response_model=list[LeaderResponse])
 def list_leaders(
     include_drafts: bool = Query(False),
-    staff: Optional[User] = Depends(get_optional_editor),
+    staff: Optional[User] = Depends(get_drafts_editor),
     db: Session = Depends(get_db),
 ):
     """Public: active leaders only. Staff asking with include_drafts also get hidden ones."""

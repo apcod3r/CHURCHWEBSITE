@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from app.core.cache import cache_delete_prefix, cache_get, cache_set
 from app.crud import crud_history
-from app.dependencies import get_current_editor, get_db, get_optional_editor
+from app.dependencies import get_current_editor, get_db, get_optional_editor, get_drafts_editor
 from app.models.history import HistoryMilestone
 from app.models.user import User
 from app.schemas.history import HistoryCreate, HistoryResponse, HistoryUpdate
@@ -17,7 +17,7 @@ _PREFIX = "history:"
 @router.get("/", response_model=list[HistoryResponse])
 def list_history(
     include_drafts: bool = Query(False),
-    staff: Optional[User] = Depends(get_optional_editor),
+    staff: Optional[User] = Depends(get_drafts_editor),
     db: Session = Depends(get_db),
 ):
     show_drafts = include_drafts and staff is not None

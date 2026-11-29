@@ -1,5 +1,5 @@
 from typing import Generator, Optional
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, HTTPException, Query, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
 from app.database import SessionLocal
@@ -62,3 +62,26 @@ def get_optional_editor(
     if not user or not user.is_active or user.role not in _STAFF_ROLES:
         return None
     return user
+
+
+def get_drafts_editor(
+    include_drafts: bool = Query(False),
+    credentials: Optional[HTTPAuthorizationCredentials] = Depends(_optional_bearer),
+    db: Session = Depends(get_db),
+) -> Optional[User]:
+    """For list endpoints. The staff member allowed to see hidden items, or None.
+
+    No login, or a signed-in non-staff user: None (the public list). But a login that
+    is *sent* and is expired or invalid while asking for hidden items gets 401, so the
+    admin app refreshes it and retries instead of quietly showing the public list
+    (which made hidden items look deleted once a 30-minute login ran out).
+    """
+    if not include_drafts or credentials is None:
+        return None
+    payload = decode_token(credentials.credentials)
+    if not payload or payload.get("type") != "access":
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid or expired token.")
+    user = crud_user.get(db, int(payload["sub"]))
+    if not user or not user.is_active:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="User not found or inactive.")
+    return user if user.role in _STAFF_ROLES else None

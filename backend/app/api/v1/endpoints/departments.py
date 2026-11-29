@@ -3,7 +3,7 @@ from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
-from app.dependencies import get_db, get_current_editor, get_optional_editor
+from app.dependencies import get_db, get_current_editor, get_optional_editor, get_drafts_editor
 from app.api.v1.visibility import show_hidden, visible_query, get_visible_or_404
 from app.models.department import Department
 from app.models.user import User
@@ -19,7 +19,7 @@ _PREFIX = "departments:"
 @router.get("/", response_model=list[DepartmentResponse])
 def list_departments(
     include_drafts: bool = Query(False),
-    staff: Optional[User] = Depends(get_optional_editor),
+    staff: Optional[User] = Depends(get_drafts_editor),
     db: Session = Depends(get_db),
 ):
     hidden_ok = show_hidden(include_drafts, staff)
