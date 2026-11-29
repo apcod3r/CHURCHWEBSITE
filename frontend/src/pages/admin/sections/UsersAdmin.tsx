@@ -7,6 +7,8 @@ import AdminModal, {
   AdminTable, AdminTr, AdminTd, RowActions, RoleBadge, StatusBadge,
 } from '../../../components/admin/AdminModal'
 import { useUsers, useCreateUser, useDeleteUser } from '../../../hooks/useContent'
+import { usersService } from '../../../services/content.service'
+import { useTranslation } from 'react-i18next'
 import { useAuth } from '../../../contexts/AuthContext'
 
 const EMPTY = { name: '', email: '', password: '', role: 'editor' }
@@ -23,6 +25,28 @@ export default function UsersAdmin() {
   const [open, setOpen] = useState(false)
   const [form, setForm] = useState({ ...EMPTY })
   const { user: me } = useAuth()
+  const { i18n } = useTranslation()
+  const ta = i18n.getFixedT('sw', 'admin', 'account')
+  // "Set a new password" for a staff member who forgot theirs
+  const [pwUser, setPwUser] = useState(null as { id: number; name: string } | null)
+  const [pwValue, setPwValue] = useState('')
+  const [pwBusy, setPwBusy] = useState(false)
+
+  async function handleSetPassword() {
+    if (!pwUser) return
+    if (pwValue.length < 8) return toast.error(ta('tooShort'))
+    setPwBusy(true)
+    try {
+      await usersService.setPassword(pwUser.id, pwValue)
+      toast.success(ta('setSaved'))
+      setPwUser(null)
+      setPwValue('')
+    } catch (e: any) {
+      toast.error(e?.response?.status === 403 ? ta('notAllowed') : ta('error'))
+    } finally {
+      setPwBusy(false)
+    }
+  }
 
   const { data: users, isLoading, isError } = useUsers()
   const create = useCreateUser()
@@ -108,7 +132,7 @@ export default function UsersAdmin() {
               <AdminTd>
                 {user.email !== me?.email && (
                   <RowActions
-                    onEdit={() => toast('Hariri kupitia backend API au usimamizi wa moja kwa moja.')}
+                    onEdit={() => { setPwValue(''); setPwUser({ id: user.id, name: user.name }) }}
                     onDelete={() => handleDelete(user.id, user.email)}
                   />
                 )}
@@ -141,6 +165,19 @@ export default function UsersAdmin() {
         <p className="text-xs p-3 rounded-xl" style={{ backgroundColor: 'rgba(124,58,237,0.1)', color: 'var(--color-accent-400)' }}>
           💡 Mtumiaji ataweza kubadilisha nywila yake baada ya kuingia mara ya kwanza.
         </p>
+      </AdminModal>
+
+      <AdminModal open={!!pwUser} onClose={() => setPwUser(null)}
+        title={`${ta('setFor')} ${pwUser?.name ?? ''}`}
+        onSubmit={handleSetPassword} submitting={pwBusy}>
+        <div>
+          <label htmlFor="set-password" className="block text-xs font-semibold uppercase tracking-wider mb-1.5"
+            style={{ color: 'var(--color-muted)' }}>{ta('new')}</label>
+          <input id="set-password" type="password" autoComplete="new-password" value={pwValue}
+            onChange={(e) => setPwValue(e.target.value)}
+            className="w-full px-4 py-2.5 rounded-xl text-sm outline-none"
+            style={{ backgroundColor: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)', color: 'white' }} />
+        </div>
       </AdminModal>
     </>
   )

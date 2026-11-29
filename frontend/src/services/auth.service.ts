@@ -27,6 +27,11 @@ export const authService = {
     return data
   },
 
+  /** Change your own password; the current one is required. */
+  async changePassword(currentPassword: string, newPassword: string): Promise<void> {
+    await api.post('/auth/change-password', { current_password: currentPassword, new_password: newPassword })
+  },
+
   logout() {
     localStorage.removeItem('access_token')
     localStorage.removeItem('refresh_token')

@@ -170,6 +170,9 @@ export const usersService = {
   create: (body: unknown) => create('/users', body),
   update: (id: number, body: unknown) => update('/users', id, body),
   remove: (id: number) => remove('/users', id),
+  /** An admin sets a new password for a staff member who forgot theirs. */
+  setPassword: (id: number, newPassword: string) =>
+    api.put(`/users/${id}/password`, { new_password: newPassword }).then((r) => r.data),
 }
 
 // ── Hero settings ─────────────────────────────────────────────────────────────

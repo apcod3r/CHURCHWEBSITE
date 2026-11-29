@@ -90,10 +90,10 @@ export default function AdminLayout() {
             A
           </div>
           {sidebarOpen && (
-            <div className="min-w-0">
-              <div className="text-white text-sm font-medium truncate">{user?.name ?? 'Admin'}</div>
+            <Link to="/admin/account" className="min-w-0 group" title="Akaunti yangu – badilisha nenosiri">
+              <div className="text-white text-sm font-medium truncate group-hover:underline">{user?.name ?? 'Admin'}</div>
               <div className="text-xs truncate" style={{ color: 'var(--color-muted)' }}>{user?.email ?? ''}</div>
-            </div>
+            </Link>
           )}
         </div>
         <button

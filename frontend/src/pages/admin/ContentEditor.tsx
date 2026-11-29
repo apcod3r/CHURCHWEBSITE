@@ -11,6 +11,7 @@ import HistoryAdmin from './sections/HistoryAdmin'
 import SettingsAdmin from './sections/SettingsAdmin'
 import DepartmentsAdmin from './sections/DepartmentsAdmin'
 import InboxAdmin from './sections/InboxAdmin'
+import AccountAdmin from './sections/AccountAdmin'
 
 interface ContentEditorProps {
   type: string
@@ -24,6 +25,7 @@ export default function ContentEditor({ type }: ContentEditorProps) {
     case 'history':  return <HistoryAdmin />
     case 'departments': return <DepartmentsAdmin />
     case 'inbox':    return <InboxAdmin />
+    case 'account':  return <AccountAdmin />
     case 'programs': return <ProgramsAdmin />
     case 'branches': return <BranchesAdmin />
     case 'media':    return <MediaAdmin />

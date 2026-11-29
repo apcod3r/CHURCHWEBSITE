@@ -142,5 +142,22 @@
     "markPending": "Move back to waiting",
     "private": "Private",
     "close": "Close"
+  },
+  "account": {
+    "title": "My Account",
+    "intro": "Change your password here. Use 8 characters or more; a few words together are easy to remember.",
+    "current": "Current password",
+    "new": "New password",
+    "repeat": "Repeat the new password",
+    "save": "Change password",
+    "saved": "Password changed.",
+    "mismatch": "The new passwords do not match.",
+    "tooShort": "The new password needs 8 characters or more.",
+    "wrong": "The current password is not correct.",
+    "error": "Something went wrong. Please try again.",
+    "setFor": "Set a new password for",
+    "setSaved": "New password set. Give it to the person in a safe way.",
+    "notAllowed": "You are not allowed to change this account.",
+    "sidebar": "My account"
   }
 }

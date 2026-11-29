@@ -142,5 +142,22 @@
     "markPending": "Rudisha kwenye yanayosubiri",
     "private": "Siri",
     "close": "Funga"
+  },
+  "account": {
+    "title": "Akaunti Yangu",
+    "intro": "Badilisha nenosiri lako hapa. Tumia herufi 8 au zaidi; maneno kadhaa pamoja ni rahisi kukumbuka.",
+    "current": "Nenosiri la sasa",
+    "new": "Nenosiri jipya",
+    "repeat": "Rudia nenosiri jipya",
+    "save": "Badilisha nenosiri",
+    "saved": "Nenosiri limebadilishwa.",
+    "mismatch": "Manenosiri mapya hayalingani.",
+    "tooShort": "Nenosiri jipya liwe na herufi 8 au zaidi.",
+    "wrong": "Nenosiri la sasa si sahihi.",
+    "error": "Hitilafu imetokea. Jaribu tena.",
+    "setFor": "Weka nenosiri jipya kwa",
+    "setSaved": "Nenosiri jipya limewekwa. Mpe mhusika kwa njia salama.",
+    "notAllowed": "Huruhusiwi kubadilisha akaunti hii.",
+    "sidebar": "Akaunti yangu"
   }
 }
