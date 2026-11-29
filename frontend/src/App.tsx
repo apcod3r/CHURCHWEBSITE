@@ -90,6 +90,7 @@ export default function App() {
             <Route path="departments" element={<ContentEditor type="departments" />} />
             <Route path="inbox" element={<ContentEditor type="inbox" />} />
             <Route path="account" element={<ContentEditor type="account" />} />
+            <Route path="documents" element={<ContentEditor type="documents" />} />
             <Route path="programs" element={<ContentEditor type="programs" />} />
             <Route path="branches" element={<ContentEditor type="branches" />} />
             <Route path="media" element={<ContentEditor type="media" />} />

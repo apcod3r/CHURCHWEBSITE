@@ -15,6 +15,8 @@ ALLOWED_TYPES = {
     # Audio
     "audio/mpeg", "audio/mp4", "audio/ogg", "audio/wav",
     "audio/webm", "audio/x-m4a",
+    # Documents (constitution, policies)
+    "application/pdf",
 }
 
 
@@ -32,6 +34,10 @@ async def upload_file(file: UploadFile = File(...)):
     max_bytes = settings.MAX_UPLOAD_SIZE_MB * 1024 * 1024
     if len(contents) > max_bytes:
         raise HTTPException(status_code=413, detail=f"File exceeds {settings.MAX_UPLOAD_SIZE_MB} MB limit.")
+
+    # A PDF must really be one (its first bytes), not just be called one.
+    if file.content_type == "application/pdf" and not contents.startswith(b"%PDF-"):
+        raise HTTPException(status_code=400, detail="This file is not a PDF.")
 
     safe_name = _safe_filename(file.filename or "file")
     ext = os.path.splitext(safe_name)[1]

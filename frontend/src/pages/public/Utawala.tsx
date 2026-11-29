@@ -1,7 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { motion } from 'framer-motion'
-import { Mail, Phone } from 'lucide-react'
-import { useLeaders } from '../../hooks/useContent'
+import { Mail, Phone, Download, FileText } from 'lucide-react'
+import { useLeaders, useDocuments } from '../../hooks/useContent'
+import { formatSize } from '../admin/sections/DocumentsAdmin'
 import { l } from '../../utils/lang'
 
 export default function Utawala() {
@@ -9,6 +10,8 @@ export default function Utawala() {
   const lang = i18n.language
 
   const { data, isLoading, isError } = useLeaders()
+  const { data: docsData } = useDocuments()
+  const documents = (docsData as Record<string, unknown>[] | undefined) ?? []
   const leaders: Record<string, unknown>[] = ((data as Record<string, unknown>[] | undefined) ?? [])
     .filter((x) => !x.is_former) // former leaders are shown on the History page
   const seniorLeader = leaders[0]
@@ -167,8 +170,39 @@ export default function Utawala() {
         </section>
       )}
 
-      {/* Governance documents (constitution, policies) return when they can be uploaded
-          from the admin; the old cards were placeholders whose Download buttons did nothing. */}
+      {/* Governance documents, uploaded in the admin (Nyaraka); hidden when there are none */}
+      {documents.length > 0 && (
+      <section className="py-20 bg-section-gradient">
+        <div className="section-container max-w-3xl">
+          <div className="text-center mb-12">
+            <div className="tag mb-4 mx-auto w-fit">Nyaraka</div>
+            <h2 className="section-title text-white">{t('pages:leadership.governance')}</h2>
+          </div>
+          <div className="space-y-4">
+            {documents.map((doc) => (
+              <motion.div key={doc.id as number} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
+                className="card-base p-5 flex items-center gap-5">
+                <div className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
+                  style={{ backgroundColor: 'rgba(124,58,237,0.15)' }}>
+                  <FileText size={20} style={{ color: 'var(--color-accent-400)' }} />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <h3 className="text-white font-semibold">{l(doc, 'title', lang)}</h3>
+                  <p className="text-sm" style={{ color: 'var(--color-muted)' }}>
+                    {[l(doc, 'description', lang), formatSize(doc.file_size), 'PDF'].filter(Boolean).join(' · ')}
+                  </p>
+                </div>
+                <a href={doc.file_url as string} target="_blank" rel="noopener noreferrer" download
+                  className="btn-outline flex items-center gap-2 text-sm shrink-0">
+                  <Download size={14} />
+                  <span>{t('common.download')}</span>
+                </a>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+      )}
     </div>
   )
 }

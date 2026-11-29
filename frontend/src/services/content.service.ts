@@ -79,6 +79,16 @@ export const siteSettingsService = {
     api.put('/site-settings', body).then((r) => r.data) as Promise<Record<string, unknown>>,
 }
 
+// ── Documents (constitution, policies) ───────────────────────────────────────
+export const documentsService = {
+  /** include_drafts only works for signed-in staff; the server ignores it otherwise. */
+  list: (p?: { include_drafts?: boolean }) =>
+    api.get('/documents/', { params: p }).then((r) => r.data) as Promise<unknown[]>,
+  create: (body: unknown) => create('/documents', body),
+  update: (id: number, body: unknown) => update('/documents', id, body),
+  remove: (id: number) => remove('/documents', id),
+}
+
 // ── Leaders ──────────────────────────────────────────────────────────────────
 export const leadersService = {
   /** include_drafts only works for signed-in staff; the server ignores it otherwise. */
