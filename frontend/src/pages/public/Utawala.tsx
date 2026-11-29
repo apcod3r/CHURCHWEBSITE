@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { motion } from 'framer-motion'
-import { Mail, Phone, Download, Shield } from 'lucide-react'
+import { Mail, Phone } from 'lucide-react'
 import { useLeaders } from '../../hooks/useContent'
 import { l } from '../../utils/lang'
 
@@ -167,37 +167,8 @@ export default function Utawala() {
         </section>
       )}
 
-      {/* Governance docs */}
-      <section className="py-20 bg-section-gradient">
-        <div className="section-container max-w-3xl">
-          <div className="text-center mb-12">
-            <div className="tag mb-4 mx-auto w-fit">Nyaraka</div>
-            <h2 className="section-title text-white">{t('pages:leadership.governance')}</h2>
-          </div>
-          <div className="space-y-4">
-            {[
-              { icon: Shield, label: t('pages:leadership.constitution'), desc: 'Hati ya msingi ya kanisa', size: '2.4 MB', type: 'PDF' },
-              { icon: Shield, label: t('pages:leadership.policies'), desc: 'Sera na miongozo ya kanisa', size: '1.1 MB', type: 'PDF' },
-            ].map(({ icon: Icon, label, desc, size, type }) => (
-              <motion.div key={label} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
-                className="card-base p-5 flex items-center gap-5">
-                <div className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
-                  style={{ backgroundColor: 'rgba(124,58,237,0.15)' }}>
-                  <Icon size={20} style={{ color: 'var(--color-accent-400)' }} />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <h3 className="text-white font-semibold">{label}</h3>
-                  <p className="text-sm" style={{ color: 'var(--color-muted)' }}>{desc} · {size} · {type}</p>
-                </div>
-                <button className="btn-outline flex items-center gap-2 text-sm shrink-0">
-                  <Download size={14} />
-                  <span>{t('common.download')}</span>
-                </button>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Governance documents (constitution, policies) return when they can be uploaded
+          from the admin; the old cards were placeholders whose Download buttons did nothing. */}
     </div>
   )
 }

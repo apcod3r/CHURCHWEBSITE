@@ -38,3 +38,11 @@ test('Utawala asks for the public list only', async () => {
   const arg = vi.mocked(leadersService.list).mock.calls[0][0] as { include_drafts?: boolean } | undefined
   expect(arg?.include_drafts ?? false).toBe(false)
 })
+
+test('Utawala shows no made-up governance documents', async () => {
+  vi.mocked(leadersService.list).mockResolvedValue([])
+  renderWithProviders(<Utawala />)
+  await vi.waitFor(() => expect(leadersService.list).toHaveBeenCalled())
+  expect(screen.queryByText(/2\.4 MB/)).not.toBeInTheDocument()
+  expect(screen.queryByText('Kanuni za Utawala')).not.toBeInTheDocument()
+})
