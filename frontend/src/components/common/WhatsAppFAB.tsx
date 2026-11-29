@@ -1,11 +1,17 @@
 import { motion, AnimatePresence } from 'framer-motion'
 import { MessageCircle, X } from 'lucide-react'
 import { useState } from 'react'
-const WHATSAPP_NUMBER = '255754000001'
-const WHATSAPP_MESSAGE = encodeURIComponent('Habari! Nataka kujua zaidi kuhusu Kanisa la Moravian Tanzania – Jimbo la Kusini Magharibi, Mbeya.')
+import { useSiteSettings } from '../../hooks/useContent'
+import { whatsappLink } from '../../utils/siteSettings'
+
+const WHATSAPP_MESSAGE = 'Habari! Nataka kujua zaidi kuhusu Kanisa la Moravian Tanzania – Jimbo la Kusini Magharibi, Mbeya.'
 
 export default function WhatsAppFAB() {
   const [open, setOpen] = useState(false)
+  const { data } = useSiteSettings()
+  // The number comes from the admin's Mipangilio; without one the button is not shown.
+  const href = whatsappLink((data as Record<string, unknown> | undefined)?.whatsapp_number, WHATSAPP_MESSAGE)
+  if (!href) return null
 
   return (
     <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
@@ -33,7 +39,7 @@ export default function WhatsAppFAB() {
               Karibu! Tutakusaidia haraka iwezekanavyo. 🙏
             </p>
             <a
-              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_MESSAGE}`}
+              href={href}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl text-white text-sm font-semibold transition-all duration-200 hover:opacity-90"

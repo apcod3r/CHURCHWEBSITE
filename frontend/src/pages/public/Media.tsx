@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Play, Radio, Image, Tv, ExternalLink, Clock, ChevronRight, Volume2 } from 'lucide-react'
-import { useSermons, useGallery } from '../../hooks/useContent'
+import { Play, Radio, Image, Tv, ExternalLink, Clock, ChevronRight } from 'lucide-react'
+import { useSermons, useGallery, useSiteSettings } from '../../hooks/useContent'
+import { useLocation } from 'react-router-dom'
 import Pagination from '../../components/ui/Pagination'
 import { l } from '../../utils/lang'
 
@@ -12,7 +13,15 @@ const PER_PAGE = 12
 export default function Media() {
   const { t, i18n } = useTranslation(['common', 'pages'])
   const lang = i18n.language
-  const [tab, setTab] = useState<MediaTab>('tv')
+  const { pathname } = useLocation()
+  // /media/radio and /media/gallery open their own tab
+  const [tab, setTab] = useState<MediaTab>(
+    pathname.endsWith('/radio') ? 'radio' : pathname.endsWith('/gallery') ? 'gallery' : 'tv',
+  )
+  const { data: settingsData } = useSiteSettings()
+  const st = (settingsData ?? {}) as Record<string, unknown>
+  const isLive = !!st.is_live && !!st.live_tv_url
+  const schedule = l(st, 'schedule', i18n.language)
   const [selectedAlbumId, setSelectedAlbumId] = useState<number | null>(null)
   const [sermonPage, setSermonPage] = useState(1)
   const [galleryPage, setGalleryPage] = useState(1)
@@ -89,14 +98,31 @@ export default function Media() {
                   <div className="relative aspect-video rounded-2xl overflow-hidden mb-8"
                     style={{ backgroundColor: 'var(--color-primary-950)' }}>
                     <div className="absolute inset-0 flex flex-col items-center justify-center gap-6">
-                      <div className="w-20 h-20 rounded-full flex items-center justify-center"
-                        style={{ background: 'linear-gradient(135deg, var(--color-accent-700), var(--color-accent-500))', boxShadow: 'var(--shadow-glow-accent)' }}>
-                        <Play size={32} className="text-white ml-1" />
-                      </div>
-                      <div className="text-center">
-                        <div className="badge-live mb-3 mx-auto w-fit">{t('pages:media.liveNow')}</div>
-                        <p className="text-white font-semibold text-lg mb-1">Ibada ya Kanisa Inaendelea</p>
-                        <p style={{ color: 'var(--color-muted)' }} className="text-sm">Unaweza kutazama kwenye YouTube au Facebook</p>
+                      {isLive ? (
+                        <a href={st.live_tv_url as string} target="_blank" rel="noopener noreferrer"
+                          aria-label={t('pages:media.watchLive')}
+                          className="w-20 h-20 rounded-full flex items-center justify-center"
+                          style={{ background: 'linear-gradient(135deg, var(--color-accent-700), var(--color-accent-500))', boxShadow: 'var(--shadow-glow-accent)' }}>
+                          <Play size={32} className="text-white ml-1" />
+                        </a>
+                      ) : (
+                        <div className="w-20 h-20 rounded-full flex items-center justify-center"
+                          style={{ backgroundColor: 'rgba(255,255,255,0.06)' }}>
+                          <Tv size={32} style={{ color: 'var(--color-muted)' }} />
+                        </div>
+                      )}
+                      <div className="text-center px-6">
+                        {isLive
+                          ? <div className="badge-live mb-3 mx-auto w-fit">{t('pages:media.liveNow')}</div>
+                          : <p className="text-white font-semibold text-lg mb-2">{t('pages:media.notLive')}</p>}
+                        {!isLive && schedule && (
+                          <>
+                            <p className="text-xs uppercase tracking-wider mb-1" style={{ color: 'var(--color-accent-400)' }}>
+                              {t('pages:media.broadcastSchedule')}
+                            </p>
+                            <p style={{ color: 'var(--color-muted)' }} className="text-sm whitespace-pre-line">{schedule}</p>
+                          </>
+                        )}
                       </div>
                     </div>
                     <div className="absolute inset-0 pointer-events-none opacity-[0.03]"
@@ -104,16 +130,16 @@ export default function Media() {
                   </div>
                   <div className="grid sm:grid-cols-2 gap-4">
                     {[
-                      { icon: '▶', label: t('pages:media.watchOnYouTube'), color: '#ff0000', href: 'https://youtube.com' },
-                      { icon: '👍', label: t('pages:media.watchOnFacebook'), color: '#1877f2', href: 'https://facebook.com' },
-                    ].map(({ icon, label, color, href }) => (
+                      { icon: '▶', label: t('pages:media.watchOnYouTube'), color: '#ff0000', href: st.youtube_url as string },
+                      { icon: '👍', label: t('pages:media.watchOnFacebook'), color: '#1877f2', href: st.facebook_url as string },
+                    ].filter((x) => x.href).map(({ icon, label, color, href }) => (
                       <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="card-base p-5 flex items-center gap-4 group">
                         <div className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl" style={{ backgroundColor: color + '22' }}>
                           {icon}
                         </div>
                         <div className="flex-1">
                           <div className="text-white font-semibold text-sm mb-1">{label}</div>
-                          <div className="text-xs" style={{ color: 'var(--color-muted)' }}>Bonyeza kutazama moja kwa moja</div>
+                          <div className="text-xs" style={{ color: 'var(--color-muted)' }}>{t('pages:media.clickToWatch')}</div>
                         </div>
                         <ExternalLink size={16} style={{ color: 'var(--color-muted)' }} className="group-hover:text-white transition-colors" />
                       </a>
@@ -141,27 +167,22 @@ export default function Media() {
                       <Radio size={40} className="text-white" />
                     </div>
                   </div>
-                  <div className="badge-live mb-4 mx-auto w-fit">LIVE RADIO</div>
-                  <h2 className="text-2xl font-bold text-white mb-2" style={{ fontFamily: 'var(--font-display)' }}>Radio Kanisa FM</h2>
-                  <p className="mb-6" style={{ color: 'var(--color-muted)' }}>Sikiliza moja kwa moja. Muziki, mafundisho, na habari za kanisa 24/7.</p>
-                  <div className="glass rounded-2xl p-6">
-                    <div className="flex items-center gap-4 mb-4">
-                      <button className="w-12 h-12 rounded-full flex items-center justify-center"
-                        style={{ background: 'linear-gradient(135deg, var(--color-accent-700), var(--color-accent-500))' }}>
-                        <Play size={20} className="text-white ml-0.5" />
-                      </button>
-                      <div className="flex-1">
-                        <div className="text-white font-medium text-sm mb-1">Ibada ya Asubuhi - Mch. Samuel</div>
-                        <div className="h-1.5 rounded-full overflow-hidden" style={{ backgroundColor: 'rgba(255,255,255,0.1)' }}>
-                          <div className="h-full rounded-full w-2/5" style={{ background: 'linear-gradient(90deg, var(--color-accent-600), var(--color-accent-400))' }} />
-                        </div>
+                  {st.radio_stream_url ? (
+                    <>
+                      <div className="badge-live mb-4 mx-auto w-fit">LIVE RADIO</div>
+                      <h2 className="text-2xl font-bold text-white mb-6" style={{ fontFamily: 'var(--font-display)' }}>
+                        {t('pages:media.liveRadio')}
+                      </h2>
+                      <div className="glass rounded-2xl p-6">
+                        <audio controls preload="none" src={st.radio_stream_url as string} className="w-full" />
                       </div>
-                      <Volume2 size={18} style={{ color: 'var(--color-muted)' }} />
-                    </div>
-                    <div className="flex justify-between text-xs" style={{ color: 'var(--color-muted)' }}>
-                      <span>18:24</span><span>45:00</span>
-                    </div>
-                  </div>
+                      {schedule && (
+                        <p className="mt-6 text-sm whitespace-pre-line" style={{ color: 'var(--color-muted)' }}>{schedule}</p>
+                      )}
+                    </>
+                  ) : (
+                    <p className="text-lg" style={{ color: 'var(--color-muted)' }}>{t('pages:media.radioUnavailable')}</p>
+                  )}
                 </div>
               </div>
             </section>

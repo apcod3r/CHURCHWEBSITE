@@ -110,7 +110,11 @@
     "programVideos": "Programme Videos",
     "photoAlbums": "Photo Albums",
     "watchOnYouTube": "Watch on YouTube",
-    "watchOnFacebook": "Watch on Facebook"
+    "watchOnFacebook": "Watch on Facebook",
+    "notLive": "We are not live right now",
+    "radioUnavailable": "The radio is not available right now.",
+    "watchLive": "Watch live",
+    "clickToWatch": "Click to watch"
   },
   "branches": {
     "pageTitle": "Congregations",

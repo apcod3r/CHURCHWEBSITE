@@ -2,13 +2,9 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Share2, Video, Camera, MessageCircle, Mail, Phone, MapPin, Clock } from 'lucide-react'
 import { motion } from 'framer-motion'
-
-const SOCIAL_LINKS = [
-  { icon: Share2, label: 'Facebook', href: 'https://facebook.com', color: '#1877f2' },
-  { icon: Video, label: 'YouTube', href: 'https://youtube.com', color: '#ff0000' },
-  { icon: Camera, label: 'Instagram', href: 'https://instagram.com', color: '#e1306c' },
-  { icon: MessageCircle, label: 'WhatsApp', href: 'https://wa.me/255754000001', color: '#25d366' },
-]
+import { useSiteSettings } from '../../hooks/useContent'
+import { l } from '../../utils/lang'
+import { joinLines, splitHours, whatsappLink } from '../../utils/siteSettings'
 
 const QUICK_LINKS = [
   { key: 'nav.home', path: '/' },
@@ -23,7 +19,24 @@ const QUICK_LINKS = [
 ]
 
 export default function Footer() {
-  const { t } = useTranslation('common')
+  const { t, i18n } = useTranslation('common')
+  const lang = i18n.language
+  const { data } = useSiteSettings()
+  const s = (data ?? {}) as Record<string, unknown>
+
+  // Links and contacts come from the admin's Mipangilio; anything empty is not shown.
+  const socialLinks = [
+    { icon: Share2, label: 'Facebook', href: s.facebook_url as string, color: '#1877f2' },
+    { icon: Video, label: 'YouTube', href: s.youtube_url as string, color: '#ff0000' },
+    { icon: Camera, label: 'Instagram', href: s.instagram_url as string, color: '#e1306c' },
+    { icon: MessageCircle, label: 'WhatsApp', href: whatsappLink(s.whatsapp_number) ?? '', color: '#25d366' },
+  ].filter((x) => x.href)
+  const contacts = [
+    { icon: MapPin, text: l(s, 'address', lang) },
+    { icon: Phone, text: joinLines(s.phone_primary, s.phone_secondary) },
+    { icon: Mail, text: joinLines(s.email_primary, s.email_secondary) },
+  ].filter((x) => x.text)
+  const hours = splitHours(l(s, 'office_hours', lang))
 
   return (
     <footer style={{ backgroundColor: 'var(--color-primary-950)' }} className="relative overflow-hidden">
@@ -61,7 +74,7 @@ export default function Footer() {
 
             {/* Social Links */}
             <div className="flex gap-3">
-              {SOCIAL_LINKS.map(({ icon: Icon, label, href, color }) => (
+              {socialLinks.map(({ icon: Icon, label, href, color }) => (
                 <motion.a
                   key={label}
                   href={href}
@@ -119,11 +132,7 @@ export default function Footer() {
               {t('common.address')}
             </h3>
             <ul className="space-y-4">
-              {[
-                { icon: MapPin, text: 'S.L.P 16, Mbeya, Tanzania\nJimbo la Kusini Magharibi' },
-                { icon: Phone, text: '+255 25 250 0001\n+255 754 000 001' },
-                { icon: Mail, text: 'info@moravian-tz.or.tz\naskofu@moravian-tz.or.tz' },
-              ].map(({ icon: Icon, text }) => (
+              {contacts.map(({ icon: Icon, text }) => (
                 <li key={text} className="flex gap-3">
                   <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5"
                     style={{ backgroundColor: 'rgba(124,58,237,0.15)' }}>
@@ -138,24 +147,23 @@ export default function Footer() {
 
           {/* Working Hours */}
           <div>
+            {hours.length > 0 && (<>
             <h3 className="text-white font-semibold text-sm uppercase tracking-widest mb-5"
               style={{ fontFamily: 'var(--font-ui)' }}>
               {t('footer.workingHours')}
             </h3>
             <ul className="space-y-3">
-              {[
-                { label: t('footer.weekdays'), hours: t('footer.weekdayHours') },
-                { label: t('footer.sunday'), hours: t('footer.sundayHours') },
-              ].map(({ label, hours }) => (
-                <li key={label} className="flex items-start gap-3">
+              {hours.map(({ label, hours }) => (
+                <li key={label + hours} className="flex items-start gap-3">
                   <Clock size={14} className="mt-0.5 shrink-0" style={{ color: 'var(--color-accent-400)' }} />
                   <div>
-                    <div className="text-sm font-medium text-white">{label}</div>
+                    {label && <div className="text-sm font-medium text-white">{label}</div>}
                     <div className="text-sm" style={{ color: 'var(--color-muted)' }}>{hours}</div>
                   </div>
                 </li>
               ))}
             </ul>
+            </>)}
 
             <div className="mt-8">
               <Link

@@ -7,7 +7,8 @@ import {
   ArrowRight, Play,
   Users, MapPin, Clock, ChevronDown, Sparkles, BookOpen
 } from 'lucide-react'
-import { useNews, useEvents, usePrograms, useHeroSettings } from '../../hooks/useContent'
+import { useNews, useEvents, usePrograms, useHeroSettings, useBranches, useSiteSettings } from '../../hooks/useContent'
+import { parseCount } from '../../utils/siteSettings'
 import { l } from '../../utils/lang'
 import { HeroSlider, HeroVideo } from '../../components/home/HeroBackground'
 
@@ -21,9 +22,9 @@ const fadeUpVariant = {
   }),
 }
 
-function StatCard({ value, label, suffix = '' }: { value: number; label: string; suffix?: string }) {
+function StatCard({ id, value, label, suffix = '' }: { id: string; value: number; label: string; suffix?: string }) {
   return (
-    <div className="text-center">
+    <div className="text-center" data-testid={`stat-${id}`} data-value={value}>
       <div className="text-4xl md:text-5xl font-bold mb-2 text-gradient-accent" style={{ fontFamily: 'var(--font-display)' }}>
         <AnimatedNumber end={value} duration={2200} separator="," suffix={suffix} />
       </div>
@@ -46,6 +47,18 @@ export default function Home() {
   const { data: newsData } = useNews({ page: 1, per_page: 6, featured: true })
   const { data: programData } = usePrograms({ page: 1, per_page: 3 })
   const { data: eventData } = useEvents({ page: 1, per_page: 3 })
+  const { data: branchData } = useBranches({ page: 1, per_page: 1 })
+  const { data: settingsData } = useSiteSettings()
+
+  // Real figures: counts from the database, years since the first missionaries (1891),
+  // members as typed in Mipangilio. A figure that is 0 or missing is not shown.
+  const members = parseCount((settingsData as Record<string, unknown> | undefined)?.members_count)
+  const stats = [
+    { id: 'members', value: members?.value ?? 0, suffix: members?.suffix ?? '', label: t('pages:home.stats.members') },
+    { id: 'branches', value: (branchData as { total?: number } | undefined)?.total ?? 0, suffix: '', label: t('pages:home.stats.branches') },
+    { id: 'years', value: new Date().getFullYear() - 1891, suffix: '', label: t('pages:home.stats.years') },
+    { id: 'programs', value: (programData as { total?: number } | undefined)?.total ?? 0, suffix: '', label: t('pages:home.stats.programs') },
+  ].filter((x) => x.value > 0)
 
   // Parse hero settings with sensible fallbacks
   const bgType: string = (heroData as any)?.bg_type ?? 'single'
@@ -229,11 +242,8 @@ export default function Home() {
       {/* ── STATS STRIP ── */}
       <section style={{ backgroundColor: 'var(--color-primary-950)' }} className="py-12 border-y border-white/[0.04]">
         <div className="section-container">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-            <StatCard value={12500} label={t('pages:home.stats.members')} suffix="+" />
-            <StatCard value={198} label={t('pages:home.stats.branches')} />
-            <StatCard value={133} label={t('pages:home.stats.years')} />
-            <StatCard value={12} label={t('pages:home.stats.programs')} />
+          <div className={`grid grid-cols-2 gap-8 ${stats.length >= 4 ? 'lg:grid-cols-4' : stats.length === 3 ? 'lg:grid-cols-3' : ''}`}>
+            {stats.map((x) => <StatCard key={x.id} id={x.id} value={x.value} label={x.label} suffix={x.suffix} />)}
           </div>
         </div>
       </section>

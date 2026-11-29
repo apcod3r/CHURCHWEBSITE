@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { motion } from 'framer-motion'
 import { MapPin, Phone, Mail, Clock, User, ArrowRight } from 'lucide-react'
-import { useBranches } from '../../hooks/useContent'
+import { useBranches, useSiteSettings } from '../../hooks/useContent'
 import Pagination from '../../components/ui/Pagination'
 import { l } from '../../utils/lang'
 
@@ -14,8 +14,14 @@ export default function Shirika() {
   const [page, setPage] = useState(1)
 
   const { data, isLoading, isError } = useBranches({ page, per_page: PER_PAGE })
+  const { data: settingsData } = useSiteSettings()
   const branches = (data?.items ?? []) as Record<string, unknown>[]
   const total = data?.total ?? 0
+  const members = (settingsData as Record<string, unknown> | undefined)?.members_count as string | undefined
+  const stats = [
+    { value: total ? String(total) : '', label: t('pages:home.stats.branches') },
+    { value: members ?? '', label: t('pages:home.stats.members') },
+  ].filter((x) => x.value)
   const pages = data?.pages ?? 1
 
   return (
@@ -35,15 +41,12 @@ export default function Shirika() {
         </div>
       </section>
 
-      {/* Stats */}
+      {/* Stats: real branch count and the members figure from Mipangilio; empty ones hidden */}
+      {stats.length > 0 && (
       <section style={{ backgroundColor: 'var(--color-primary-950)' }} className="py-10">
         <div className="section-container">
-          <div className="grid grid-cols-3 gap-6 max-w-xl mx-auto text-center">
-            {[
-              { value: total || '198+', label: 'Matawi' },
-              { value: '4', label: 'Miji Mikubwa' },
-              { value: '3,500+', label: 'Wanachama' },
-            ].map(({ value, label }) => (
+          <div className={`grid gap-6 max-w-xl mx-auto text-center ${stats.length > 1 ? 'grid-cols-2' : 'grid-cols-1'}`}>
+            {stats.map(({ value, label }) => (
               <div key={label}>
                 <div className="text-3xl font-bold mb-1 text-gradient-accent" style={{ fontFamily: 'var(--font-display)' }}>
                   {value}
@@ -54,6 +57,7 @@ export default function Shirika() {
           </div>
         </div>
       </section>
+      )}
 
       {/* Branches grid */}
       <section className="py-20 bg-section-gradient">

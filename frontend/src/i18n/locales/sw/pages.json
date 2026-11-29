@@ -110,7 +110,11 @@
     "programVideos": "Video za Programu",
     "photoAlbums": "Albamu za Picha",
     "watchOnYouTube": "Tazama kwenye YouTube",
-    "watchOnFacebook": "Tazama kwenye Facebook"
+    "watchOnFacebook": "Tazama kwenye Facebook",
+    "notLive": "Hatuko hewani kwa sasa",
+    "radioUnavailable": "Redio haipatikani kwa sasa.",
+    "watchLive": "Tazama moja kwa moja",
+    "clickToWatch": "Bonyeza kutazama"
   },
   "branches": {
     "pageTitle": "Shirika – Matawi ya Kanisa",

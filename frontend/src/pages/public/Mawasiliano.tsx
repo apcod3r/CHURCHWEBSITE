@@ -3,10 +3,15 @@ import { useTranslation } from 'react-i18next'
 import { motion } from 'framer-motion'
 import { MapPin, Phone, Mail, MessageCircle, Clock, Send, CheckCircle } from 'lucide-react'
 import toast, { Toaster } from 'react-hot-toast'
-import { useSendMessage } from '../../hooks/useContent'
+import { useSendMessage, useSiteSettings } from '../../hooks/useContent'
+import { l } from '../../utils/lang'
+import { joinLines, whatsappLink } from '../../utils/siteSettings'
 
 export default function Mawasiliano() {
-  const { t } = useTranslation(['common', 'pages'])
+  const { t, i18n } = useTranslation(['common', 'pages'])
+  const lang = i18n.language
+  const { data: settingsData } = useSiteSettings()
+  const st = (settingsData ?? {}) as Record<string, unknown>
   const [form, setForm] = useState({ name: '', email: '', phone: '', subject: '', message: '' })
   const [sent, setSent] = useState(false)
   const sendMessage = useSendMessage()
@@ -22,35 +27,42 @@ export default function Mawasiliano() {
     }
   }
 
+  const socialLinks = [
+    { label: 'Facebook', color: '#1877f2', emoji: '📘', href: st.facebook_url as string },
+    { label: 'YouTube', color: '#ff0000', emoji: '📺', href: st.youtube_url as string },
+    { label: 'Instagram', color: '#e1306c', emoji: '📸', href: st.instagram_url as string },
+    { label: 'WhatsApp', color: '#25d366', emoji: '💬', href: whatsappLink(st.whatsapp_number) ?? '' },
+  ].filter((x) => x.href)
+
   const CONTACT_INFO = [
     {
       icon: MapPin,
       label: t('pages:contact.officeAddress'),
-      value: 'S.L.P 16, Mbeya\nTanzania, Afrika Mashariki',
+      value: l(st, 'address', lang),
       color: 'var(--color-accent-500)',
     },
     {
       icon: Phone,
       label: t('pages:contact.phoneNumbers'),
-      value: '+255 25 250 0001\n+255 754 000 001',
+      value: joinLines(st.phone_primary, st.phone_secondary),
       color: '#10b981',
     },
     {
       icon: Mail,
       label: t('pages:contact.emailAddresses'),
-      value: 'info@moravian-tz.or.tz\naskofu@moravian-tz.or.tz',
+      value: joinLines(st.email_primary, st.email_secondary),
       color: 'var(--color-gold-500)',
     },
     {
       icon: MessageCircle,
       label: t('pages:contact.whatsapp'),
-      value: '+255 754 000 001',
+      value: st.whatsapp_number ? `+${st.whatsapp_number as string}` : '',
       color: '#25d366',
     },
     {
       icon: Clock,
       label: t('pages:contact.workingHours'),
-      value: 'Jumatatu – Ijumaa: 8:00 AM – 5:00 PM\nJumapili: 7:00 AM – 2:00 PM',
+      value: l(st, 'office_hours', lang),
       color: 'var(--color-crimson-500)',
     },
   ]
@@ -92,7 +104,7 @@ export default function Mawasiliano() {
                 Pata Habari Zetu
               </h2>
               <div className="space-y-4">
-                {CONTACT_INFO.map(({ icon: Icon, label, value, color }) => (
+                {CONTACT_INFO.filter((c) => c.value).map(({ icon: Icon, label, value, color }) => (
                   <div key={label} className="card-base p-5 flex gap-4">
                     <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
                       style={{ backgroundColor: color + '22' }}>
@@ -109,26 +121,39 @@ export default function Mawasiliano() {
                 ))}
               </div>
 
-              {/* Social links */}
+              {/* Map, when a Google Maps link is saved in Mipangilio */}
+              {!!st.map_embed_url && (
+                <div className="mt-6 card-base overflow-hidden">
+                  <iframe
+                    src={st.map_embed_url as string}
+                    title={t('pages:contact.officeAddress')}
+                    className="w-full h-64 border-0"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                </div>
+              )}
+
+              {/* Social links (hidden when none are saved) */}
+              {socialLinks.length > 0 && (
               <div className="mt-8">
                 <h3 className="text-white font-semibold mb-4">{t('pages:contact.followUs')}</h3>
                 <div className="flex gap-3">
-                  {[
-                    { label: 'Facebook', color: '#1877f2', emoji: '📘' },
-                    { label: 'YouTube', color: '#ff0000', emoji: '📺' },
-                    { label: 'Instagram', color: '#e1306c', emoji: '📸' },
-                    { label: 'WhatsApp', color: '#25d366', emoji: '💬' },
-                  ].map(({ label, color, emoji }) => (
-                    <button
+                  {socialLinks.map(({ label, color, emoji, href }) => (
+                    <a
                       key={label}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 cursor-pointer"
                       style={{ backgroundColor: color + '22', border: `1px solid ${color}44`, color }}
                     >
                       {emoji} {label}
-                    </button>
+                    </a>
                   ))}
                 </div>
               </div>
+              )}
             </motion.div>
 
             {/* Contact Form */}
