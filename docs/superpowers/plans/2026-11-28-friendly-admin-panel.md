@@ -25,6 +25,18 @@
 
 **Spec:** `docs/superpowers/specs/2026-11-28-friendly-admin-panel-design.md`. Mockups are in `docs/superpowers/specs/mockups/`; numbers 2, 3, 5 and 6 are the approved direction.
 
+## Done ahead of this plan (2026-11-30)
+
+`docs/superpowers/plans/2026-11-30-news-article-history-leaders.md` shipped part of this plan early, in the current admin style. Later tasks build on it rather than redoing it:
+
+- **B7 is done**, with one extra column, `kind` (`founding | growth | leadership | achievement`, default `growth`), which sets the timeline colour. Migration `b7c8d9e0f1a2` (down_revision `a1b2c3d4e5f6`) also added `leaders.is_former`. The 6 old timeline entries were seeded with `backend/scripts/seed_history.py`.
+- **Migration chain:** B1's migration is now down_revision `b7c8d9e0f1a2` and must not add `leaders.is_former` again. B6 chains from B1 as before. B8's migration (`e4f5a6b7c8d9`) chains from B6's `c2d3e4f5a6b7`, because there is no separate B7 migration any more.
+- **B1:** `get_optional_editor` already exists in `app/dependencies.py`, and `/leaders` and `/history` already filter by visibility, with `include_drafts` for staff. That version **ignores** `include_drafts` for a non-staff caller (the public list comes back) instead of returning 401. B1 should keep that behaviour, or change both endpoints and their tests together.
+- **App startup no longer runs `create_all`;** tables come from Alembic only.
+- **D6 and D13:** the current admin already has the former-leader switch and a Historia section (`sections/HistoryAdmin.tsx`, pinned to Swahili). Rebuild them on the new building blocks; the data stays.
+- **E3:** `Historia` already reads `/history` and former leaders, and `Utawala` already leaves former leaders out. E3's remaining work is the history intro from site settings, plus Departments and Branches.
+- **News article page:** `/habari/:id` is `pages/public/HabariDetail.tsx`. E4 restyles it with the other pages.
+
 ## Global Constraints
 
 - **No mixed languages.** No screen, button, message or content may mix Swahili and English. Every user-visible string comes from i18next (namespaces `common`, `pages`, `admin`). The language is stored in localStorage key `kanisa-lang`, shared by the admin and the public site.
@@ -211,7 +223,7 @@ for (const ns of ['common', 'pages', 'admin']) {
   - `leader.py`: `is_former` Boolean, default False
   - `contact.py`: `PrayerRequest.is_read` Boolean, default False
 - Modify the matching schemas.
-- Create: `backend/alembic/versions/b1c2d3e4f5a6_visibility_flags.py` (down_revision `a1b2c3d4e5f6`). Existing rows get `server_default` true for `is_active` and `published`, and false for `is_former` and `is_read`.
+- Create: `backend/alembic/versions/b1c2d3e4f5a6_visibility_flags.py` (down_revision `b7c8d9e0f1a2`; see "Done ahead of this plan" — `leaders.is_former` already exists). Existing rows get `server_default` true for `is_active` and `published`, and false for `is_former` and `is_read`.
 - Test: `backend/tests/test_drafts.py`
 
 **Interfaces:**
@@ -480,7 +492,7 @@ def test_password_too_short(client, auth): ...              # 7 chars -> 422
   - Run: `venv_linux/bin/alembic upgrade head && venv_linux/bin/pytest -q`
 - [ ] **Step 5: Commit.** `git commit -m "feat(api): site settings for contacts, links, live and radio"`
 
-### Task B7: History milestones
+### Task B7: History milestones — DONE 2026-11-30 (see "Done ahead of this plan")
 
 **Files:**
 - Create: `backend/app/models/history.py`, with model `HistoryMilestone` and table `history_milestones`. Columns: `year` Integer (required), `title_sw`, `title_en`, `description_sw`, `description_en` (RichText), `image`, `sort_order` (Integer, default 0), `published` (Boolean, default False).
@@ -512,7 +524,7 @@ def test_password_too_short(client, auth): ...              # 7 chars -> 422
 - Modify: `backend/app/models/hero_settings.py` (add `text_position` String(10), default `"left"`)
 - Modify: `backend/app/crud/hero.py`
 - Modify: `backend/app/api/v1/endpoints/hero.py`
-- Create: `backend/alembic/versions/e4f5a6b7c8d9_hero_focus_position.py` (down_revision `d3e4f5a6b7c8`). It adds `text_position`, and rewrites each `bg_images` JSON list of strings into `[{"url": u, "focus_x": 50, "focus_y": 50}]`. Its downgrade reverses this.
+- Create: `backend/alembic/versions/e4f5a6b7c8d9_hero_focus_position.py` (down_revision `c2d3e4f5a6b7`). It adds `text_position`, and rewrites each `bg_images` JSON list of strings into `[{"url": u, "focus_x": 50, "focus_y": 50}]`. Its downgrade reverses this.
 - Test: `backend/tests/test_hero.py`
 
 **Interfaces:**
