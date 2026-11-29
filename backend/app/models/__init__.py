@@ -11,3 +11,4 @@ from app.models.contact import ContactMessage, PrayerRequest
 from app.models.hero_settings import HeroSettings
 from app.models.daily_verse import DailyVerse
 from app.models.history import HistoryMilestone
+from app.models.site_settings import SiteSettings
