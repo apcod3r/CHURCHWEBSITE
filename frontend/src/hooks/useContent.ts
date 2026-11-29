@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import {
-  newsService, eventsService, leadersService, historyService, programsService,
+  newsService, eventsService, leadersService, historyService, siteSettingsService, programsService,
   branchesService, departmentsService, sermonsService, galleryService,
   contactService, usersService, mediaService, heroService, verseService,
 } from '../services/content.service'
@@ -277,4 +277,16 @@ export function useUpdateHistory(id: number) {
 export function useDeleteHistory() {
   const qc = useQueryClient()
   return useMutation({ mutationFn: historyService.remove, onSuccess: () => qc.invalidateQueries({ queryKey: ['history'] }) })
+}
+
+// ── Site settings ────────────────────────────────────────────────────────────
+export function useSiteSettings() {
+  return useQuery({ queryKey: ['site-settings'], queryFn: siteSettingsService.get, staleTime: 5 * 60 * 1000 })
+}
+export function useUpdateSiteSettings() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: siteSettingsService.update,
+    onSuccess: (data) => qc.setQueryData(['site-settings'], data),
+  })
 }

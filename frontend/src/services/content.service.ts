@@ -72,6 +72,13 @@ export const historyService = {
   remove: (id: number) => remove('/history', id),
 }
 
+// ── Site settings (contacts, links, live TV/radio) ──────────────────────────
+export const siteSettingsService = {
+  get: () => api.get('/site-settings').then((r) => r.data) as Promise<Record<string, unknown>>,
+  update: (body: Record<string, unknown>) =>
+    api.put('/site-settings', body).then((r) => r.data) as Promise<Record<string, unknown>>,
+}
+
 // ── Leaders ──────────────────────────────────────────────────────────────────
 export const leadersService = {
   /** include_drafts only works for signed-in staff; the server ignores it otherwise. */
