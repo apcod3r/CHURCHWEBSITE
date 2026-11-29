@@ -1,18 +1,20 @@
-from fastapi import APIRouter, HTTPException, Depends
-from pydantic import BaseModel
-import httpx
+from typing import Literal
 
-from app.dependencies import get_current_active_admin
+from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel, Field
+
+from app.dependencies import get_current_editor
+from app.services import translation
+from app.services.translation import TranslationError
 
 router = APIRouter(prefix="/translate", tags=["Translate"])
 
-MYMEMORY_URL = "https://api.mymemory.translated.net/get"
-
 
 class TranslateRequest(BaseModel):
-    text: str
-    source: str = "sw"
-    target: str = "en"
+    text: str = Field(max_length=10_000)
+    source: Literal["sw", "en"] = "sw"
+    target: Literal["sw", "en"] = "en"
+    format: Literal["text", "html"] = "text"
 
 
 class TranslateResponse(BaseModel):
@@ -24,33 +26,20 @@ class TranslateResponse(BaseModel):
 @router.post("/", response_model=TranslateResponse)
 async def translate_text(
     payload: TranslateRequest,
-    _: None = Depends(get_current_active_admin),
+    _: None = Depends(get_current_editor),
 ):
+    """For editors and above (media staff write most content). Long text is translated
+    piece by piece, so articles of any length up to 10 000 characters work."""
     text = payload.text.strip()
     if not text:
         raise HTTPException(status_code=400, detail="Text must not be empty.")
-    if len(text) > 5000:
-        raise HTTPException(status_code=400, detail="Text too long (max 5000 characters).")
-
-    langpair = f"{payload.source}|{payload.target}"
     try:
-        async with httpx.AsyncClient(timeout=15.0) as client:
-            resp = await client.get(
-                MYMEMORY_URL,
-                params={"q": text, "langpair": langpair},
-            )
-        data = resp.json()
-        translated = data.get("responseData", {}).get("translatedText", "")
-        if not translated:
-            raise ValueError("Empty translation response")
-    except Exception as exc:
-        raise HTTPException(
-            status_code=502,
-            detail=f"Translation service unavailable: {exc}",
-        )
-
-    return TranslateResponse(
-        translated=translated,
-        source=payload.source,
-        target=payload.target,
-    )
+        if payload.format == "html":
+            translated = await translation.translate_html(text, payload.source, payload.target)
+        else:
+            translated = await translation.translate_text(text, payload.source, payload.target)
+    except TranslationError as exc:
+        if exc.code == "quota":
+            raise HTTPException(status_code=429, detail={"code": "translation_quota"})
+        raise HTTPException(status_code=503, detail={"code": "translation_unavailable"})
+    return TranslateResponse(translated=translated, source=payload.source, target=payload.target)
