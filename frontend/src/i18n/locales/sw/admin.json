@@ -1,1 +1,36 @@
-{}
+{
+  "history": {
+    "title": "Historia ya Kanisa",
+    "add": "Ongeza Tukio la Kihistoria",
+    "search": "Tafuta tukio...",
+    "empty": "Bado hakuna matukio ya kihistoria",
+    "newTitle": "Ongeza Tukio Jipya",
+    "editTitle": "Hariri Tukio",
+    "year": "Mwaka",
+    "yearPlaceholder": "mfano 1891",
+    "kind": "Aina (inaweka rangi kwenye ratiba)",
+    "kinds": {
+      "founding": "Mwanzo",
+      "growth": "Ukuaji",
+      "leadership": "Uongozi",
+      "achievement": "Mafanikio"
+    },
+    "titleSw": "Kichwa (Kiswahili)",
+    "titleEn": "Kichwa (Kiingereza)",
+    "titlePlaceholder": "Kichwa cha tukio",
+    "textSw": "Maelezo (Kiswahili)",
+    "textEn": "Maelezo (Kiingereza)",
+    "textPlaceholder": "Eleza kilichotokea",
+    "image": "Picha (si lazima)",
+    "order": "Nambari ya mpangilio (ndogo inakuja kwanza)",
+    "published": "Onyesha kwenye tovuti",
+    "visible": "Inaonekana",
+    "hidden": "Imefichwa",
+    "needYear": "Mwaka na kichwa cha Kiswahili vinahitajika",
+    "created": "Tukio limeongezwa.",
+    "updated": "Tukio limesasishwa.",
+    "error": "Hitilafu imetokea. Jaribu tena.",
+    "confirmDelete": "Futa tukio hili?",
+    "deleted": "Tukio limefutwa."
+  }
+}

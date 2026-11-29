@@ -86,6 +86,7 @@ export default function App() {
             <Route path="events/new" element={<ContentEditor type="events" />} />
             <Route path="leaders" element={<ContentEditor type="leaders" />} />
             <Route path="leaders/new" element={<ContentEditor type="leaders" />} />
+            <Route path="history" element={<ContentEditor type="history" />} />
             <Route path="programs" element={<ContentEditor type="programs" />} />
             <Route path="branches" element={<ContentEditor type="branches" />} />
             <Route path="media" element={<ContentEditor type="media" />} />

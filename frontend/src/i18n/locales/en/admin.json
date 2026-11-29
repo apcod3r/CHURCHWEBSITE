@@ -1,1 +1,36 @@
-{}
+{
+  "history": {
+    "title": "Church History",
+    "add": "Add History Entry",
+    "search": "Search entries...",
+    "empty": "No history entries yet",
+    "newTitle": "Add New Entry",
+    "editTitle": "Edit Entry",
+    "year": "Year",
+    "yearPlaceholder": "e.g. 1891",
+    "kind": "Type (sets the colour on the timeline)",
+    "kinds": {
+      "founding": "Founding",
+      "growth": "Growth",
+      "leadership": "Leadership",
+      "achievement": "Achievement"
+    },
+    "titleSw": "Title (Swahili)",
+    "titleEn": "Title (English)",
+    "titlePlaceholder": "Title of the entry",
+    "textSw": "Description (Swahili)",
+    "textEn": "Description (English)",
+    "textPlaceholder": "Describe what happened",
+    "image": "Photo (optional)",
+    "order": "Order number (smaller comes first)",
+    "published": "Show on website",
+    "visible": "Visible",
+    "hidden": "Hidden",
+    "needYear": "The year and the Swahili title are required",
+    "created": "Entry added.",
+    "updated": "Entry updated.",
+    "error": "Something went wrong. Please try again.",
+    "confirmDelete": "Delete this entry?",
+    "deleted": "Entry deleted."
+  }
+}

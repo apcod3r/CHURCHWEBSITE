@@ -10,7 +10,7 @@ import { useLeaders, useCreateLeader, useUpdateLeader, useDeleteLeader } from '.
 
 const EMPTY = {
   name: '', role_sw: '', role_en: '', bio_sw: '', bio_en: '',
-  email: '', phone: '', sort_order: 0, is_active: true, image: '',
+  email: '', phone: '', sort_order: 0, is_active: true, is_former: false, image: '',
 }
 
 export default function LeadersAdmin() {
@@ -19,7 +19,8 @@ export default function LeadersAdmin() {
   const [editId, setEditId] = useState<number | null>(null)
   const [form, setForm] = useState({ ...EMPTY })
 
-  const { data: leaders, isLoading, isError } = useLeaders()
+  // Staff see hidden and former leaders too
+  const { data: leaders, isLoading, isError } = useLeaders({ includeDrafts: true })
   const create = useCreateLeader()
   const update = useUpdateLeader(editId ?? 0)
   const del = useDeleteLeader()
@@ -39,7 +40,8 @@ export default function LeadersAdmin() {
       name: item.name ?? '', role_sw: item.role_sw ?? '', role_en: item.role_en ?? '',
       bio_sw: item.bio_sw ?? '', bio_en: item.bio_en ?? '',
       email: item.email ?? '', phone: item.phone ?? '',
-      sort_order: item.sort_order ?? 0, is_active: item.is_active ?? true, image: item.image ?? '',
+      sort_order: item.sort_order ?? 0, is_active: item.is_active ?? true,
+      is_former: item.is_former ?? false, image: item.image ?? '',
     })
     setOpen(true)
   }
@@ -93,6 +95,12 @@ export default function LeadersAdmin() {
                       style={{ backgroundColor: item.is_active ? 'rgba(16,185,129,0.15)' : 'rgba(255,255,255,0.06)', color: item.is_active ? '#34d399' : 'var(--color-muted)' }}>
                       #{item.sort_order} · {item.is_active ? 'Amilifu' : 'Amezimwa'}
                     </span>
+                    {item.is_former && (
+                      <span className="text-xs px-2 py-0.5 rounded-full"
+                        style={{ backgroundColor: 'rgba(245,158,11,0.15)', color: 'var(--color-gold-500)' }}>
+                        Wa zamani
+                      </span>
+                    )}
                   </div>
                 </div>
               </div>
@@ -154,6 +162,8 @@ export default function LeadersAdmin() {
         <ImageUpload label="Picha ya Kiongozi" value={form.image} onChange={f('image') as (v: string) => void} />
 
         <Toggle value={form.is_active} onChange={f('is_active') as (v: boolean) => void} label="Kiongozi amilifu" />
+        <Toggle value={form.is_former} onChange={f('is_former') as (v: boolean) => void}
+          label="Kiongozi wa zamani – onyesha kwenye ukurasa wa Historia" />
       </AdminModal>
     </>
   )
