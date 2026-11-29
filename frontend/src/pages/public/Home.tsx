@@ -77,7 +77,7 @@ export default function Home() {
     <div className="overflow-x-hidden">
 
       {/* ── HERO ── */}
-      <section ref={heroRef} className="relative min-h-screen flex items-center overflow-hidden">
+      <section ref={heroRef} className="keep-dark relative min-h-screen flex items-center overflow-hidden">
 
         {/* ── Background layer ── */}
         {bgType === 'video' && (heroData as any)?.bg_video_url ? (

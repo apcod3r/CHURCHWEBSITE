@@ -22,7 +22,7 @@ def get_site_settings(db: Session) -> SiteSettings:
     """The single settings row; created empty on first read."""
     row = db.get(SiteSettings, 1)
     if row is None:
-        row = SiteSettings(id=1, is_live=False)
+        row = SiteSettings(id=1, is_live=False, theme="dark")
         db.add(row)
         db.commit()
         db.refresh(row)
@@ -32,6 +32,8 @@ def get_site_settings(db: Session) -> SiteSettings:
 def clean_update(data: dict, current: SiteSettings) -> dict:
     """Normalise and validate the fields being changed. Raises 422 naming the field."""
     out = dict(data)
+    if "theme" in out and out["theme"] is None:  # the look can't be emptied, only switched
+        out.pop("theme")
     for field in TEXT_FIELDS:
         if field in out and out[field] is not None:
             value = out[field].strip()

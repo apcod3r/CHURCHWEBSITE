@@ -504,3 +504,90 @@ body {
 .page-enter {
   animation: fadeUp 0.5s ease forwards;
 }
+
+
+/* ============================================================
+   WHITE LOOK — chosen in the admin's Mipangilio (site_settings.theme = "light").
+   The public layout sets data-site-theme on its wrapper; the admin never does.
+   Everything above is the original dark look and is not changed by this block.
+   Colours follow approved mockup 5: page #f4f6fb, panels #fff, lines #e2e7f0,
+   text navy #0a1f44, muted #5b6b85, accent #6d28d9.
+   .keep-dark marks areas that stay dark in both looks (the home page photo header).
+   ============================================================ */
+[data-site-theme="light"] {
+  --color-primary-950: #ffffff;
+  --color-primary-900: #f4f6fb;
+  --color-primary-800: #f4f6fb;
+  --color-primary-700: #eef1f8;
+  --color-surface-900: #eef1f8;
+  --color-surface-500: #5b6b85;
+  --color-muted: #5b6b85;
+  --color-accent-400: #6d28d9;
+  --color-accent-300: #7c3aed;
+  color: #0a1f44;
+}
+[data-site-theme="light"] .text-white:not([style*="gradient"]) { color: #0a1f44; }
+[data-site-theme="light"] .text-white\/90 { color: rgba(10, 31, 68, 0.9); }
+[data-site-theme="light"] .text-white\/80 { color: rgba(10, 31, 68, 0.8); }
+[data-site-theme="light"] .text-white\/20 { color: rgba(10, 31, 68, 0.2); }
+[data-site-theme="light"] .text-white\/10 { color: rgba(10, 31, 68, 0.12); }
+[data-site-theme="light"] .text-slate-400,
+[data-site-theme="light"] .text-slate-500 { color: #5b6b85; }
+[data-site-theme="light"] .hover\:text-white:hover,
+[data-site-theme="light"] .group:hover .group-hover\:text-white { color: #0a1f44; }
+[data-site-theme="light"] .hover\:bg-white\/5:hover { background-color: rgba(10, 31, 68, 0.05); }
+[data-site-theme="light"] [class*="border-white/"] { border-color: #e2e7f0; }
+
+[data-site-theme="light"] .card-base {
+  background: #ffffff;
+  border: 1px solid #e2e7f0;
+  box-shadow: 0 6px 24px rgba(10, 31, 68, 0.06);
+}
+[data-site-theme="light"] .glass {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #e2e7f0;
+}
+[data-site-theme="light"] .bg-hero-gradient {
+  background: linear-gradient(135deg, #ffffff 0%, #f5f1fe 55%, #fbe9f1 100%);
+}
+[data-site-theme="light"] .bg-section-gradient { background: #f4f6fb; }
+[data-site-theme="light"] .bg-card-gradient { background: linear-gradient(135deg, #eef1f8 0%, #e9e2fb 100%); }
+[data-site-theme="light"] .section-title { color: #0a1f44; }
+[data-site-theme="light"] .tag { background: #efe9fd; border-color: #ddd0fb; color: #6d28d9; }
+[data-site-theme="light"] .btn-outline { color: #0a1f44; border-color: #0a1f44; }
+[data-site-theme="light"] .btn-outline:hover { background: #0a1f44; color: #ffffff; }
+[data-site-theme="light"] .btn-ghost:hover { color: #0a1f44; background: rgba(10, 31, 68, 0.05); }
+
+/* Inline colours written for the dark look (faint white fills, borders, white text) */
+[data-site-theme="light"] [style*="background-color: rgba(255, 255, 255, 0.0"] { background-color: #ffffff !important; }
+[data-site-theme="light"] [style*="border: 1px solid rgba(255, 255, 255"] { border-color: #e2e7f0 !important; }
+[data-site-theme="light"] [style^="color: white"],
+[data-site-theme="light"] [style*="; color: white"] { color: #0a1f44 !important; }
+[data-site-theme="light"] input::placeholder,
+[data-site-theme="light"] textarea::placeholder { color: #8a97ad; }
+
+/* Navigation bar: white with a hairline, at the top and when scrolled */
+[data-site-theme="light"] .site-nav {
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid #e2e7f0;
+  backdrop-filter: blur(12px);
+}
+
+/* Areas that stay dark in both looks */
+[data-site-theme="light"] .keep-dark {
+  --color-primary-950: #020817;
+  --color-primary-900: #050f27;
+  --color-primary-800: #0a1628;
+  --color-primary-700: #0d1f3c;
+  --color-surface-900: #0f172a;
+  --color-surface-500: #64748b;
+  --color-muted: #94a3b8;
+  --color-accent-400: #a78bfa;
+  --color-accent-300: #c4b5fd;
+  color: #ffffff;
+}
+[data-site-theme="light"] .keep-dark .text-white { color: #ffffff; }
+[data-site-theme="light"] .keep-dark .text-white\/80 { color: rgba(255, 255, 255, 0.8); }
+[data-site-theme="light"] .keep-dark .glass { background: rgba(10, 22, 40, 0.6); border-color: rgba(255, 255, 255, 0.08); }
+[data-site-theme="light"] .keep-dark .tag { background: rgba(124, 58, 237, 0.15); border-color: rgba(124, 58, 237, 0.3); color: #a78bfa; }
+[data-site-theme="light"] .keep-dark .btn-outline { color: #ffffff; border-color: rgba(255, 255, 255, 0.3); }

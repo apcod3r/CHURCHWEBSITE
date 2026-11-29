@@ -79,7 +79,11 @@
       "map": "Tumia kiungo cha \"Embed a map\" kutoka Google Maps (Shiriki → Weka ramani). Kinaanza na https://www.google.com/maps/embed",
       "whatsapp": "Andika namba kwa tarakimu tu, mfano 255754000001",
       "pair": "Jaza lugha zote mbili, au acha zote tupu."
-    }
+    },
+    "look": "Muonekano wa Tovuti",
+    "lookIntro": "Chagua rangi za tovuti kwa wageni. Paneli hii ya usimamizi haibadiliki.",
+    "lookDark": "Giza (kama ilivyo sasa)",
+    "lookLight": "Nyeupe"
   },
   "departments": {
     "title": "Idara za Kanisa",

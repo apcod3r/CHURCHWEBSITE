@@ -18,7 +18,7 @@ const URL_KEYS = ['facebook_url', 'youtube_url', 'instagram_url', 'live_tv_url',
 const PAIR_KEYS = ['address', 'office_hours', 'schedule']
 
 function toForm(data: Record<string, unknown> | undefined): Values {
-  const v: Values = { is_live: !!data?.is_live }
+  const v: Values = { is_live: !!data?.is_live, theme: data?.theme === 'light' ? 'light' : 'dark' }
   for (const k of TEXT_KEYS) v[k] = (data?.[k] as string) ?? ''
   return v
 }
@@ -96,6 +96,24 @@ export default function SettingsAdmin() {
         <h1 className="text-2xl font-bold text-white mb-2" style={{ fontFamily: 'var(--font-display)' }}>{t('title')}</h1>
         <p className="text-sm" style={{ color: 'var(--color-muted)' }}>{t('intro')}</p>
       </div>
+
+      <Card title={t('look')}>
+        <p className="text-sm" style={{ color: 'var(--color-muted)' }}>{t('lookIntro')}</p>
+        <div role="radiogroup" aria-label={t('look')} className="grid sm:grid-cols-2 gap-3">
+          {(['dark', 'light'] as const).map((value) => (
+            <label key={value} className="flex items-center gap-3 p-4 rounded-xl cursor-pointer"
+              style={{
+                border: `2px solid ${form.theme === value ? 'var(--color-accent-500)' : 'rgba(255,255,255,0.1)'}`,
+                backgroundColor: value === 'dark' ? '#0a1628' : '#f4f6fb',
+                color: value === 'dark' ? 'white' : '#0a1f44',
+              }}>
+              <input type="radio" name="site-theme" value={value} checked={form.theme === value}
+                onChange={() => setForm((p) => ({ ...p, theme: value }))} />
+              <span className="font-medium">{t(value === 'dark' ? 'lookDark' : 'lookLight')}</span>
+            </label>
+          ))}
+        </div>
+      </Card>
 
       <Card title={t('contacts')}>
         <div className="grid sm:grid-cols-2 gap-3">

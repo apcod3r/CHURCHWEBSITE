@@ -123,19 +123,6 @@ export default function Mawasiliano() {
                 ))}
               </div>
 
-              {/* Map, when a Google Maps link is saved in Mipangilio */}
-              {!!st.map_embed_url && (
-                <div className="mt-6 card-base overflow-hidden">
-                  <iframe
-                    src={st.map_embed_url as string}
-                    title={t('pages:contact.officeAddress')}
-                    className="w-full h-64 border-0"
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                  />
-                </div>
-              )}
-
               {/* Social links (hidden when none are saved) */}
               {socialLinks.length > 0 && (
               <div className="mt-8">
@@ -269,25 +256,18 @@ export default function Mawasiliano() {
         </div>
       </section>
 
-      {/* Map placeholder */}
-      <section style={{ backgroundColor: 'var(--color-primary-900)' }} className="h-72 relative overflow-hidden">
-        <div className="absolute inset-0 bg-card-gradient flex items-center justify-center">
-          <div className="text-center">
-            <MapPin size={40} className="mx-auto mb-3" style={{ color: 'var(--color-accent-500)' }} />
-            <p className="text-white font-semibold">{t('pages:contact.mapLocation')}</p>
-            <p className="text-sm mt-1" style={{ color: 'var(--color-muted)' }}>
-              Google Maps itaunganishwa baada ya backend kukamilika
-            </p>
-          </div>
-        </div>
-        {/* Grid overlay */}
-        <div className="absolute inset-0 opacity-[0.05]"
-          style={{
-            backgroundImage: `linear-gradient(rgba(124,58,237,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(124,58,237,0.5) 1px, transparent 1px)`,
-            backgroundSize: '40px 40px',
-          }}
-        />
-      </section>
+      {/* Map, when a Google Maps embed link is saved in Mipangilio (no placeholder otherwise) */}
+      {!!st.map_embed_url && (
+        <section className="h-80 relative overflow-hidden" style={{ backgroundColor: 'var(--color-primary-900)' }}>
+          <iframe
+            src={st.map_embed_url as string}
+            title={t('pages:contact.mapLocation')}
+            className="absolute inset-0 w-full h-full border-0"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </section>
+      )}
     </div>
   )
 }

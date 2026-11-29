@@ -19,7 +19,7 @@ const SAVED = {
   facebook_url: null, youtube_url: null, instagram_url: null, map_embed_url: null,
   live_tv_url: null, is_live: false, radio_stream_url: null,
   schedule_sw: null, schedule_en: null, history_intro_sw: null, history_intro_en: null,
-  members_count: '12,500+',
+  members_count: '12,500+', theme: 'dark',
 }
 
 beforeEach(() => {
@@ -58,4 +58,13 @@ test('shows the field error from the server next to that field', async () => {
   await user.type(screen.getByPlaceholderText('https://facebook.com/ukurasa-wenu'), 'facebook')
   await user.click(screen.getByRole('button', { name: 'Hifadhi Mipangilio' }))
   expect(await screen.findByText('Kiungo hiki si sahihi. Kianze na https://')).toBeInTheDocument()
+})
+
+test('switches the public site to the white look', async () => {
+  const user = userEvent.setup()
+  renderWithProviders(<SettingsAdmin />)
+  await screen.findByDisplayValue('+255 25 250 0001')
+  await user.click(screen.getByRole('radio', { name: /Nyeupe/ }))
+  await user.click(screen.getByRole('button', { name: 'Hifadhi Mipangilio' }))
+  expect(vi.mocked(siteSettingsService.update).mock.calls[0][0]).toMatchObject({ theme: 'light' })
 })

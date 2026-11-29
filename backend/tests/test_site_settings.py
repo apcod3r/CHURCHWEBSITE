@@ -91,3 +91,12 @@ def test_too_long_text_names_the_field(client, auth):
     assert r.status_code == 422
     assert r.json()["detail"] == {"code": "invalid_field", "field": "phone_primary"}
 
+
+
+def test_theme_defaults_to_dark_and_switches(client, auth):
+    assert client.get(URL).json()["theme"] == "dark"
+    h = auth("editor")
+    r = client.put(URL, json={"theme": "light"}, headers=h)
+    assert r.status_code == 200, r.text
+    assert client.get(URL).json()["theme"] == "light"
+    assert client.put(URL, json={"theme": "purple"}, headers=h).status_code == 422

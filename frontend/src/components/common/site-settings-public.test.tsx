@@ -125,3 +125,15 @@ test('contact page has no contact heading over an empty list', async () => {
   await new Promise((r) => setTimeout(r, 20))
   expect(screen.queryByText('Pata Habari Zetu')).not.toBeInTheDocument()
 })
+
+test('contact page shows no map placeholder, and the real map when a link is saved', async () => {
+  vi.mocked(content.siteSettingsService.get).mockResolvedValue(settings())
+  const first = renderWithProviders(<Mawasiliano />)
+  await vi.waitFor(() => expect(content.siteSettingsService.get).toHaveBeenCalled())
+  expect(screen.queryByText(/itaunganishwa/)).not.toBeInTheDocument()
+  first.unmount()
+  vi.mocked(content.siteSettingsService.get).mockResolvedValue(settings({ map_embed_url: 'https://www.google.com/maps/embed?pb=x' }))
+  const { container } = renderWithProviders(<Mawasiliano />)
+  await vi.waitFor(() => expect(container.querySelectorAll('iframe')).toHaveLength(1))
+  expect(container.querySelector('iframe')!.getAttribute('src')).toBe('https://www.google.com/maps/embed?pb=x')
+})
