@@ -5,16 +5,18 @@ Moravian Church Tanzania, Southern Western Province (Mbeya), with a CMS admin pa
 
 Review date: 2026-11-28. Credentials are NOT stored here — see `backend/.env`.
 
-## Where things stand
+## Where things stand (updated 2026-11-30)
 
 | Area | Status |
 |---|---|
-| Backend API (FastAPI, 14 routers, JWT auth, roles, cache, rate limits) | Built |
-| PostgreSQL `churchdb` | Running; schema at first migration only; **all content tables empty** |
-| Public pages (9 menu pages) | Built and wired to API, except Historia (still mock data) |
-| Admin panel | News, Events, Leaders, Programs, Branches, Sermons, Gallery, Users, Hero |
-| Tests | 9 trivial tests (health, token, pagination) |
-| Git | ~50 modified + several new files **uncommitted** |
+| Backend API (FastAPI, JWT auth, roles, cache, rate limits) | Built. Drafts/hidden items hidden from the public, visible to staff; stable ordering; role checks; inbox; site settings; history |
+| PostgreSQL `churchdb` | Migrations at `d2e3f4a5b6c7`. Content mostly empty: 1 news item, 6 history entries, site settings seeded from the old footer |
+| Public pages | All read from the API. No mock data or placeholder numbers left; empty sections show nothing until content is added |
+| Admin panel | News, Events, Leaders (+ former), Historia, Programs, Branches, Idara, Sermons, Gallery, Inbox, Users, Hero, Mipangilio |
+| Tests | 124 backend (isolated `kanisa_test` schema), 49 frontend |
+| Git | Work on branch `feat/news-history-leaders`, not yet merged |
+
+Done 2026-11-30: Phase 0; Phase 1 items 1–3 (drafts, visibility/order, role checks; no password reset yet); Phase 2 article page, Historia, Idara admin, inbox, site settings (footer, contact, Media live TV/radio), real stats; Phase 4 item 2 (no `create_all` at startup).
 
 ## Phase 0 — Make it run again (blockers)
 
