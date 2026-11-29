@@ -66,6 +66,9 @@ def _assert_test_schema(conn) -> None:
 def _schema():
     with engine.begin() as conn:
         _assert_test_schema(conn)
+        # Rebuild from the models every run: create_all alone never adds a new
+        # column to a table that already exists from an earlier run.
+        Base.metadata.drop_all(bind=conn)
         Base.metadata.create_all(bind=conn)
     yield
 

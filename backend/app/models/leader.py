@@ -17,3 +17,5 @@ class Leader(TimestampMixin, Base):
     phone = Column(String(50), nullable=True)
     sort_order = Column(Integer, default=0)
     is_active = Column(Boolean, default=True)
+    # Former leaders show on the History page instead of the Leadership page
+    is_former = Column(Boolean, default=False, nullable=False)

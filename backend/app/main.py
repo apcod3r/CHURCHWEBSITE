@@ -9,9 +9,8 @@ from sqlalchemy.exc import IntegrityError
 import os
 
 from app.config import settings
-from app.database import engine, SessionLocal
+from app.database import SessionLocal
 from app.models import *  # noqa: F401,F403 — registers all models with Base
-from app.database import Base
 from app.api.v1.router import api_router
 from app.crud.user import crud_user
 
@@ -21,8 +20,9 @@ limiter = Limiter(key_func=get_remote_address, default_limits=["200/minute"])
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Startup: create tables and seed superuser
-    Base.metadata.create_all(bind=engine)
+    # Startup: seed the superuser. Tables come from Alembic only
+    # (`alembic upgrade head`); never create_all here, or new tables appear behind
+    # Alembic's back and the next migration fails with "already exists".
     db = SessionLocal()
     try:
         if not crud_user.get_by_email(db, settings.FIRST_SUPERUSER_EMAIL):

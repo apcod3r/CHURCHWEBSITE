@@ -88,6 +88,14 @@ cd frontend && ~/.local/bin/npm test                 # vitest: 2 files, 5 tests 
 - **Vite's first start after a lockfile change** prints "Re-optimizing dependencies"
   and takes a few seconds longer; `up.sh` waits up to 60 s.
 
+- **Migrations: stop the backend first and never chain a downgrade.** Before
+  2026-11-30 the app ran `create_all` on startup, so the `--reload` server created a new
+  model's table and `alembic upgrade` then failed with "already exists". A
+  `downgrade -1` chained after it with `&&` behind a `| tail` (which hides the exit code)
+  dropped `hero_settings` and `daily_verses`; they were restored from the a1b2c3d4e5f6
+  seed. Run `up.sh stop`, then `venv_linux/bin/alembic upgrade head` on its own, read the
+  output, then `up.sh`. Use `set -e -o pipefail` in any chained database command.
+
 ## Troubleshooting
 
 - **Claude Code reports the server's background task "failed" with exit 143/144**

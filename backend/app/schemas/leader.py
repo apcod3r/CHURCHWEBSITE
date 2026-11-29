@@ -11,6 +11,7 @@ class LeaderBase(BaseModel):
     bio_en: str
     sort_order: int = 0
     is_active: bool = True
+    is_former: bool = False
     image: Optional[str] = None
     email: Optional[str] = None
     phone: Optional[str] = None
@@ -28,6 +29,7 @@ class LeaderUpdate(BaseModel):
     bio_en: Optional[str] = None
     sort_order: Optional[int] = None
     is_active: Optional[bool] = None
+    is_former: Optional[bool] = None
     image: Optional[str] = None
     email: Optional[str] = None
     phone: Optional[str] = None

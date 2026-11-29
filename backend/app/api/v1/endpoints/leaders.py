@@ -1,7 +1,11 @@
-from fastapi import APIRouter, Depends, HTTPException
+from typing import Optional
+
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
-from app.dependencies import get_db, get_current_editor
+from app.dependencies import get_db, get_current_editor, get_optional_editor
+from app.models.leader import Leader
+from app.models.user import User
 from app.crud import crud_leader
 from app.schemas.leader import LeaderCreate, LeaderUpdate, LeaderResponse
 from app.core.cache import cache_get, cache_set, cache_delete_prefix
@@ -11,22 +15,37 @@ _PREFIX = "leaders:"
 
 
 @router.get("/", response_model=list[LeaderResponse])
-def list_leaders(db: Session = Depends(get_db)):
+def list_leaders(
+    include_drafts: bool = Query(False),
+    staff: Optional[User] = Depends(get_optional_editor),
+    db: Session = Depends(get_db),
+):
+    """Public: active leaders only. Staff asking with include_drafts also get hidden ones."""
+    show_hidden = include_drafts and staff is not None
     key = f"{_PREFIX}list"
-    cached = cache_get(key)
-    if cached is not None:
-        return cached
+    if not show_hidden:  # only the public list is cached
+        cached = cache_get(key)
+        if cached is not None:
+            return cached
 
-    items, _ = crud_leader.get_multi(db, limit=100)
+    query = db.query(Leader)
+    if not show_hidden:
+        query = query.filter(Leader.is_active.is_(True))
+    items = query.order_by(Leader.sort_order.asc(), Leader.id.asc()).limit(200).all()
     result = [LeaderResponse.model_validate(i) for i in items]
-    cache_set(key, result)
+    if not show_hidden:
+        cache_set(key, result)
     return result
 
 
 @router.get("/{leader_id}", response_model=LeaderResponse)
-def get_leader(leader_id: int, db: Session = Depends(get_db)):
+def get_leader(
+    leader_id: int,
+    staff: Optional[User] = Depends(get_optional_editor),
+    db: Session = Depends(get_db),
+):
     obj = crud_leader.get(db, leader_id)
-    if not obj:
+    if not obj or (not obj.is_active and staff is None):
         raise HTTPException(status_code=404, detail="Leader not found.")
     return obj
 
