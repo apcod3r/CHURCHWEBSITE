@@ -1,8 +1,10 @@
 import { useTranslation } from 'react-i18next'
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
-import { mockHistory, mockLeaders } from '../../data/mockData'
-import type { Language } from '../../i18n'
+import { useHistory, useLeaders } from '../../hooks/useContent'
+import { l } from '../../utils/lang'
+
+type Row = Record<string, unknown>
 
 const TYPE_COLORS: Record<string, string> = {
   founding: 'var(--color-gold-500)',
@@ -33,12 +35,13 @@ function PageHero({ title, subtitle }: { title: string; subtitle: string }) {
   )
 }
 
-function TimelineItem({ milestone, index }: { milestone: typeof mockHistory[0]; index: number }) {
+function TimelineItem({ milestone, index }: { milestone: Row; index: number }) {
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.2 })
-  const { i18n } = useTranslation()
-  const lang = i18n.language as Language
+  const { t, i18n } = useTranslation(['pages'])
+  const lang = i18n.language
   const isLeft = index % 2 === 0
-  const color = TYPE_COLORS[milestone.type]
+  const kind = (milestone.kind as string) in TYPE_COLORS ? (milestone.kind as string) : 'growth'
+  const color = TYPE_COLORS[kind]
 
   return (
     <div ref={ref} className={`flex items-start gap-8 ${isLeft ? 'flex-row' : 'flex-row-reverse'} relative`}>
@@ -51,15 +54,15 @@ function TimelineItem({ milestone, index }: { milestone: typeof mockHistory[0]; 
       >
         <div className="flex items-center gap-3 mb-3">
           <span className="text-2xl font-bold" style={{ color, fontFamily: 'var(--font-display)' }}>
-            {milestone.year}
+            {milestone.year as number}
           </span>
-          <span className="tag text-[10px]">{milestone.type}</span>
+          <span className="tag text-[10px]">{t(`pages:history.kinds.${kind}`)}</span>
         </div>
         <h3 className="text-white font-semibold text-lg mb-2" style={{ fontFamily: 'var(--font-display)' }}>
-          {milestone.title[lang]}
+          {l(milestone, 'title', lang)}
         </h3>
         <p className="text-sm leading-relaxed" style={{ color: 'var(--color-muted)' }}>
-          {milestone.description[lang]}
+          {l(milestone, 'description', lang)}
         </p>
       </motion.div>
 
@@ -84,7 +87,11 @@ function TimelineItem({ milestone, index }: { milestone: typeof mockHistory[0]; 
 
 export default function Historia() {
   const { t, i18n } = useTranslation(['common', 'pages'])
-  const lang = i18n.language as Language
+  const lang = i18n.language
+  const { data: historyData, isLoading } = useHistory()
+  const { data: leadersData } = useLeaders()
+  const milestones = (historyData as Row[] | undefined) ?? []
+  const formerLeaders = ((leadersData as Row[] | undefined) ?? []).filter((x) => x.is_former)
 
   return (
     <div>
@@ -101,14 +108,21 @@ export default function Historia() {
             {/* Vertical line */}
             <div className="absolute left-1/2 top-0 bottom-0 w-px -translate-x-1/2"
               style={{ background: 'linear-gradient(180deg, transparent, var(--color-accent-700), transparent)' }} />
-            {mockHistory.map((item, i) => (
-              <TimelineItem key={item.id} milestone={item} index={i} />
+            {isLoading && Array.from({ length: 3 }).map((_, i) => (
+              <div key={i} className="card-base h-32 animate-pulse" />
+            ))}
+            {milestones.map((item, i) => (
+              <TimelineItem key={item.id as number} milestone={item} index={i} />
             ))}
           </div>
+          {!isLoading && milestones.length === 0 && (
+            <p className="text-center" style={{ color: 'var(--color-muted)' }}>{t('pages:history.empty')}</p>
+          )}
         </div>
       </section>
 
       {/* Former leaders */}
+      {formerLeaders.length > 0 && (
       <section style={{ backgroundColor: 'var(--color-primary-900)' }} className="py-20">
         <div className="section-container">
           <div className="text-center mb-12">
@@ -116,29 +130,32 @@ export default function Historia() {
             <h2 className="section-title text-white">{t('pages:history.formerLeaders')}</h2>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {mockLeaders.slice(0, 3).map((leader, i) => (
+            {formerLeaders.map((leader, i) => (
               <motion.div
-                key={leader.id}
+                key={leader.id as number}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1, duration: 0.5 }}
                 className="card-base p-6 text-center"
               >
-                <div className="w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center text-white font-bold text-2xl"
+                <div className="w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center text-white font-bold text-2xl overflow-hidden"
                   style={{ background: 'linear-gradient(135deg, var(--color-accent-700), var(--color-accent-500))' }}>
-                  {leader.name.charAt(0)}
+                  {leader.image
+                    ? <img src={leader.image as string} alt="" className="w-full h-full object-cover" />
+                    : (leader.name as string)?.charAt(0)}
                 </div>
-                <h3 className="text-white font-semibold text-lg mb-1">{leader.name}</h3>
-                <p className="text-sm mb-3" style={{ color: 'var(--color-accent-400)' }}>{leader.role[lang]}</p>
+                <h3 className="text-white font-semibold text-lg mb-1">{leader.name as string}</h3>
+                <p className="text-sm mb-3" style={{ color: 'var(--color-accent-400)' }}>{l(leader, 'role', lang)}</p>
                 <p className="text-sm leading-relaxed" style={{ color: 'var(--color-muted)' }}>
-                  {leader.bio[lang].substring(0, 100)}...
+                  {l(leader, 'bio', lang).length > 100 ? `${l(leader, 'bio', lang).substring(0, 100)}...` : l(leader, 'bio', lang)}
                 </p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
+      )}
     </div>
   )
 }

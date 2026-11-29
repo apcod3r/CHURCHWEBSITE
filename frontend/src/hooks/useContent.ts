@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import {
-  newsService, eventsService, leadersService, programsService,
+  newsService, eventsService, leadersService, historyService, programsService,
   branchesService, departmentsService, sermonsService, galleryService,
   contactService, usersService, mediaService, heroService, verseService,
 } from '../services/content.service'
@@ -72,8 +72,12 @@ export function useDeleteEvent() {
 }
 
 // ── Leaders ──────────────────────────────────────────────────────────────────
-export function useLeaders() {
-  return useQuery({ queryKey: KEYS.leaders, queryFn: leadersService.list })
+export function useLeaders(opts?: { includeDrafts?: boolean }) {
+  const includeDrafts = opts?.includeDrafts ?? false
+  return useQuery({
+    queryKey: [...KEYS.leaders, includeDrafts],
+    queryFn: () => leadersService.list(includeDrafts ? { include_drafts: true } : undefined),
+  })
 }
 export function useCreateLeader() {
   const qc = useQueryClient()
@@ -248,4 +252,25 @@ export function useUpdateUser(id: number) {
 export function useDeleteUser() {
   const qc = useQueryClient()
   return useMutation({ mutationFn: usersService.remove, onSuccess: () => qc.invalidateQueries({ queryKey: KEYS.users }) })
+}
+
+// ── History timeline ─────────────────────────────────────────────────────────
+export function useHistory(opts?: { includeDrafts?: boolean }) {
+  const includeDrafts = opts?.includeDrafts ?? false
+  return useQuery({
+    queryKey: ['history', includeDrafts],
+    queryFn: () => historyService.list(includeDrafts ? { include_drafts: true } : undefined),
+  })
+}
+export function useCreateHistory() {
+  const qc = useQueryClient()
+  return useMutation({ mutationFn: historyService.create, onSuccess: () => qc.invalidateQueries({ queryKey: ['history'] }) })
+}
+export function useUpdateHistory(id: number) {
+  const qc = useQueryClient()
+  return useMutation({ mutationFn: (b: unknown) => historyService.update(id, b), onSuccess: () => qc.invalidateQueries({ queryKey: ['history'] }) })
+}
+export function useDeleteHistory() {
+  const qc = useQueryClient()
+  return useMutation({ mutationFn: historyService.remove, onSuccess: () => qc.invalidateQueries({ queryKey: ['history'] }) })
 }

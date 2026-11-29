@@ -32,7 +32,14 @@
     "growth": "Ukuaji wa Kanisa",
     "formerLeaders": "Viongozi Wakuu wa Zamani",
     "branchHistory": "Historia ya Matawi",
-    "timeline": "Ratiba ya Wakati"
+    "timeline": "Ratiba ya Wakati",
+    "kinds": {
+      "founding": "Mwanzo",
+      "growth": "Ukuaji",
+      "leadership": "Uongozi",
+      "achievement": "Mafanikio"
+    },
+    "empty": "Bado hakuna matukio ya kihistoria."
   },
   "leadership": {
     "pageTitle": "Utawala na Uongozi",

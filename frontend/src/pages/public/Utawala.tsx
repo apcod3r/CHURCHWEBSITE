@@ -9,7 +9,8 @@ export default function Utawala() {
   const lang = i18n.language
 
   const { data, isLoading, isError } = useLeaders()
-  const leaders: Record<string, unknown>[] = (data as Record<string, unknown>[] | undefined) ?? []
+  const leaders: Record<string, unknown>[] = ((data as Record<string, unknown>[] | undefined) ?? [])
+    .filter((x) => !x.is_former) // former leaders are shown on the History page
   const seniorLeader = leaders[0]
   const otherLeaders = leaders.slice(1)
 

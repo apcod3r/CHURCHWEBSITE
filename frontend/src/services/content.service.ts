@@ -62,9 +62,21 @@ export const eventsService = {
   remove: (id: number) => remove('/events', id),
 }
 
+// ── History timeline ─────────────────────────────────────────────────────────
+export const historyService = {
+  /** Plain list, ordered by the server. include_drafts only works for signed-in staff. */
+  list: (p?: { include_drafts?: boolean }) =>
+    api.get('/history/', { params: p }).then((r) => r.data) as Promise<unknown[]>,
+  create: (body: unknown) => create('/history', body),
+  update: (id: number, body: unknown) => update('/history', id, body),
+  remove: (id: number) => remove('/history', id),
+}
+
 // ── Leaders ──────────────────────────────────────────────────────────────────
 export const leadersService = {
-  list: () => api.get('/leaders').then((r) => r.data) as Promise<unknown[]>,
+  /** include_drafts only works for signed-in staff; the server ignores it otherwise. */
+  list: (p?: { include_drafts?: boolean }) =>
+    api.get('/leaders/', { params: p }).then((r) => r.data) as Promise<unknown[]>,
   get: (id: number) => getOne('/leaders', id),
   create: (body: unknown) => create('/leaders', body),
   update: (id: number, body: unknown) => update('/leaders', id, body),

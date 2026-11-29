@@ -32,7 +32,14 @@
     "growth": "Church Growth",
     "formerLeaders": "Former Senior Leaders",
     "branchHistory": "Branch History",
-    "timeline": "Timeline"
+    "timeline": "Timeline",
+    "kinds": {
+      "founding": "Founding",
+      "growth": "Growth",
+      "leadership": "Leadership",
+      "achievement": "Achievement"
+    },
+    "empty": "No history entries yet."
   },
   "leadership": {
     "pageTitle": "Leadership & Governance",

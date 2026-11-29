@@ -9,7 +9,7 @@ const ATTR_TEXT = /(placeholder|title|alt|aria-label|label)="[^"]*[A-Za-z]{2,}[^
 // Keys look like "../pages/public/Home.tsx"; normalise to "pages/public/Home.tsx".
 const sources = Object.fromEntries(
   Object.entries(
-    import.meta.glob<string>(['../pages/**/*.tsx', '../components/**/*.tsx'], {
+    import.meta.glob<string>(['../pages/**/*.tsx', '../components/**/*.tsx', '!../**/*.test.tsx'], {
       query: '?raw',
       import: 'default',
       eager: true,
