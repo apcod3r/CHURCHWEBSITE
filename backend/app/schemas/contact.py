@@ -1,5 +1,5 @@
 from pydantic import BaseModel, EmailStr
-from typing import Optional
+from typing import Literal, Optional
 from app.schemas.base import TimestampSchema
 
 
@@ -25,3 +25,11 @@ class PrayerRequestCreate(BaseModel):
 class PrayerRequestResponse(TimestampSchema, PrayerRequestCreate):
     id: int
     status: str
+
+
+class ContactMessageUpdate(BaseModel):
+    is_read: bool
+
+
+class PrayerRequestUpdate(BaseModel):
+    status: Literal["pending", "prayed"]

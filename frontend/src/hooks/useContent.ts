@@ -290,3 +290,27 @@ export function useUpdateSiteSettings() {
     onSuccess: (data) => qc.setQueryData(['site-settings'], data),
   })
 }
+
+// ── Inbox (contact messages and prayer requests) ─────────────────────────────
+export function useUpdateMessage() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: ({ id, is_read }: { id: number; is_read: boolean }) => contactService.updateMessage(id, { is_read }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: KEYS.messages }),
+  })
+}
+export function useDeleteMessage() {
+  const qc = useQueryClient()
+  return useMutation({ mutationFn: contactService.removeMessage, onSuccess: () => qc.invalidateQueries({ queryKey: KEYS.messages }) })
+}
+export function useUpdatePrayer() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: ({ id, status }: { id: number; status: 'pending' | 'prayed' }) => contactService.updatePrayer(id, { status }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: KEYS.prayers }),
+  })
+}
+export function useDeletePrayer() {
+  const qc = useQueryClient()
+  return useMutation({ mutationFn: contactService.removePrayer, onSuccess: () => qc.invalidateQueries({ queryKey: KEYS.prayers }) })
+}

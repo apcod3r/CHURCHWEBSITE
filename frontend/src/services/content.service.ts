@@ -142,6 +142,12 @@ export const contactService = {
   sendPrayer: (body: unknown) => api.post('/contact/prayer', body).then((r) => r.data),
   listMessages: () => api.get('/contact/messages').then((r) => r.data),
   listPrayers: () => api.get('/contact/prayers').then((r) => r.data),
+  updateMessage: (id: number, body: { is_read: boolean }) =>
+    api.patch(`/contact/messages/${id}`, body).then((r) => r.data),
+  removeMessage: (id: number) => api.delete(`/contact/messages/${id}`).then((r) => r.data),
+  updatePrayer: (id: number, body: { status: 'pending' | 'prayed' }) =>
+    api.patch(`/contact/prayers/${id}`, body).then((r) => r.data),
+  removePrayer: (id: number) => api.delete(`/contact/prayers/${id}`).then((r) => r.data),
 }
 
 // ── Media upload ─────────────────────────────────────────────────────────────

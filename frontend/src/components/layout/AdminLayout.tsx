@@ -5,7 +5,7 @@ import { useAuth } from '../../contexts/AuthContext'
 import {
   LayoutDashboard, Newspaper, Calendar, Users, Image,
   GitBranch, Building2, Radio, Settings, LogOut,
-  Menu, ChevronRight, Layout, Landmark,
+  Menu, ChevronRight, Layout, Landmark, Shapes, Inbox,
 } from 'lucide-react'
 import { cn } from '../../utils/cn'
 
@@ -17,8 +17,10 @@ const ADMIN_NAV = [
   { icon: Landmark, label: 'Historia', path: '/admin/history' },
   { icon: Building2, label: 'Programu', path: '/admin/programs' },
   { icon: GitBranch, label: 'Matawi', path: '/admin/branches' },
+  { icon: Shapes, label: 'Idara', path: '/admin/departments' },
   { icon: Radio, label: 'Media', path: '/admin/media' },
   { icon: Image, label: 'Galeria', path: '/admin/gallery' },
+  { icon: Inbox, label: 'Ujumbe na Maombi', path: '/admin/inbox' },
   { icon: Users, label: 'Watumiaji', path: '/admin/users' },
   { icon: Layout, label: 'Ukurasa wa Kwanza', path: '/admin/hero' },
   { icon: Settings, label: 'Mipangilio', path: '/admin/settings' },

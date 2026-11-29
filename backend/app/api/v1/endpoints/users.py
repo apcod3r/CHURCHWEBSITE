@@ -8,6 +8,24 @@ from app.utils.pagination import paginate, get_skip
 
 router = APIRouter(prefix="/users", tags=["Users"])
 
+_TOP_ROLES = ("admin", "super_admin")
+
+
+def _forbid(detail: str) -> HTTPException:
+    return HTTPException(status_code=403, detail=detail)
+
+
+def _check_can_manage(actor, target=None, new_role=None) -> None:
+    """Only a super admin may grant or touch admin/super_admin accounts;
+    nobody changes their own role."""
+    if actor.role != "super_admin":
+        if new_role in _TOP_ROLES:
+            raise _forbid("Only a super admin can give admin rights.")
+        if target is not None and target.role == "super_admin":
+            raise _forbid("Only a super admin can change a super admin.")
+    if target is not None and target.id == actor.id and new_role is not None and new_role != actor.role:
+        raise _forbid("You cannot change your own role.")
+
 
 @router.get("/")
 def list_users(
@@ -20,8 +38,13 @@ def list_users(
     return paginate([UserResponse.model_validate(u) for u in items], total, page, per_page)
 
 
-@router.post("/", response_model=UserResponse, dependencies=[Depends(get_current_active_admin)])
-def create_user(payload: UserCreate, db: Session = Depends(get_db)):
+@router.post("/", response_model=UserResponse)
+def create_user(
+    payload: UserCreate,
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_active_admin),
+):
+    _check_can_manage(current_user, new_role=payload.role)
     if crud_user.get_by_email(db, payload.email):
         raise HTTPException(status_code=400, detail="Email already registered.")
     return crud_user.create_user(
@@ -40,6 +63,9 @@ def update_user(
     user = crud_user.get(db, user_id)
     if not user:
         raise HTTPException(status_code=404, detail="User not found.")
+    _check_can_manage(current_user, target=user, new_role=payload.role)
+    if user.id == current_user.id and payload.is_active is False:
+        raise HTTPException(status_code=400, detail="You cannot switch off your own account.")
     return crud_user.update(db, db_obj=user, obj_in=payload.model_dump(exclude_none=True))
 
 
@@ -54,5 +80,6 @@ def delete_user(
     user = crud_user.get(db, user_id)
     if not user:
         raise HTTPException(status_code=404, detail="User not found.")
+    _check_can_manage(current_user, target=user)
     crud_user.delete(db, id=user_id)
     return {"detail": "Deleted."}

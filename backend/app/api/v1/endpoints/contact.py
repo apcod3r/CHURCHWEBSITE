@@ -1,13 +1,14 @@
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy.orm import Session
 from slowapi import Limiter
 from slowapi.util import get_remote_address
 
-from app.dependencies import get_db, get_current_active_admin
+from app.dependencies import get_db, get_current_editor
+from app.models.contact import ContactMessage, PrayerRequest
 from app.crud import crud_contact, crud_prayer
 from app.schemas.contact import (
-    ContactMessageCreate, ContactMessageResponse,
-    PrayerRequestCreate, PrayerRequestResponse,
+    ContactMessageCreate, ContactMessageResponse, ContactMessageUpdate,
+    PrayerRequestCreate, PrayerRequestResponse, PrayerRequestUpdate,
 )
 
 router = APIRouter(prefix="/contact", tags=["Contact"])
@@ -20,11 +21,27 @@ def send_message(request: Request, payload: ContactMessageCreate, db: Session = 
     return crud_contact.create(db, obj_in=payload.model_dump())
 
 
+# The inbox is read and handled by staff (editor and above), newest first.
+
 @router.get("/messages", response_model=list[ContactMessageResponse],
-            dependencies=[Depends(get_current_active_admin)])
+            dependencies=[Depends(get_current_editor)])
 def list_messages(db: Session = Depends(get_db)):
-    items, _ = crud_contact.get_multi(db, limit=200)
-    return items
+    return db.query(ContactMessage).order_by(ContactMessage.created_at.desc(), ContactMessage.id.desc()).limit(500).all()
+
+
+@router.patch("/messages/{message_id}", response_model=ContactMessageResponse,
+              dependencies=[Depends(get_current_editor)])
+def update_message(message_id: int, payload: ContactMessageUpdate, db: Session = Depends(get_db)):
+    obj = crud_contact.get(db, message_id)
+    if not obj:
+        raise HTTPException(status_code=404, detail="Message not found.")
+    return crud_contact.update(db, db_obj=obj, obj_in=payload.model_dump())
+
+
+@router.delete("/messages/{message_id}", dependencies=[Depends(get_current_editor)])
+def delete_message(message_id: int, db: Session = Depends(get_db)):
+    crud_contact.delete(db, id=message_id)
+    return {"detail": "Deleted."}
 
 
 @router.post("/prayer", response_model=PrayerRequestResponse, status_code=201)
@@ -34,7 +51,21 @@ def send_prayer_request(request: Request, payload: PrayerRequestCreate, db: Sess
 
 
 @router.get("/prayers", response_model=list[PrayerRequestResponse],
-            dependencies=[Depends(get_current_active_admin)])
+            dependencies=[Depends(get_current_editor)])
 def list_prayer_requests(db: Session = Depends(get_db)):
-    items, _ = crud_prayer.get_multi(db, limit=200)
-    return items
+    return db.query(PrayerRequest).order_by(PrayerRequest.created_at.desc(), PrayerRequest.id.desc()).limit(500).all()
+
+
+@router.patch("/prayers/{prayer_id}", response_model=PrayerRequestResponse,
+              dependencies=[Depends(get_current_editor)])
+def update_prayer(prayer_id: int, payload: PrayerRequestUpdate, db: Session = Depends(get_db)):
+    obj = crud_prayer.get(db, prayer_id)
+    if not obj:
+        raise HTTPException(status_code=404, detail="Prayer request not found.")
+    return crud_prayer.update(db, db_obj=obj, obj_in=payload.model_dump())
+
+
+@router.delete("/prayers/{prayer_id}", dependencies=[Depends(get_current_editor)])
+def delete_prayer(prayer_id: int, db: Session = Depends(get_db)):
+    crud_prayer.delete(db, id=prayer_id)
+    return {"detail": "Deleted."}
