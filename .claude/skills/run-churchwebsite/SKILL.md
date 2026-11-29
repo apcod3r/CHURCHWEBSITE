@@ -80,9 +80,12 @@ cd frontend && ~/.local/bin/npm test                 # vitest: 2 files, 5 tests 
 - **API docs are at `/api/docs`** (and `/api/openapi.json`), not `/docs` or
   `/api/v1/docs`. Health is `/health`, not under `/api/v1`.
 - **Login takes JSON**, not an OAuth2 form. Form-encoded bodies return 422 `model_attributes_type`.
-- **Phone access doesn't work as-is.** Vite listens on the LAN (`--host 0.0.0.0`),
-  but `frontend/.env.local` points the app at `http://localhost:8000/api/v1`, so a
-  phone browser would get the page shell with no data. Send screenshots instead.
+- **Opening the site from a phone.** `frontend/.env.local` must say `VITE_API_URL=/api/v1`
+  (relative); Vite proxies `/api` and `/media/files` to :8000 (`vite.config.ts`). Then
+  http://192.168.0.199:5173 (same Wi-Fi) or http://100.95.33.43:5173 (Tailscale) work.
+  The `/api` proxy must keep the visitor's Host header (`changeOrigin: false`), or FastAPI's
+  "/gallery" → "/gallery/" redirect points at localhost:8000 and fails off-machine. Check with
+  `SITE=http://100.95.33.43:5173 node .claude/skills/run-churchwebsite/driver.mjs <dir> /media/tv`.
 - **No `chromium-cli`, Playwright or `gh` on this machine.** Don't reach for them;
   `driver.mjs` covers browser driving.
 - **Vite's first start after a lockfile change** prints "Re-optimizing dependencies"
