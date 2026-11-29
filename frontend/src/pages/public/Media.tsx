@@ -169,7 +169,7 @@ export default function Media() {
                   </div>
                   {st.radio_stream_url ? (
                     <>
-                      <div className="badge-live mb-4 mx-auto w-fit">LIVE RADIO</div>
+                      <div className="badge-live mb-4 mx-auto w-fit">{t('pages:media.liveNow')}</div>
                       <h2 className="text-2xl font-bold text-white mb-6" style={{ fontFamily: 'var(--font-display)' }}>
                         {t('pages:media.liveRadio')}
                       </h2>

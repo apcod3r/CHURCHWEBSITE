@@ -100,9 +100,11 @@ export default function Mawasiliano() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
+              {CONTACT_INFO.some((c) => c.value) && (
               <h2 className="section-title text-white mb-8" style={{ fontFamily: 'var(--font-display)' }}>
                 Pata Habari Zetu
               </h2>
+              )}
               <div className="space-y-4">
                 {CONTACT_INFO.filter((c) => c.value).map(({ icon: Icon, label, value, color }) => (
                   <div key={label} className="card-base p-5 flex gap-4">

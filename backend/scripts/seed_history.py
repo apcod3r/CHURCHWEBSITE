@@ -2,7 +2,8 @@
 frontend/src/data/mockData.ts (mockHistory) into the history_milestones table.
 
 Run once from backend/:  venv_linux/bin/python -m scripts.seed_history
-Safe to run again: an entry with the same year and Swahili title is skipped.
+Safe to run again only until staff edit the entries: an entry with the same year and
+Swahili title is skipped, so after a title is corrected a re-run would add the old one back.
 The running server caches the public list for up to 5 minutes; restart it
 (.claude/skills/run-churchwebsite/up.sh stop && up.sh) to see the entries at once.
 Entries are published so the History page looks the same as before; staff

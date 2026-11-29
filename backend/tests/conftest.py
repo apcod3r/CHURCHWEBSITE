@@ -64,6 +64,18 @@ def _assert_test_schema(conn) -> None:
 
 @pytest.fixture(scope="session", autouse=True)
 def _schema():
+    # One test run at a time per database: a second run (another terminal or agent)
+    # waits here instead of dropping tables out from under the first.
+    lock = engine.connect().execution_options(isolation_level="AUTOCOMMIT")
+    lock.execute(text("SELECT pg_advisory_lock(hashtext(:k))"), {"k": f"kanisa-tests:{TEST_SCHEMA}"})
+    try:
+        yield from _build_schema()
+    finally:
+        lock.execute(text("SELECT pg_advisory_unlock(hashtext(:k))"), {"k": f"kanisa-tests:{TEST_SCHEMA}"})
+        lock.close()
+
+
+def _build_schema():
     with engine.begin() as conn:
         _assert_test_schema(conn)
         # Rebuild from the models every run: create_all alone never adds a new

@@ -141,7 +141,9 @@
     "markPrayed": "Mark as prayed for",
     "markPending": "Move back to waiting",
     "private": "Private",
-    "close": "Close"
+    "close": "Close",
+    "loadErrorMessages": "The messages could not be loaded. Please try again.",
+    "loadErrorPrayers": "The prayer requests could not be loaded. Please try again."
   },
   "account": {
     "title": "My Account",

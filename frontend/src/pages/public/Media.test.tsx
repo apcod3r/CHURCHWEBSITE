@@ -67,3 +67,10 @@ test('radio without a link says it is not available', async () => {
   expect(await screen.findByText('Redio haipatikani kwa sasa.')).toBeInTheDocument()
   expect(container.querySelector('audio')).toBeNull()
 })
+
+test('radio badge is in Swahili on the Swahili site', async () => {
+  vi.mocked(siteSettingsService.get).mockResolvedValue({ ...base, radio_stream_url: 'https://radio.example/stream' })
+  renderWithProviders(<Media />, { route: '/media/radio' })
+  expect(await screen.findByText('LIVE SASA')).toBeInTheDocument()
+  expect(screen.queryByText('LIVE RADIO')).not.toBeInTheDocument()
+})

@@ -7,6 +7,13 @@ from app.models.site_settings import SiteSettings
 from app.schemas.site_settings import PAIRS, TEXT_FIELDS, URL_FIELDS
 
 
+_MAX_LENGTH = {
+    column.name: column.type.length
+    for column in SiteSettings.__table__.columns
+    if getattr(column.type, "length", None)
+}
+
+
 def _invalid(field: str) -> HTTPException:
     return HTTPException(status_code=422, detail={"code": "invalid_field", "field": field})
 
@@ -29,6 +36,12 @@ def clean_update(data: dict, current: SiteSettings) -> dict:
         if field in out and out[field] is not None:
             value = out[field].strip()
             out[field] = value or None
+
+    # Longer than the column holds: name the field instead of failing with a server error.
+    for field, value in out.items():
+        limit = _MAX_LENGTH.get(field)
+        if limit and isinstance(value, str) and len(value) > limit:
+            raise _invalid(field)
 
     for field in URL_FIELDS:
         value = out.get(field)

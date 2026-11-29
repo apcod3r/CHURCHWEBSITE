@@ -65,12 +65,8 @@ export default function DepartmentsAdmin() {
       toast.error(t('needName'))
       return
     }
-    const body = {
-      ...form,
-      contact_email: form.contact_email || null,
-      image: form.image || null,
-      leader_image: form.leader_image || null,
-    }
+    // Empty text clears a saved value; null would be ignored by the server and keep it.
+    const body = { ...form }
     try {
       if (editId) await update.mutateAsync(body)
       else await create.mutateAsync(body)

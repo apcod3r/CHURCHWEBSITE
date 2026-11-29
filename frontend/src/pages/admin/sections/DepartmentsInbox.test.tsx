@@ -83,3 +83,33 @@ test('Inbox lists prayer requests on their own tab', async () => {
   await user.click(await screen.findByRole('button', { name: /Maombi/ }))
   expect(await screen.findByText('Niombeeni kwa ajili ya mtihani.')).toBeInTheDocument()
 })
+
+test('Inbox does not say "no messages" while loading', async () => {
+  vi.mocked(contactService.listMessages).mockReturnValue(new Promise(() => {}))
+  renderWithProviders(<InboxAdmin />)
+  await new Promise((r) => setTimeout(r, 20))
+  expect(screen.queryByText('Hakuna ujumbe bado.')).not.toBeInTheDocument()
+})
+
+test('Inbox says so when messages cannot be loaded', async () => {
+  vi.mocked(contactService.listMessages).mockRejectedValue(new Error('network'))
+  renderWithProviders(<InboxAdmin />)
+  expect(await screen.findByText('Imeshindwa kupakia ujumbe. Jaribu tena.')).toBeInTheDocument()
+  expect(screen.queryByText('Hakuna ujumbe bado.')).not.toBeInTheDocument()
+})
+
+test('DepartmentsAdmin can clear a saved picture', async () => {
+  vi.mocked(departmentsService.list).mockResolvedValue([
+    { id: 3, name_sw: 'Idara', name_en: 'Dept', description_sw: 'd', description_en: 'd', leader: 'L',
+      image: '/media/files/old.jpg', contact_email: 'old@example.org', is_active: true, icon: 'Users', color: '#7c3aed' },
+  ])
+  vi.mocked(departmentsService.update).mockReset().mockResolvedValue({})
+  const user = userEvent.setup()
+  renderWithProviders(<DepartmentsAdmin />)
+  await screen.findByText('Idara')
+  await user.click(screen.getByRole('button', { name: '✎' }))
+  await user.clear(screen.getByDisplayValue('old@example.org'))
+  await user.click(screen.getByRole('button', { name: 'Hifadhi' }))
+  // an empty string is sent (null would be ignored by the server and keep the old value)
+  expect(vi.mocked(departmentsService.update).mock.calls[0][1]).toMatchObject({ contact_email: '' })
+})

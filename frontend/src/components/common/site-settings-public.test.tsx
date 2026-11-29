@@ -109,3 +109,19 @@ test('home stats use real counts and the saved members figure', async () => {
   // "this week's events" are the next ones, not the oldest in the database
   expect(content.eventsService.list).toHaveBeenCalledWith(expect.objectContaining({ upcoming: true }))
 })
+
+test('no address heading when there are no contact details', async () => {
+  vi.mocked(content.siteSettingsService.get).mockResolvedValue(settings())
+  renderWithProviders(<Footer />)
+  await vi.waitFor(() => expect(content.siteSettingsService.get).toHaveBeenCalled())
+  await new Promise((r) => setTimeout(r, 20))
+  expect(screen.queryByText('Anwani')).not.toBeInTheDocument()
+})
+
+test('contact page has no contact heading over an empty list', async () => {
+  vi.mocked(content.siteSettingsService.get).mockResolvedValue(settings())
+  renderWithProviders(<Mawasiliano />)
+  await vi.waitFor(() => expect(content.siteSettingsService.get).toHaveBeenCalled())
+  await new Promise((r) => setTimeout(r, 20))
+  expect(screen.queryByText('Pata Habari Zetu')).not.toBeInTheDocument()
+})

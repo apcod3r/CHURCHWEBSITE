@@ -33,8 +33,10 @@ export default function InboxAdmin() {
   const t = i18n.getFixedT('sw', 'admin', 'inbox')
   const [tab, setTab] = useState('messages' as 'messages' | 'prayers')
 
-  const messages = ((useContactMessages().data as Row[] | undefined) ?? [])
-  const prayers = ((usePrayerRequests().data as Row[] | undefined) ?? [])
+  const messagesQuery = useContactMessages()
+  const prayersQuery = usePrayerRequests()
+  const messages = ((messagesQuery.data as Row[] | undefined) ?? [])
+  const prayers = ((prayersQuery.data as Row[] | undefined) ?? [])
   const unread = countUnread(messages)
   const waiting = countWaiting(prayers)
 
@@ -49,12 +51,31 @@ export default function InboxAdmin() {
           icon={<HeartHandshake size={16} />} label={t('prayersTab')} count={waiting} />
       </div>
 
-      {tab === 'messages' ? <Messages rows={messages} t={t} /> : <Prayers rows={prayers} t={t} />}
+      <TabBody tab={tab} messagesQuery={messagesQuery} prayersQuery={prayersQuery}
+        messages={messages} prayers={prayers} t={t} />
     </div>
   )
 }
 
 type T = (key: string) => string
+type Q = { isLoading: boolean; isError: boolean }
+
+/** The open tab's list, or its loading placeholder or error message. */
+function TabBody({ tab, messagesQuery, prayersQuery, messages, prayers, t }: {
+  tab: 'messages' | 'prayers'; messagesQuery: Q; prayersQuery: Q; messages: Row[]; prayers: Row[]; t: T
+}) {
+  const q = tab === 'messages' ? messagesQuery : prayersQuery
+  if (q.isLoading) {
+    return <div className="space-y-3">{[0, 1, 2].map((i) => <div key={i} className="card-base h-16 animate-pulse" />)}</div>
+  }
+  if (q.isError) {
+    return <Empty text={tab === 'messages' ? t('loadErrorMessages') : t('loadErrorPrayers')} />
+  }
+  if (tab === 'messages') {
+    return <Messages rows={messages} t={t} />
+  }
+  return <Prayers rows={prayers} t={t} />
+}
 
 function TabButton({ active, onClick, icon, label, count }: {
   active: boolean; onClick: () => void; icon: React.ReactNode; label: string; count: number

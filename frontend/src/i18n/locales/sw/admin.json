@@ -141,7 +141,9 @@
     "markPrayed": "Weka kama tumeliombea",
     "markPending": "Rudisha kwenye yanayosubiri",
     "private": "Siri",
-    "close": "Funga"
+    "close": "Funga",
+    "loadErrorMessages": "Imeshindwa kupakia ujumbe. Jaribu tena.",
+    "loadErrorPrayers": "Imeshindwa kupakia maombi. Jaribu tena."
   },
   "account": {
     "title": "Akaunti Yangu",

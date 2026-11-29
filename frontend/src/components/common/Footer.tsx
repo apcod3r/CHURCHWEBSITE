@@ -125,8 +125,9 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Contact Info */}
+          {/* Contact Info (hidden when Mipangilio has none) */}
           <div>
+            {contacts.length > 0 && (<>
             <h3 className="text-white font-semibold text-sm uppercase tracking-widest mb-5"
               style={{ fontFamily: 'var(--font-ui)' }}>
               {t('common.address')}
@@ -143,6 +144,7 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
+            </>)}
           </div>
 
           {/* Working Hours */}

@@ -30,6 +30,8 @@ export function useNewsItem(id: number) {
     queryKey: KEYS.newsItem(id),
     queryFn: () => newsService.get(id),
     enabled: Number.isInteger(id) && id > 0,
+    // 404 means the article doesn't exist: no point retrying it
+    retry: (count, error) => (error as { response?: { status?: number } })?.response?.status !== 404 && count < 2,
   })
 }
 export function useCreateNews() {

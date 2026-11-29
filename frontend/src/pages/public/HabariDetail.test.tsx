@@ -70,5 +70,14 @@ test('shows not found when the API returns 404', async () => {
 test('shows a load error, not "not found", when the server fails', async () => {
   vi.mocked(newsService.get).mockRejectedValue({ isAxiosError: true, response: { status: 500 } })
   renderAt('/habari/7')
-  expect(await screen.findByText('Imeshindwa kupakia habari. Jaribu tena baadaye.')).toBeInTheDocument()
+  // a server error is retried twice (about 3 s) before the message shows; a 404 is not retried
+  expect(await screen.findByText('Imeshindwa kupakia habari. Jaribu tena baadaye.', {}, { timeout: 8000 })).toBeInTheDocument()
+  expect(newsService.get).toHaveBeenCalledTimes(3)
+}, 12000)
+
+test('a missing article is not retried', async () => {
+  vi.mocked(newsService.get).mockRejectedValue({ isAxiosError: true, response: { status: 404 } })
+  renderAt('/habari/98')
+  expect(await screen.findByText('Habari hii haipatikani.')).toBeInTheDocument()
+  expect(newsService.get).toHaveBeenCalledTimes(1)
 })
