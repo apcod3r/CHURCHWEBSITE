@@ -76,7 +76,7 @@
     "membersPlaceholder": "e.g. 12,500+",
     "errors": {
       "url": "This link is not valid. It must start with https://",
-      "map": "The map link must start with https://www.google.com/maps",
+      "map": "Use the \"Embed a map\" link from Google Maps (Share → Embed a map). It starts with https://www.google.com/maps/embed",
       "whatsapp": "Type the number in digits only, e.g. 255754000001",
       "pair": "Fill in both languages, or leave both empty."
     }

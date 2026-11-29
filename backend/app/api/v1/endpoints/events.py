@@ -1,3 +1,4 @@
+from datetime import date
 from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
@@ -20,18 +21,21 @@ _PREFIX = "events:"
 def list_events(
     page: int = Query(1, ge=1),
     per_page: int = Query(12, ge=1, le=50),
+    upcoming: bool = Query(False),
     include_drafts: bool = Query(False),
     staff: Optional[User] = Depends(get_drafts_editor),
     db: Session = Depends(get_db),
 ):
     hidden_ok = show_hidden(include_drafts, staff)
-    key = f"{_PREFIX}list:{page}:{per_page}"
+    key = f"{_PREFIX}list:{page}:{per_page}:{upcoming}"
     if not hidden_ok:  # only the public list is cached
         cached = cache_get(key)
         if cached is not None:
             return cached
 
     query = visible_query(db, Event, "published", hidden_ok)
+    if upcoming:  # today and later, soonest first
+        query = query.filter(Event.date >= date.today())
     items, total = visibility_page(query, Event, (Event.date.asc(), Event.id.asc(),), get_skip(page, per_page), per_page)
     result = paginate([EventResponse.model_validate(i) for i in items], total, page, per_page)
     if not hidden_ok:

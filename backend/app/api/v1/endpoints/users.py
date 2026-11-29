@@ -16,15 +16,19 @@ def _forbid(detail: str) -> HTTPException:
 
 
 def _check_can_manage(actor, target=None, new_role=None) -> None:
-    """Only a super admin may grant or touch admin/super_admin accounts;
-    nobody changes their own role."""
+    """An admin manages only editors and viewers; admin and super admin accounts are a
+    super admin's to grant, change or remove. Nobody changes their own role."""
+    is_self = target is not None and target.id == actor.id
+    role_changes = new_role is not None and (target is None or new_role != target.role)
+    if is_self:
+        if role_changes:
+            raise _forbid("You cannot change your own role.")
+        return
     if actor.role != "super_admin":
-        if new_role in _TOP_ROLES:
+        if role_changes and new_role in _TOP_ROLES:
             raise _forbid("Only a super admin can give admin rights.")
-        if target is not None and target.role == "super_admin":
-            raise _forbid("Only a super admin can change a super admin.")
-    if target is not None and target.id == actor.id and new_role is not None and new_role != actor.role:
-        raise _forbid("You cannot change your own role.")
+        if target is not None and target.role in _TOP_ROLES:
+            raise _forbid("Only a super admin can change an admin account.")
 
 
 @router.get("/")

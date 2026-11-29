@@ -151,3 +151,15 @@ def test_existing_gallery_default_is_visible_flag_present(client, auth):
     r = client.post(f"{API}/gallery/", json=body, headers=auth("editor"))
     assert r.status_code == 200, r.text
     assert "published" in r.json()
+
+
+def test_upcoming_events_skip_past_ones(client, auth):
+    from datetime import date, timedelta
+    h = auth("editor")
+    today = date.today()
+    for d in (today - timedelta(days=30), today + timedelta(days=3), today, today + timedelta(days=10)):
+        client.post(f"{API}/events/", json=dict(RES["events"][0], date=d.isoformat(), published=True), headers=h)
+    dates = [e["date"] for e in client.get(f"{API}/events/", params={"upcoming": "true"}).json()["items"]]
+    assert dates == [today.isoformat(), (today + timedelta(days=3)).isoformat(), (today + timedelta(days=10)).isoformat()]
+    # without the flag the full list is unchanged
+    assert client.get(f"{API}/events/").json()["total"] == 4

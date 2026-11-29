@@ -16,7 +16,7 @@ export default function Programu() {
   const [page, setPage] = useState(1)
 
   const { data: progData, isLoading: progLoading } = usePrograms({ page, per_page: PER_PAGE })
-  const { data: eventData, isLoading: eventLoading } = useEvents({ page: 1, per_page: 6 })
+  const { data: eventData, isLoading: eventLoading } = useEvents({ page: 1, per_page: 6, upcoming: true })
 
   const allPrograms: Record<string, unknown>[] = (progData?.items ?? []) as Record<string, unknown>[]
   const total = progData?.total ?? 0

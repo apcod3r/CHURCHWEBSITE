@@ -35,7 +35,8 @@ def clean_update(data: dict, current: SiteSettings) -> dict:
         if value and not re.match(r"^https?://\S+$", value):
             raise _invalid(field)
 
-    if out.get("map_embed_url") and not out["map_embed_url"].startswith("https://www.google.com/maps"):
+    # Only Google's "embed" links may be shown inside a page; share links show an empty frame.
+    if out.get("map_embed_url") and not out["map_embed_url"].startswith("https://www.google.com/maps/embed"):
         raise _invalid("map_embed_url")
 
     if out.get("whatsapp_number"):

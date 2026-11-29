@@ -106,4 +106,6 @@ test('home stats use real counts and the saved members figure', async () => {
   expect(screen.getByTestId('stat-years')).toHaveAttribute('data-value', String(new Date().getFullYear() - 1891))
   // no programs yet: the card is hidden rather than showing 0
   expect(screen.queryByTestId('stat-programs')).not.toBeInTheDocument()
+  // "this week's events" are the next ones, not the oldest in the database
+  expect(content.eventsService.list).toHaveBeenCalledWith(expect.objectContaining({ upcoming: true }))
 })

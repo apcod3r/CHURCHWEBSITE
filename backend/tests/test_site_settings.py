@@ -75,3 +75,12 @@ def test_partial_update_keeps_other_fields(client, auth):
     r = client.put(URL, json={"email_primary": "info@example.org"}, headers=h)
     assert r.json()["phone_primary"] == "+255 25 250 0001"
     assert r.json()["email_primary"] == "info@example.org"
+
+
+def test_map_share_link_rejected_embed_link_accepted(client, auth):
+    h = auth("editor")
+    share = client.put(URL, json={"map_embed_url": "https://www.google.com/maps/place/Mbeya"}, headers=h)
+    assert share.status_code == 422
+    assert share.json()["detail"]["field"] == "map_embed_url"
+    embed = client.put(URL, json={"map_embed_url": "https://www.google.com/maps/embed?pb=!1m18"}, headers=h)
+    assert embed.status_code == 200, embed.text

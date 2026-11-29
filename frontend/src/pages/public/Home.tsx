@@ -46,7 +46,7 @@ export default function Home() {
   const { data: heroData } = useHeroSettings()
   const { data: newsData } = useNews({ page: 1, per_page: 6, featured: true })
   const { data: programData } = usePrograms({ page: 1, per_page: 3 })
-  const { data: eventData } = useEvents({ page: 1, per_page: 3 })
+  const { data: eventData } = useEvents({ page: 1, per_page: 3, upcoming: true })
   const { data: branchData } = useBranches({ page: 1, per_page: 1 })
   const { data: settingsData } = useSiteSettings()
 

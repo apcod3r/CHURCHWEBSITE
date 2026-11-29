@@ -117,3 +117,24 @@ def test_public_cannot_change_inbox(client):
     msg = client.post("/api/v1/contact/message", json=MSG).json()
     assert client.patch(f"/api/v1/contact/messages/{msg['id']}", json={"is_read": True}).status_code in (401, 403)
     assert client.delete(f"/api/v1/contact/messages/{msg['id']}").status_code in (401, 403)
+
+
+def test_admin_cannot_delete_or_demote_another_admin(client, auth, make_user):
+    peer = make_user("admin")
+    h = auth("admin")
+    assert client.patch(f"{U}{peer.id}", json={"role": "editor"}, headers=h).status_code == 403
+    assert client.patch(f"{U}{peer.id}", json={"is_active": False}, headers=h).status_code == 403
+    assert client.delete(f"{U}{peer.id}", headers=h).status_code == 403
+
+
+def test_admin_can_still_rename_themselves(client, make_user):
+    me = make_user("admin")
+    r = client.patch(f"{U}{me.id}", json={"name": "Jina Jipya", "role": "admin"}, headers=_headers_for(me))
+    assert r.status_code == 200, r.text
+
+
+def test_admin_can_manage_editors(client, auth, make_user):
+    target = make_user("editor")
+    h = auth("admin")
+    assert client.patch(f"{U}{target.id}", json={"role": "viewer"}, headers=h).status_code == 200
+    assert client.delete(f"{U}{target.id}", headers=h).status_code == 200

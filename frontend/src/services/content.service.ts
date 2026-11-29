@@ -55,7 +55,7 @@ export const newsService = {
 
 // ── Events ───────────────────────────────────────────────────────────────────
 export const eventsService = {
-  list: (p?: { page?: number; per_page?: number; include_drafts?: boolean }) => getList('/events', p),
+  list: (p?: { page?: number; per_page?: number; include_drafts?: boolean; upcoming?: boolean }) => getList('/events', p),
   get: (id: number) => getOne('/events', id),
   create: (body: unknown) => create('/events', body),
   update: (id: number, body: unknown) => update('/events', id, body),

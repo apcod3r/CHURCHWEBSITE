@@ -55,7 +55,7 @@ export function useDeleteNews() {
 }
 
 // ── Events ───────────────────────────────────────────────────────────────────
-export function useEvents(params?: { page?: number; per_page?: number; include_drafts?: boolean }) {
+export function useEvents(params?: { page?: number; per_page?: number; include_drafts?: boolean; upcoming?: boolean }) {
   return useQuery({ queryKey: KEYS.events(params), queryFn: () => eventsService.list(params) })
 }
 export function useCreateEvent() {

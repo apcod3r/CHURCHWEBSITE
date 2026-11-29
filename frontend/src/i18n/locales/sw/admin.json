@@ -76,7 +76,7 @@
     "membersPlaceholder": "mfano 12,500+",
     "errors": {
       "url": "Kiungo hiki si sahihi. Kianze na https://",
-      "map": "Kiungo cha ramani lazima kianze na https://www.google.com/maps",
+      "map": "Tumia kiungo cha \"Embed a map\" kutoka Google Maps (Shiriki → Weka ramani). Kinaanza na https://www.google.com/maps/embed",
       "whatsapp": "Andika namba kwa tarakimu tu, mfano 255754000001",
       "pair": "Jaza lugha zote mbili, au acha zote tupu."
     }
