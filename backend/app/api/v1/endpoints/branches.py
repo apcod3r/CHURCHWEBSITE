@@ -1,7 +1,12 @@
+from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
-from app.dependencies import get_db, get_current_editor
+from app.dependencies import get_db, get_current_editor, get_optional_editor
+from app.api.v1.visibility import show_hidden, visible_query, get_visible_or_404
+from app.api.v1.visibility import page as visibility_page
+from app.models.branch import Branch
+from app.models.user import User
 from app.crud import crud_branch
 from app.schemas.branch import BranchCreate, BranchUpdate, BranchResponse
 from app.utils.pagination import paginate, get_skip
@@ -15,25 +20,33 @@ _PREFIX = "branches:"
 def list_branches(
     page: int = Query(1, ge=1),
     per_page: int = Query(20, ge=1, le=100),
+    include_drafts: bool = Query(False),
+    staff: Optional[User] = Depends(get_optional_editor),
     db: Session = Depends(get_db),
 ):
+    hidden_ok = show_hidden(include_drafts, staff)
     key = f"{_PREFIX}list:{page}:{per_page}"
-    cached = cache_get(key)
-    if cached is not None:
-        return cached
+    if not hidden_ok:  # only the public list is cached
+        cached = cache_get(key)
+        if cached is not None:
+            return cached
 
-    items, total = crud_branch.get_multi(db, skip=get_skip(page, per_page), limit=per_page)
+    query = visible_query(db, Branch, "is_active", hidden_ok)
+    items, total = visibility_page(query, Branch, (Branch.name.asc(), Branch.id.asc(),), get_skip(page, per_page), per_page)
     result = paginate([BranchResponse.model_validate(i) for i in items], total, page, per_page)
-    cache_set(key, result)
+    if not hidden_ok:
+        cache_set(key, result)
     return result
 
 
 @router.get("/{branch_id}", response_model=BranchResponse)
-def get_branch(branch_id: int, db: Session = Depends(get_db)):
-    obj = crud_branch.get(db, branch_id)
-    if not obj:
-        raise HTTPException(status_code=404, detail="Branch not found.")
-    return obj
+def get_branch(
+    branch_id: int,
+    staff: Optional[User] = Depends(get_optional_editor),
+    db: Session = Depends(get_db),
+):
+    obj = get_visible_or_404(db, Branch, branch_id, "is_active", staff, "Branch not found.")
+    return BranchResponse.model_validate(obj)
 
 
 @router.post("/", response_model=BranchResponse, dependencies=[Depends(get_current_editor)])

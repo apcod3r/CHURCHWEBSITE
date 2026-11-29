@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Text, Date, ForeignKey
+from sqlalchemy import Boolean, Column, Integer, String, Text, Date, ForeignKey
 from sqlalchemy.orm import relationship
 from app.database import Base
 from app.models.base import TimestampMixin
@@ -15,6 +15,7 @@ class GalleryAlbum(TimestampMixin, Base):
     cover_image = Column(String(1000), nullable=True)
     date = Column(Date, nullable=True)
     category = Column(String(100), nullable=False, index=True)
+    published = Column(Boolean, nullable=False, default=True)
 
     photos = relationship("GalleryPhoto", back_populates="album",
                           order_by="GalleryPhoto.sort_order", cascade="all, delete-orphan")

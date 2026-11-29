@@ -25,7 +25,7 @@ export default function BranchesAdmin() {
   const [form, setForm] = useState({ ...EMPTY })
   const [saving, setSaving] = useState(false)
 
-  const { data: branches, isLoading, isError } = useBranches()
+  const { data: branches, isLoading, isError } = useBranches({ per_page: 100, include_drafts: true })
   const qc = useQueryClient()
 
   const items = ((branches as any)?.items ?? []).filter((b: any) =>

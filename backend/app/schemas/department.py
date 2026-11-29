@@ -20,6 +20,7 @@ class DepartmentBase(BaseModel):
     leader_image: Optional[str] = None
     image: Optional[str] = None
     contact_email: Optional[str] = None
+    is_active: bool = True
 
 
 class DepartmentCreate(DepartmentBase):
@@ -37,6 +38,7 @@ class DepartmentUpdate(BaseModel):
     leader_image: Optional[str] = None
     image: Optional[str] = None
     contact_email: Optional[str] = None
+    is_active: Optional[bool] = None
     activities: Optional[List[ActivitySchema]] = None
 
 

@@ -18,7 +18,7 @@ export default function MediaAdmin() {
   const [search, setSearch] = useState('')
   const [open, setOpen] = useState(false)
   const [form, setForm] = useState({ ...EMPTY })
-  const { data, isLoading, isError } = useSermons({ per_page: 50 })
+  const { data, isLoading, isError } = useSermons({ per_page: 50, include_drafts: true })
   const create = useCreateSermon()
 
   const items: any[] = (data?.items ?? []).filter((s: any) =>

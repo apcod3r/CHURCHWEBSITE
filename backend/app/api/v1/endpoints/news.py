@@ -3,7 +3,11 @@ from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
-from app.dependencies import get_db, get_current_editor
+from app.dependencies import get_db, get_current_editor, get_optional_editor
+from app.api.v1.visibility import show_hidden, visible_query, get_visible_or_404
+from app.api.v1.visibility import page as visibility_page
+from app.models.news import News
+from app.models.user import User
 from app.crud.news import crud_news
 from app.schemas.news import NewsCreate, NewsUpdate, NewsResponse
 from app.utils.pagination import paginate, get_skip
@@ -19,35 +23,37 @@ def list_news(
     per_page: int = Query(12, ge=1, le=50),
     category: Optional[str] = None,
     featured: Optional[bool] = None,
+    include_drafts: bool = Query(False),
+    staff: Optional[User] = Depends(get_optional_editor),
     db: Session = Depends(get_db),
 ):
+    hidden_ok = show_hidden(include_drafts, staff)
     key = f"{_PREFIX}list:{page}:{per_page}:{category}:{featured}"
-    cached = cache_get(key)
-    if cached is not None:
-        return cached
+    if not hidden_ok:  # only the public list is cached
+        cached = cache_get(key)
+        if cached is not None:
+            return cached
 
-    items, total = crud_news.get_published(
-        db, skip=get_skip(page, per_page), limit=per_page,
-        category=category, featured=featured,
-    )
+    query = visible_query(db, News, "published", hidden_ok)
+    if category:
+        query = query.filter(News.category == category)
+    if featured is not None:
+        query = query.filter(News.featured == featured)
+    items, total = visibility_page(query, News, (News.published_at.desc().nullslast(), News.id.desc(),), get_skip(page, per_page), per_page)
     result = paginate([NewsResponse.model_validate(i) for i in items], total, page, per_page)
-    cache_set(key, result)
+    if not hidden_ok:
+        cache_set(key, result)
     return result
 
 
 @router.get("/{news_id}", response_model=NewsResponse)
-def get_news(news_id: int, db: Session = Depends(get_db)):
-    key = f"{_PREFIX}item:{news_id}"
-    cached = cache_get(key)
-    if cached is not None:
-        return cached
-
-    obj = crud_news.get(db, news_id)
-    if not obj or not obj.published:
-        raise HTTPException(status_code=404, detail="Article not found.")
-    result = NewsResponse.model_validate(obj)
-    cache_set(key, result)
-    return result
+def get_news(
+    news_id: int,
+    staff: Optional[User] = Depends(get_optional_editor),
+    db: Session = Depends(get_db),
+):
+    obj = get_visible_or_404(db, News, news_id, "published", staff, "Article not found.")
+    return NewsResponse.model_validate(obj)
 
 
 @router.post("/", response_model=NewsResponse, dependencies=[Depends(get_current_editor)])

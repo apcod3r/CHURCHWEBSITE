@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Text, ForeignKey
+from sqlalchemy import Boolean, Column, Integer, String, Text, ForeignKey
 from sqlalchemy.orm import relationship
 from app.database import Base
 from app.models.base import TimestampMixin
@@ -18,6 +18,7 @@ class Department(TimestampMixin, Base):
     icon = Column(String(100), nullable=False, default="Users")
     contact_email = Column(String(255), nullable=True)
     color = Column(String(20), nullable=False, default="#7c3aed")
+    is_active = Column(Boolean, nullable=False, default=True)
 
     activities = relationship("DepartmentActivity", back_populates="department",
                               cascade="all, delete-orphan")

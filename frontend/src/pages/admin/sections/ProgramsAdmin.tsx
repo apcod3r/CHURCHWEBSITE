@@ -36,7 +36,7 @@ export default function ProgramsAdmin() {
   const [editId, setEditId] = useState<number | null>(null)
   const [form, setForm] = useState({ ...EMPTY })
 
-  const { data, isLoading, isError } = usePrograms({ per_page: 50 })
+  const { data, isLoading, isError } = usePrograms({ per_page: 50, include_drafts: true })
   const create = useCreateProgram()
   const update = useUpdateProgram(editId ?? 0)
 

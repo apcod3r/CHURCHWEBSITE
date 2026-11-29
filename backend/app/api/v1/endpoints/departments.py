@@ -1,7 +1,12 @@
-from fastapi import APIRouter, Depends, HTTPException
+from typing import Optional
+
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
-from app.dependencies import get_db, get_current_editor
+from app.dependencies import get_db, get_current_editor, get_optional_editor
+from app.api.v1.visibility import show_hidden, visible_query, get_visible_or_404
+from app.models.department import Department
+from app.models.user import User
 from app.crud import crud_department
 from app.models.department import DepartmentActivity
 from app.schemas.department import DepartmentCreate, DepartmentUpdate, DepartmentResponse
@@ -12,24 +17,33 @@ _PREFIX = "departments:"
 
 
 @router.get("/", response_model=list[DepartmentResponse])
-def list_departments(db: Session = Depends(get_db)):
+def list_departments(
+    include_drafts: bool = Query(False),
+    staff: Optional[User] = Depends(get_optional_editor),
+    db: Session = Depends(get_db),
+):
+    hidden_ok = show_hidden(include_drafts, staff)
     key = f"{_PREFIX}list"
-    cached = cache_get(key)
-    if cached is not None:
-        return cached
+    if not hidden_ok:  # only the public list is cached
+        cached = cache_get(key)
+        if cached is not None:
+            return cached
 
-    items, _ = crud_department.get_multi(db, limit=50)
+    query = visible_query(db, Department, "is_active", hidden_ok)
+    items = query.order_by(Department.name_sw.asc(), Department.id.asc()).limit(100).all()
     result = [DepartmentResponse.model_validate(i) for i in items]
-    cache_set(key, result)
+    if not hidden_ok:
+        cache_set(key, result)
     return result
 
 
 @router.get("/{dept_id}", response_model=DepartmentResponse)
-def get_department(dept_id: int, db: Session = Depends(get_db)):
-    obj = crud_department.get(db, dept_id)
-    if not obj:
-        raise HTTPException(status_code=404, detail="Department not found.")
-    return obj
+def get_department(
+    dept_id: int,
+    staff: Optional[User] = Depends(get_optional_editor),
+    db: Session = Depends(get_db),
+):
+    return get_visible_or_404(db, Department, dept_id, "is_active", staff, "Department not found.")
 
 
 @router.post("/", response_model=DepartmentResponse, dependencies=[Depends(get_current_editor)])

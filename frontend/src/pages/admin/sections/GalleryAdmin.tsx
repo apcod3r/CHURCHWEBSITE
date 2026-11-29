@@ -31,7 +31,7 @@ export default function GalleryAdmin() {
   const [saving, setSaving] = useState(false)
   const [expanded, setExpanded] = useState<number | null>(null)
 
-  const { data, isLoading, isError } = useGallery({ per_page: 50 })
+  const { data, isLoading, isError } = useGallery({ per_page: 50, include_drafts: true })
   const qc = useQueryClient()
 
   const items: any[] = (data?.items ?? []).filter((a: any) =>

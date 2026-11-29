@@ -27,7 +27,7 @@ export default function EventsAdmin() {
   const [editId, setEditId] = useState<number | null>(null)
   const [form, setForm] = useState({ ...EMPTY })
 
-  const { data, isLoading, isError } = useEvents({ per_page: 50 })
+  const { data, isLoading, isError } = useEvents({ per_page: 50, include_drafts: true })
   const create = useCreateEvent()
   const update = useUpdateEvent(editId ?? 0)
   const del = useDeleteEvent()

@@ -45,12 +45,12 @@ function StatCard({
 export default function Dashboard() {
   const { user } = useAuth()
 
-  const { data: news, isLoading: lNews } = useNews({ per_page: 1 })
-  const { data: events, isLoading: lEvents } = useEvents({ per_page: 1 })
-  const { data: leaders, isLoading: lLeaders } = useLeaders()
-  const { data: programs, isLoading: lPrograms } = usePrograms({ per_page: 1 })
-  const { data: branches, isLoading: lBranches } = useBranches()
-  const { data: sermons, isLoading: lSermons } = useSermons({ per_page: 1 })
+  const { data: news, isLoading: lNews } = useNews({ per_page: 1, include_drafts: true })
+  const { data: events, isLoading: lEvents } = useEvents({ per_page: 1, include_drafts: true })
+  const { data: leaders, isLoading: lLeaders } = useLeaders({ includeDrafts: true })
+  const { data: programs, isLoading: lPrograms } = usePrograms({ per_page: 1, include_drafts: true })
+  const { data: branches, isLoading: lBranches } = useBranches({ per_page: 1, include_drafts: true })
+  const { data: sermons, isLoading: lSermons } = useSermons({ per_page: 1, include_drafts: true })
 
   const STATS = [
     { label: 'Habari', value: (news as any)?.total ?? 0, icon: Newspaper, color: 'var(--color-accent-500)', path: '/admin/news', loading: lNews },

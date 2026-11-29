@@ -45,7 +45,7 @@ async function remove(endpoint: string, id: number): Promise<void> {
 
 // ── News ─────────────────────────────────────────────────────────────────────
 export const newsService = {
-  list: (p?: { page?: number; per_page?: number; category?: string; featured?: boolean }) =>
+  list: (p?: { page?: number; per_page?: number; category?: string; featured?: boolean; include_drafts?: boolean }) =>
     getList('/news', p),
   get: (id: number) => getOne('/news', id),
   create: (body: unknown) => create('/news', body),
@@ -55,7 +55,7 @@ export const newsService = {
 
 // ── Events ───────────────────────────────────────────────────────────────────
 export const eventsService = {
-  list: (p?: { page?: number; per_page?: number }) => getList('/events', p),
+  list: (p?: { page?: number; per_page?: number; include_drafts?: boolean }) => getList('/events', p),
   get: (id: number) => getOne('/events', id),
   create: (body: unknown) => create('/events', body),
   update: (id: number, body: unknown) => update('/events', id, body),
@@ -85,7 +85,7 @@ export const leadersService = {
 
 // ── Programs ─────────────────────────────────────────────────────────────────
 export const programsService = {
-  list: (p?: { page?: number; per_page?: number }) => getList('/programs', p),
+  list: (p?: { page?: number; per_page?: number; include_drafts?: boolean }) => getList('/programs', p),
   get: (id: number) => getOne('/programs', id),
   create: (body: unknown) => create('/programs', body),
   update: (id: number, body: unknown) => update('/programs', id, body),
@@ -94,7 +94,7 @@ export const programsService = {
 
 // ── Branches ─────────────────────────────────────────────────────────────────
 export const branchesService = {
-  list: (p?: { page?: number; per_page?: number }) => getList('/branches', p),
+  list: (p?: { page?: number; per_page?: number; include_drafts?: boolean }) => getList('/branches', p),
   get: (id: number) => getOne('/branches', id),
   create: (body: unknown) => create('/branches', body),
   update: (id: number, body: unknown) => update('/branches', id, body),
@@ -103,7 +103,8 @@ export const branchesService = {
 
 // ── Departments ──────────────────────────────────────────────────────────────
 export const departmentsService = {
-  list: () => api.get('/departments').then((r) => r.data) as Promise<unknown[]>,
+  list: (p?: { include_drafts?: boolean }) =>
+    api.get('/departments/', { params: p }).then((r) => r.data) as Promise<unknown[]>,
   get: (id: number) => getOne('/departments', id),
   create: (body: unknown) => create('/departments', body),
   update: (id: number, body: unknown) => update('/departments', id, body),
@@ -112,7 +113,7 @@ export const departmentsService = {
 
 // ── Sermons ──────────────────────────────────────────────────────────────────
 export const sermonsService = {
-  list: (p?: { page?: number; per_page?: number }) => getList('/sermons', p),
+  list: (p?: { page?: number; per_page?: number; include_drafts?: boolean }) => getList('/sermons', p),
   get: (id: number) => getOne('/sermons', id),
   create: (body: unknown) => create('/sermons', body),
   update: (id: number, body: unknown) => update('/sermons', id, body),
@@ -121,7 +122,7 @@ export const sermonsService = {
 
 // ── Gallery ──────────────────────────────────────────────────────────────────
 export const galleryService = {
-  list: (p?: { page?: number; per_page?: number }) => getList('/gallery', p),
+  list: (p?: { page?: number; per_page?: number; include_drafts?: boolean }) => getList('/gallery', p),
   get: (id: number) => getOne('/gallery', id),
   create: (body: unknown) => create('/gallery', body),
   update: (id: number, body: unknown) => update('/gallery', id, body),

@@ -22,7 +22,7 @@ export const KEYS = {
 }
 
 // ── News ─────────────────────────────────────────────────────────────────────
-export function useNews(params?: { page?: number; per_page?: number; category?: string; featured?: boolean }) {
+export function useNews(params?: { page?: number; per_page?: number; category?: string; featured?: boolean; include_drafts?: boolean }) {
   return useQuery({ queryKey: KEYS.news(params), queryFn: () => newsService.list(params) })
 }
 export function useNewsItem(id: number) {
@@ -55,7 +55,7 @@ export function useDeleteNews() {
 }
 
 // ── Events ───────────────────────────────────────────────────────────────────
-export function useEvents(params?: { page?: number; per_page?: number }) {
+export function useEvents(params?: { page?: number; per_page?: number; include_drafts?: boolean }) {
   return useQuery({ queryKey: KEYS.events(params), queryFn: () => eventsService.list(params) })
 }
 export function useCreateEvent() {
@@ -93,7 +93,7 @@ export function useDeleteLeader() {
 }
 
 // ── Programs ─────────────────────────────────────────────────────────────────
-export function usePrograms(params?: { page?: number; per_page?: number }) {
+export function usePrograms(params?: { page?: number; per_page?: number; include_drafts?: boolean }) {
   return useQuery({ queryKey: KEYS.programs(params), queryFn: () => programsService.list(params) })
 }
 export function useCreateProgram() {
@@ -110,7 +110,7 @@ export function useDeleteProgram() {
 }
 
 // ── Branches ─────────────────────────────────────────────────────────────────
-export function useBranches(params?: { page?: number; per_page?: number }) {
+export function useBranches(params?: { page?: number; per_page?: number; include_drafts?: boolean }) {
   return useQuery({ queryKey: [...KEYS.branches, params], queryFn: () => branchesService.list(params) })
 }
 export function useCreateBranch() {
@@ -127,8 +127,12 @@ export function useDeleteBranch() {
 }
 
 // ── Departments ──────────────────────────────────────────────────────────────
-export function useDepartments() {
-  return useQuery({ queryKey: KEYS.departments, queryFn: departmentsService.list })
+export function useDepartments(opts?: { includeDrafts?: boolean }) {
+  const includeDrafts = opts?.includeDrafts ?? false
+  return useQuery({
+    queryKey: [...KEYS.departments, includeDrafts],
+    queryFn: () => departmentsService.list(includeDrafts ? { include_drafts: true } : undefined),
+  })
 }
 export function useCreateDepartment() {
   const qc = useQueryClient()
@@ -144,7 +148,7 @@ export function useDeleteDepartment() {
 }
 
 // ── Sermons ──────────────────────────────────────────────────────────────────
-export function useSermons(params?: { page?: number; per_page?: number }) {
+export function useSermons(params?: { page?: number; per_page?: number; include_drafts?: boolean }) {
   return useQuery({ queryKey: KEYS.sermons(params), queryFn: () => sermonsService.list(params) })
 }
 export function useCreateSermon() {
@@ -161,7 +165,7 @@ export function useDeleteSermon() {
 }
 
 // ── Gallery ──────────────────────────────────────────────────────────────────
-export function useGallery(params?: { page?: number; per_page?: number }) {
+export function useGallery(params?: { page?: number; per_page?: number; include_drafts?: boolean }) {
   return useQuery({ queryKey: KEYS.gallery(params), queryFn: () => galleryService.list(params) })
 }
 export function useCreateAlbum() {

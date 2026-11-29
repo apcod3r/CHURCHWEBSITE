@@ -32,7 +32,7 @@ export default function NewsAdmin() {
   const [editId, setEditId] = useState<number | null>(null)
   const [form, setForm] = useState({ ...EMPTY_FORM })
 
-  const { data, isLoading, isError } = useNews({ per_page: 50 })
+  const { data, isLoading, isError } = useNews({ per_page: 50, include_drafts: true })
   const createNews = useCreateNews()
   const updateNews = useUpdateNews(editId ?? 0)
   const deleteNews = useDeleteNews()

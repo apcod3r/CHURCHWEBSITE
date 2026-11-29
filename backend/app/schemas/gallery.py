@@ -20,6 +20,7 @@ class GalleryAlbumBase(BaseModel):
     description_en: Optional[str] = None
     cover_image: Optional[str] = None
     date: Optional[date] = None
+    published: bool = True
 
 
 class GalleryAlbumCreate(GalleryAlbumBase):
@@ -34,6 +35,7 @@ class GalleryAlbumUpdate(BaseModel):
     description_en: Optional[str] = None
     cover_image: Optional[str] = None
     date: Optional[date] = None
+    published: Optional[bool] = None
 
 
 class GalleryAlbumResponse(TimestampSchema, GalleryAlbumBase):
