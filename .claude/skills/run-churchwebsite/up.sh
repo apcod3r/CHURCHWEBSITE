@@ -2,6 +2,9 @@
 # Start (or stop) the Kanisa backend (FastAPI :8000) and frontend (Vite :5173), detached.
 #   .claude/skills/run-churchwebsite/up.sh         start both, wait until they answer
 #   .claude/skills/run-churchwebsite/up.sh stop    stop both
+# The site is served packed (built once, then `vite preview`): about 20 files / 0.8 MB per visit
+# instead of developer mode's ~136 files / 18 MB, which took 10-16 s to open on a phone.
+# After changing frontend code run `up.sh stop && up.sh` to rebuild. DEV=1 up.sh = developer mode.
 # Logs: /tmp/kanisa-backend.log, /tmp/kanisa-frontend.log
 set -u
 ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
@@ -30,7 +33,14 @@ if [ "$(up http://localhost:8000/health)" != 200 ]; then
     >/tmp/kanisa-backend.log 2>&1 &)
 fi
 if [ "$(up http://localhost:5173/)" != 200 ]; then
-  (cd "$ROOT/frontend" && setsid nohup "$NPM" run dev -- --host 0.0.0.0 >/tmp/kanisa-frontend.log 2>&1 &)
+  if [ "${DEV:-}" = 1 ]; then
+    (cd "$ROOT/frontend" && setsid nohup "$NPM" run dev -- --host 0.0.0.0 >/tmp/kanisa-frontend.log 2>&1 &)
+  else
+    (cd "$ROOT/frontend" && "$NPM" run build >/tmp/kanisa-build.log 2>&1) \
+      || { echo "frontend build failed, see /tmp/kanisa-build.log"; exit 1; }
+    (cd "$ROOT/frontend" && setsid nohup "$ROOT/frontend/node_modules/.bin/vite" preview --host 0.0.0.0 --port 5173 --strictPort \
+      >/tmp/kanisa-frontend.log 2>&1 &)
+  fi
 fi
 
 for _ in $(seq 1 60); do
