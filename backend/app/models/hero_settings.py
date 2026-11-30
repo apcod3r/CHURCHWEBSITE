@@ -10,7 +10,8 @@ class HeroSettings(Base, TimestampMixin):
 
     # Background
     bg_type = Column(String(20), default="single")          # "single"|"slider"|"video"
-    bg_images = Column(Text, default="[]")                  # JSON array of URLs
+    bg_images = Column(Text, default="[]")                  # JSON list of {url, focus_x, focus_y}
+    text_position = Column(String(10), nullable=False, default="left")  # left|center|right
     bg_video_url = Column(String(1000), nullable=True)
     overlay_opacity = Column(Float, default=0.75)
     overlay_color = Column(String(20), default="#020817")

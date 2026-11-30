@@ -9,6 +9,7 @@ import {
 } from 'lucide-react'
 import { useNews, useEvents, usePrograms, useHeroSettings, useBranches, useSiteSettings } from '../../hooks/useContent'
 import { parseCount } from '../../utils/siteSettings'
+import { heroImages, objectPosition } from '../../utils/heroImages'
 import { l } from '../../utils/lang'
 import { preview } from '../../utils/richText'
 import { HeroSlider, HeroVideo } from '../../components/home/HeroBackground'
@@ -63,9 +64,7 @@ export default function Home() {
 
   // Parse hero settings with sensible fallbacks
   const bgType: string = (heroData as any)?.bg_type ?? 'single'
-  const bgImages: string[] = (() => {
-    try { return JSON.parse((heroData as any)?.bg_images ?? '[]') } catch { return [] }
-  })()
+  const bgImages = heroImages((heroData as any)?.bg_images)
   const overlayOpacity: number = (heroData as any)?.overlay_opacity ?? 0.75
   const overlayColor: string = (heroData as any)?.overlay_color ?? '#020817'
   const todayVerse = (heroData as any)?.today_verse ?? null
@@ -95,9 +94,10 @@ export default function Home() {
         ) : (
           <motion.div className="absolute inset-0" style={{ y: heroY, scale: 1.08 }}>
             <img
-              src={bgImages[0] ?? 'https://www.emct.or.tz/img/JENGO.jpg'}
+              src={bgImages[0]?.url ?? 'https://www.emct.or.tz/img/JENGO.jpg'}
               alt="Kanisa la Moravian Tanzania"
-              className="w-full h-full object-cover object-center"
+              className="w-full h-full object-cover"
+              style={{ objectPosition: objectPosition(bgImages[0]) }}
               loading="eager"
             />
           </motion.div>

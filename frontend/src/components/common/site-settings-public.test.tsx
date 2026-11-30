@@ -137,3 +137,14 @@ test('contact page shows no map placeholder, and the real map when a link is sav
   await vi.waitFor(() => expect(container.querySelectorAll('iframe')).toHaveLength(1))
   expect(container.querySelector('iframe')!.getAttribute('src')).toBe('https://www.google.com/maps/embed?pb=x')
 })
+
+test('home hero photo keeps its saved focus point in view', async () => {
+  vi.mocked(content.siteSettingsService.get).mockResolvedValue(settings())
+  vi.mocked(content.heroService.get).mockResolvedValue({
+    bg_type: 'single', bg_images: [{ url: '/media/files/kanisa.jpg', focus_x: 20, focus_y: 70 }],
+  })
+  const { container } = renderWithProviders(<Home />)
+  await vi.waitFor(() => expect(container.querySelector('img[src="/media/files/kanisa.jpg"]')).not.toBeNull())
+  const img = container.querySelector('img[src="/media/files/kanisa.jpg"]') as HTMLImageElement
+  expect(img.style.objectPosition).toBe('20% 70%')
+})

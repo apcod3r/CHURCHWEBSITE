@@ -1,3 +1,5 @@
+import { heroImages } from '../../../utils/heroImages'
+import type { HeroImage } from '../../../utils/heroImages'
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import toast from 'react-hot-toast'
@@ -72,7 +74,7 @@ export default function HeroAdmin() {
   // ── Background tab state ───────────────────────────────────────────────────
   const [bg, setBg] = useState({
     bg_type: 'single',
-    bg_images: [] as string[],
+    bg_images: [] as HeroImage[],
     bg_video_url: '',
     overlay_opacity: 0.75,
     overlay_color: '#020817',
@@ -114,7 +116,7 @@ export default function HeroAdmin() {
     try {
       setBg({
         bg_type: d.bg_type ?? 'single',
-        bg_images: JSON.parse(d.bg_images ?? '[]'),
+        bg_images: heroImages(d.bg_images),
         bg_video_url: d.bg_video_url ?? '',
         overlay_opacity: d.overlay_opacity ?? 0.75,
         overlay_color: d.overlay_color ?? '#020817',
@@ -141,7 +143,7 @@ export default function HeroAdmin() {
     try {
       await updateHero.mutateAsync({
         bg_type: bg.bg_type,
-        bg_images: JSON.stringify(bg.bg_images),
+        bg_images: bg.bg_images,
         bg_video_url: bg.bg_video_url || null,
         overlay_opacity: bg.overlay_opacity,
         overlay_color: bg.overlay_color,
@@ -167,7 +169,7 @@ export default function HeroAdmin() {
   async function uploadHeroImage(file: File) {
     try {
       const result = await heroService.uploadImage(file)
-      setBg(p => ({ ...p, bg_images: [...p.bg_images, result.url] }))
+      setBg(p => ({ ...p, bg_images: [...p.bg_images, { url: result.url, focus_x: 50, focus_y: 50 }] }))
       qc.invalidateQueries({ queryKey: ['hero'] })
       toast.success('Picha imepakiwa.')
     } catch { toast.error('Hitilafu ya kupakia picha.') }
@@ -177,7 +179,7 @@ export default function HeroAdmin() {
     const filename = url.split('/').pop() ?? ''
     try {
       await heroService.deleteImage(filename)
-      setBg(p => ({ ...p, bg_images: p.bg_images.filter(u => u !== url) }))
+      setBg(p => ({ ...p, bg_images: p.bg_images.filter(img => img.url !== url) }))
       qc.invalidateQueries({ queryKey: ['hero'] })
       toast.success('Picha imefutwa.')
     } catch { toast.error('Hitilafu ya kufuta picha.') }
@@ -375,7 +377,7 @@ export default function HeroAdmin() {
 
               {bg.bg_images.length > 0 && (
                 <div className="space-y-3">
-                  {bg.bg_images.map((url, i) => (
+                  {bg.bg_images.map(({ url }, i) => (
                     <div key={i} className="flex items-center gap-3 glass rounded-xl p-3">
                       <img src={url} alt="" className="w-20 h-14 object-cover rounded-lg flex-shrink-0" />
                       <span className="text-xs flex-1 truncate" style={{ color: 'var(--color-muted)' }}>{url}</span>

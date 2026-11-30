@@ -1,12 +1,13 @@
 import json
 import os
 import uuid
-from typing import Optional
+from typing import Literal, Optional
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
-from app.dependencies import get_db, get_current_active_admin
+from app.core import bilingual
+from app.dependencies import get_db, get_current_editor
 from app.crud.hero import get_settings, update_settings, get_today_verse, crud_verse
 from app.config import settings as app_settings
 
@@ -15,11 +16,37 @@ verse_router = APIRouter(prefix="/verses", tags=["Verses"])
 
 # ── Schemas ────────────────────────────────────────────────────────────────────
 
+class HeroImage(BaseModel):
+    """A background photo and the point (in %) that must stay in view when it is cropped."""
+    url: str
+    focus_x: float = Field(50, ge=0, le=100)
+    focus_y: float = Field(50, ge=0, le=100)
+
+
+HERO_PAIRS = ("church_name", "tagline", "subtitle", "btn1_label", "btn2_label")
+
+
+def _images(raw) -> list[dict]:
+    """Stored list -> list of {url, focus_x, focus_y}; plain addresses (old format) are centred."""
+    try:
+        items = json.loads(raw or "[]")
+    except ValueError:
+        return []
+    return [i if isinstance(i, dict) else {"url": i, "focus_x": 50, "focus_y": 50} for i in items]
+
+
+def _out(obj) -> dict:
+    data = {c.name: getattr(obj, c.name) for c in obj.__table__.columns}
+    data["bg_images"] = _images(obj.bg_images)
+    return data
+
+
 class HeroSettingsIn(BaseModel):
     bg_type: Optional[str] = None
-    bg_images: Optional[str] = None          # JSON array string
+    bg_images: Optional[list[HeroImage]] = None
     bg_video_url: Optional[str] = None
-    overlay_opacity: Optional[float] = None
+    overlay_opacity: Optional[float] = Field(None, ge=0, le=0.95)
+    text_position: Optional[Literal["left", "center", "right"]] = None
     overlay_color: Optional[str] = None
     church_name_sw: Optional[str] = None
     church_name_en: Optional[str] = None
@@ -65,7 +92,7 @@ class VerseUpdate(BaseModel):
 def read_hero(db: Session = Depends(get_db)):
     s = get_settings(db)
     verse = get_today_verse(db, s)
-    data = {c.name: getattr(s, c.name) for c in s.__table__.columns}
+    data = _out(s)
     data["today_verse"] = (
         {c.name: getattr(verse, c.name) for c in verse.__table__.columns}
         if verse else None
@@ -73,11 +100,15 @@ def read_hero(db: Session = Depends(get_db)):
     return data
 
 
-@router.put("", dependencies=[Depends(get_current_active_admin)])
+@router.put("", dependencies=[Depends(get_current_editor)])
 def write_hero(payload: HeroSettingsIn, db: Session = Depends(get_db)):
+    """Media staff (editors) and admins edit the front page. Its text is always on show, so
+    each text pair must have both languages (or neither)."""
     data = {k: v for k, v in payload.model_dump().items() if v is not None}
-    obj = update_settings(db, data)
-    return {c.name: getattr(obj, c.name) for c in obj.__table__.columns}
+    bilingual.assert_pair_complete(bilingual.merged(get_settings(db), data), HERO_PAIRS)
+    if "bg_images" in data:
+        data["bg_images"] = json.dumps(data["bg_images"])
+    return _out(update_settings(db, data))
 
 
 # ── Hero background image upload / delete ─────────────────────────────────────
@@ -85,7 +116,7 @@ def write_hero(payload: HeroSettingsIn, db: Session = Depends(get_db)):
 ALLOWED_IMAGE_TYPES = {"image/jpeg", "image/png", "image/webp", "image/gif"}
 
 
-@router.post("/images", dependencies=[Depends(get_current_active_admin)])
+@router.post("/images", dependencies=[Depends(get_current_editor)])
 async def upload_hero_image(file: UploadFile = File(...), db: Session = Depends(get_db)):
     if file.content_type not in ALLOWED_IMAGE_TYPES:
         raise HTTPException(400, f"Type '{file.content_type}' not allowed. Use JPEG/PNG/WEBP/GIF.")
@@ -103,13 +134,13 @@ async def upload_hero_image(file: UploadFile = File(...), db: Session = Depends(
 
     url = f"/media/files/{filename}"
     s = get_settings(db)
-    images = json.loads(s.bg_images or "[]")
-    images.append(url)
+    images = _images(s.bg_images)
+    images.append({"url": url, "focus_x": 50, "focus_y": 50})
     update_settings(db, {"bg_images": json.dumps(images)})
     return {"url": url, "filename": filename}
 
 
-@router.delete("/images/{filename}", dependencies=[Depends(get_current_active_admin)])
+@router.delete("/images/{filename}", dependencies=[Depends(get_current_editor)])
 def delete_hero_image(filename: str, db: Session = Depends(get_db)):
     safe = os.path.basename(filename)
     media_dir = os.path.abspath(app_settings.MEDIA_DIR)
@@ -117,9 +148,8 @@ def delete_hero_image(filename: str, db: Session = Depends(get_db)):
     if os.path.exists(path):
         os.remove(path)
     s = get_settings(db)
-    images = json.loads(s.bg_images or "[]")
     url = f"/media/files/{safe}"
-    images = [u for u in images if u != url]
+    images = [i for i in _images(s.bg_images) if i["url"] != url]
     update_settings(db, {"bg_images": json.dumps(images)})
     return {"detail": "Deleted."}
 
@@ -134,12 +164,12 @@ def list_verses(page: int = 1, per_page: int = 50, db: Session = Depends(get_db)
             "pages": max(1, -(-total // per_page)), "items": items}
 
 
-@verse_router.post("/", dependencies=[Depends(get_current_active_admin)])
+@verse_router.post("/", dependencies=[Depends(get_current_editor)])
 def create_verse(payload: VerseIn, db: Session = Depends(get_db)):
     return crud_verse.create(db, obj_in=payload.model_dump())
 
 
-@verse_router.put("/{verse_id}", dependencies=[Depends(get_current_active_admin)])
+@verse_router.put("/{verse_id}", dependencies=[Depends(get_current_editor)])
 def update_verse(verse_id: int, payload: VerseUpdate, db: Session = Depends(get_db)):
     obj = crud_verse.get(db, verse_id)
     if not obj:
@@ -148,7 +178,7 @@ def update_verse(verse_id: int, payload: VerseUpdate, db: Session = Depends(get_
     return crud_verse.update(db, db_obj=obj, obj_in=data)
 
 
-@verse_router.delete("/{verse_id}", dependencies=[Depends(get_current_active_admin)])
+@verse_router.delete("/{verse_id}", dependencies=[Depends(get_current_editor)])
 def delete_verse(verse_id: int, db: Session = Depends(get_db)):
     obj = crud_verse.delete(db, id=verse_id)
     if not obj:

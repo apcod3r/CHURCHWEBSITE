@@ -1,10 +1,12 @@
+import { objectPosition } from '../../utils/heroImages'
+import type { HeroImage } from '../../utils/heroImages'
 import { useState, useEffect, useRef } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 
 // ── HeroSlider ────────────────────────────────────────────────────────────────
 
 interface SliderProps {
-  images: string[]
+  images: HeroImage[]
   interval?: number   // seconds
   transition?: 'fade' | 'slide'
 }
@@ -40,10 +42,10 @@ export function HeroSlider({ images, interval = 5, transition = 'fade' }: Slider
       <AnimatePresence mode="sync">
         <motion.img
           key={current}
-          src={images[current]}
+          src={images[current].url}
           alt=""
-          className="absolute inset-0 w-full h-full object-cover object-center"
-          style={{ scale: 1.04 }}
+          className="absolute inset-0 w-full h-full object-cover"
+          style={{ scale: 1.04, objectPosition: objectPosition(images[current]) }}
           variants={variants}
           initial="initial"
           animate="animate"
