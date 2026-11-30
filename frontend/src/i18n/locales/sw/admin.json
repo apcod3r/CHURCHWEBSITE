@@ -301,7 +301,8 @@
       "remove": "Ondoa picha",
       "uploading": "Inapakia picha...",
       "notImage": "Chagua faili la picha (JPG, PNG au WEBP)."
-    }
+    },
+    "needFields": "Jaza kwanza: {{fields}}."
   },
   "nav": {
     "groups": {
@@ -357,6 +358,66 @@
       "vijana": "Vijana",
       "jamii": "Jamii",
       "teknolojia": "Teknolojia"
+    },
+    "events": {
+      "ibada": "Ibada",
+      "programu": "Programu",
+      "maalum": "Maalum",
+      "mkutano": "Mkutano"
+    },
+    "programs": {
+      "kanisa": "Kanisa",
+      "vijana": "Vijana (JUWATA)",
+      "wanawake": "Wanawake (UMKV)",
+      "watoto": "Watoto",
+      "jamii": "Jamii na Maendeleo"
+    },
+    "gallery": {
+      "matukio": "Matukio",
+      "ibada": "Ibada",
+      "vijana": "Vijana",
+      "miradi": "Miradi",
+      "sinodi": "Sinodi"
     }
+  },
+  "events": {
+    "title": "Matukio",
+    "help": "Matukio yanayokuja ya kanisa: ibada, mikutano na programu maalum.",
+    "add": "Ongeza Tukio",
+    "newTitle": "Ongeza tukio",
+    "editTitle": "Badilisha tukio",
+    "confirmTitle": "Ondoa tukio hili?",
+    "confirmBody": "Litaondoka kwenye tovuti. Utakuwa na sekunde 10 za kurudisha.",
+    "fields": {
+      "title": "Jina la tukio",
+      "description": "Maelezo",
+      "location": "Mahali",
+      "date": "Tarehe",
+      "time": "Saa",
+      "image": "Picha",
+      "category": "Aina ya tukio",
+      "featured": "Onyesha kwenye ukurasa wa kwanza"
+    },
+    "confirmYes": "Ndiyo, ondoa",
+    "past": "Limeshapita"
+  },
+  "programs": {
+    "title": "Programu na Miradi",
+    "help": "Huduma na miradi ya kanisa inayoonekana kwenye ukurasa wa Programu.",
+    "add": "Ongeza Programu",
+    "newTitle": "Ongeza programu",
+    "editTitle": "Badilisha programu",
+    "confirmTitle": "Ondoa programu hii?",
+    "confirmBody": "Itaondoka kwenye tovuti. Utakuwa na sekunde 10 za kurudisha.",
+    "fields": {
+      "title": "Jina la programu",
+      "description": "Maelezo",
+      "schedule": "Ratiba",
+      "leader": "Kiongozi",
+      "image": "Picha",
+      "category": "Aina ya programu",
+      "featured": "Onyesha kwenye ukurasa wa kwanza"
+    },
+    "confirmYes": "Ndiyo, ondoa"
   }
 }

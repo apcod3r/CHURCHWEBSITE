@@ -104,8 +104,8 @@ export default function App() {
             <Route path="news" element={<NewsAdmin />} />
             <Route path="news/new" element={<NewsForm />} />
             <Route path="news/:id" element={<NewsForm />} />
-            <Route path="events" element={<Legacy><EventsAdmin /></Legacy>} />
-            <Route path="programs" element={<Legacy><ProgramsAdmin /></Legacy>} />
+            <Route path="events" element={<EventsAdmin />} />
+            <Route path="programs" element={<ProgramsAdmin />} />
             <Route path="sermons" element={<Legacy><MediaAdmin /></Legacy>} />
             <Route path="photos" element={<Legacy><GalleryAdmin /></Legacy>} />
             <Route path="live" element={<Legacy><SettingsAdmin /></Legacy>} />

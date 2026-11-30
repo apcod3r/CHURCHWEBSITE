@@ -301,7 +301,8 @@
       "remove": "Remove photo",
       "uploading": "Uploading photo...",
       "notImage": "Choose a picture file (JPG, PNG or WEBP)."
-    }
+    },
+    "needFields": "Fill in first: {{fields}}."
   },
   "nav": {
     "groups": {
@@ -357,6 +358,66 @@
       "vijana": "Youth",
       "jamii": "Community",
       "teknolojia": "Technology"
+    },
+    "events": {
+      "ibada": "Service",
+      "programu": "Programme",
+      "maalum": "Special",
+      "mkutano": "Meeting"
+    },
+    "programs": {
+      "kanisa": "Church",
+      "vijana": "Youth (JUWATA)",
+      "wanawake": "Women (UMKV)",
+      "watoto": "Children",
+      "jamii": "Community and Development"
+    },
+    "gallery": {
+      "matukio": "Events",
+      "ibada": "Worship",
+      "vijana": "Youth",
+      "miradi": "Projects",
+      "sinodi": "Synod"
     }
+  },
+  "events": {
+    "title": "Events",
+    "help": "Coming church events: services, meetings and special programmes.",
+    "add": "Add Event",
+    "newTitle": "Add an event",
+    "editTitle": "Change event",
+    "confirmTitle": "Remove this event?",
+    "confirmBody": "It will leave the website. You will have 10 seconds to undo.",
+    "fields": {
+      "title": "Event name",
+      "description": "Description",
+      "location": "Place",
+      "date": "Date",
+      "time": "Time",
+      "image": "Photo",
+      "category": "Kind of event",
+      "featured": "Show on the home page"
+    },
+    "confirmYes": "Yes, remove",
+    "past": "Already happened"
+  },
+  "programs": {
+    "title": "Programmes and Projects",
+    "help": "Church ministries and projects shown on the Programmes page.",
+    "add": "Add Programme",
+    "newTitle": "Add a programme",
+    "editTitle": "Change programme",
+    "confirmTitle": "Remove this programme?",
+    "confirmBody": "It will leave the website. You will have 10 seconds to undo.",
+    "fields": {
+      "title": "Programme name",
+      "description": "Description",
+      "schedule": "Schedule",
+      "leader": "Leader",
+      "image": "Photo",
+      "category": "Kind of programme",
+      "featured": "Show on the home page"
+    },
+    "confirmYes": "Yes, remove"
   }
 }
