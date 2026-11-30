@@ -764,3 +764,4 @@ body {
 .a-photo { background: var(--c-panel2); border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
 .a-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
 .a-photo-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.a-fieldset { border: 0; padding: 0; margin: 0 0 14px; } .a-notice { margin-top: 14px; }

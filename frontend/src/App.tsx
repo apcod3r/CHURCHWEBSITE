@@ -118,7 +118,7 @@ export default function App() {
             <Route path="messages" element={<Legacy><InboxAdmin initialTab="messages" /></Legacy>} />
             <Route path="prayers" element={<Legacy><InboxAdmin initialTab="prayers" /></Legacy>} />
             <Route path="settings" element={<Legacy><SettingsAdmin /></Legacy>} />
-            <Route path="users" element={<Legacy><UsersAdmin /></Legacy>} />
+            <Route path="users" element={<UsersAdmin />} />
             <Route path="account" element={<Legacy><AccountAdmin /></Legacy>} />
             {/* Old addresses still work */}
             <Route path="media" element={<Navigate to="/admin/sermons" replace />} />

@@ -567,5 +567,29 @@
     "cover": "Picha ya jalada",
     "count": "Picha {{n}}",
     "none": "Bado hakuna picha kwenye albamu hii."
+  },
+  "users": {
+    "title": "Watumiaji",
+    "help": "Watu wanaoweza kuingia kwenye paneli hii.",
+    "add": "Ongeza Mtumiaji",
+    "newTitle": "Ongeza mtumiaji",
+    "name": "Jina kamili",
+    "email": "Barua pepe",
+    "password": "Nenosiri la kwanza",
+    "passwordHelp": "Herufi 8 au zaidi. Mpe mhusika kwa njia salama; ataweza kulibadilisha.",
+    "role": "Kazi yake",
+    "lastLogin": "Aliingia mara ya mwisho: {{date}}",
+    "never": "Hajawahi kuingia",
+    "reset": "Weka nenosiri jipya",
+    "resetTitle": "Nenosiri jipya kwa {{name}}",
+    "newPassword": "Nenosiri jipya",
+    "resetDone": "Nenosiri jipya limewekwa. Mpe mhusika kwa njia salama.",
+    "created": "Mtumiaji ameongezwa.",
+    "confirmTitle": "Ondoa akaunti ya {{name}}?",
+    "confirmBody": "Hataweza kuingia tena. Hili haliwezi kurudishwa.",
+    "confirmYes": "Ndiyo, ondoa akaunti",
+    "tooShort": "Nenosiri liwe na herufi 8 au zaidi.",
+    "needAll": "Jaza jina, barua pepe na nenosiri.",
+    "you": "(wewe)"
   }
 }

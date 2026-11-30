@@ -567,5 +567,29 @@
     "cover": "Cover photo",
     "count": "{{n}} photos",
     "none": "No photos in this album yet."
+  },
+  "users": {
+    "title": "Users",
+    "help": "People who can sign in to this panel.",
+    "add": "Add User",
+    "newTitle": "Add a user",
+    "name": "Full name",
+    "email": "Email",
+    "password": "First password",
+    "passwordHelp": "8 characters or more. Give it to the person safely; they can change it.",
+    "role": "Their job",
+    "lastLogin": "Last signed in: {{date}}",
+    "never": "Has not signed in yet",
+    "reset": "Set a new password",
+    "resetTitle": "New password for {{name}}",
+    "newPassword": "New password",
+    "resetDone": "New password set. Give it to the person safely.",
+    "created": "User added.",
+    "confirmTitle": "Remove {{name}}’s account?",
+    "confirmBody": "They will not be able to sign in again. This cannot be undone.",
+    "confirmYes": "Yes, remove the account",
+    "tooShort": "The password needs 8 characters or more.",
+    "needAll": "Fill in the name, email and password.",
+    "you": "(you)"
   }
 }

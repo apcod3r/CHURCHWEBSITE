@@ -8,7 +8,6 @@
   "components/ui/AnimatedNumber.tsx",
   "pages/admin/Dashboard.tsx",
   "pages/admin/sections/HeroAdmin.tsx",
-  "pages/admin/sections/UsersAdmin.tsx",
   "pages/public/Habari.tsx",
   "pages/public/Historia.tsx",
   "pages/public/Home.tsx",

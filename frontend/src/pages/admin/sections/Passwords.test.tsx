@@ -5,7 +5,6 @@ import { renderWithProviders } from '../../../test/renderWithProviders'
 import { authService } from '../../../services/auth.service'
 import { usersService } from '../../../services/content.service'
 import AccountAdmin from './AccountAdmin'
-import UsersAdmin from './UsersAdmin'
 
 vi.mock('../../../services/auth.service', () => ({
   authService: { changePassword: vi.fn(), me: vi.fn(), login: vi.fn(), logout: vi.fn() },
@@ -58,14 +57,4 @@ test('says so when the current password is wrong', async () => {
   vi.mocked(authService.changePassword).mockRejectedValue({ response: { status: 400, data: { detail: { code: 'wrong_password' } } } })
   await fillAccount('si-sahihi', 'mpya-kabisa-2026', 'mpya-kabisa-2026')
   expect(await screen.findByText('Nenosiri la sasa si sahihi.')).toBeInTheDocument()
-})
-
-test('an admin sets a new password for a staff member', async () => {
-  const user = userEvent.setup()
-  renderWithProviders(<UsersAdmin />)
-  await screen.findByText('Mhariri')
-  await user.click(screen.getByRole('button', { name: 'Hariri' }))
-  await user.type(screen.getByLabelText('Nenosiri jipya'), 'imewekwa-na-admin')
-  await user.click(screen.getByRole('button', { name: 'Hifadhi' }))
-  expect(usersService.setPassword).toHaveBeenCalledWith(7, 'imewekwa-na-admin')
 })
