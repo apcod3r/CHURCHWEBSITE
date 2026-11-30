@@ -198,5 +198,31 @@
     "confirmDelete": "Futa nyaraka hii?",
     "deleted": "Nyaraka imefutwa.",
     "open": "Fungua"
+  },
+  "errors": {
+    "offline": "Hatukuweza kufikia tovuti. Angalia intaneti yako kisha ujaribu tena.",
+    "signedOut": "Muda wako wa kuingia umeisha. Ingia tena ili kuendelea.",
+    "notAllowed": "Akaunti yako hairuhusiwi kufanya hili. Muulize msimamizi mkuu.",
+    "fileTooBig": "Faili ni kubwa mno. Chagua faili dogo zaidi.",
+    "missingTranslation": "Ili kuonyesha kwenye tovuti, jaza lugha zote mbili. Unaweza kuhifadhi kama rasimu kwanza.",
+    "translateQuota": "Tafsiri ya moja kwa moja imefika kikomo cha leo. Andika lugha nyingine mwenyewe, au jaribu kesho.",
+    "translateDown": "Tafsiri ya moja kwa moja haipatikani sasa hivi. Andika lugha nyingine mwenyewe, au jaribu tena baadaye.",
+    "wrongPassword": "Nenosiri la sasa si sahihi.",
+    "generic": "Kuna kitu kimeharibika. Jaribu tena; tatizo likiendelea, mjulishe msimamizi."
+  },
+  "common": {
+    "save": "Hifadhi",
+    "cancel": "Ghairi",
+    "remove": "Ondoa",
+    "undo": "Rudisha",
+    "edit": "Hariri",
+    "add": "Ongeza",
+    "search": "Tafuta",
+    "yes": "Ndiyo",
+    "no": "Hapana"
+  },
+  "roles": {
+    "head": "Msimamizi Mkuu",
+    "media": "Mhariri wa Media"
   }
 }

@@ -198,5 +198,31 @@
     "confirmDelete": "Delete this document?",
     "deleted": "Document deleted.",
     "open": "Open"
+  },
+  "errors": {
+    "offline": "We could not reach the website. Check your internet and try again.",
+    "signedOut": "You have been signed out. Sign in again to continue.",
+    "notAllowed": "Your account is not allowed to do this. Ask the head admin.",
+    "fileTooBig": "The file is too large. Choose a smaller one.",
+    "missingTranslation": "To show this on the website, fill in both languages. You can save it as a draft first.",
+    "translateQuota": "Automatic translation has reached today’s limit. Type the other language yourself, or try tomorrow.",
+    "translateDown": "Automatic translation is not available right now. Type the other language yourself, or try again later.",
+    "wrongPassword": "The current password is not correct.",
+    "generic": "Something went wrong. Please try again; if it keeps happening, tell the head admin."
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "remove": "Remove",
+    "undo": "Undo",
+    "edit": "Edit",
+    "add": "Add",
+    "search": "Search",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "roles": {
+    "head": "Head admin",
+    "media": "Media staff"
   }
 }
