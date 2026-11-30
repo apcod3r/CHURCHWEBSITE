@@ -16,7 +16,7 @@ if [ "${1:-}" = stop ]; then
   # Wait for the ports to close: a dying server still answers for a moment, and an
   # immediate `up.sh` would then skip starting a new one.
   for _ in $(seq 1 30); do
-    ss -ltn | grep -qE ':(8000|5173)\b' || exit 0
+    ss -ltn | grep -qE ':(8000|5173|80)\b' || exit 0
     sleep 0.5
   done
   echo "warning: port 8000 or 5173 still in use"; exit 1
@@ -42,10 +42,23 @@ if [ "$(up http://localhost:5173/)" != 200 ]; then
       >/tmp/kanisa-frontend.log 2>&1 &)
   fi
 fi
+# Plain address without ":5173" (http://100.95.33.43). Needs the one-time system setting
+# net.ipv4.ip_unprivileged_port_start=80 (see SKILL.md); skipped until it is set.
+if [ "${DEV:-}" != 1 ] && [ "$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)" -le 80 ] \
+   && [ "$(up http://localhost:80/)" != 200 ]; then
+  (cd "$ROOT/frontend" && setsid nohup "$ROOT/frontend/node_modules/.bin/vite" preview --host 0.0.0.0 --port 80 --strictPort \
+    >/tmp/kanisa-frontend-80.log 2>&1 &)
+fi
 
 for _ in $(seq 1 60); do
   b=$(up http://localhost:8000/health); f=$(up http://localhost:5173/)
-  [ "$b" = 200 ] && [ "$f" = 200 ] && { echo "backend :8000 OK, frontend :5173 OK"; exit 0; }
+  if [ "$b" = 200 ] && [ "$f" = 200 ]; then
+    echo "backend :8000 OK, frontend :5173 OK"
+    if [ "$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)" -le 80 ] && [ "${DEV:-}" != 1 ]; then
+      for _ in $(seq 1 20); do [ "$(up http://localhost:80/)" = 200 ] && { echo "frontend :80 OK"; break; }; sleep 0.5; done
+    fi
+    exit 0
+  fi
   sleep 1
 done
 echo "timed out: backend=$b frontend=$f; see /tmp/kanisa-backend.log /tmp/kanisa-frontend.log"; exit 1

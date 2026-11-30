@@ -26,6 +26,9 @@ The site on :5173 is the **packed build** (`vite build`, then `vite preview`), n
 mode: about 20 files / 0.8 MB per visit instead of ~136 files / 18 MB, which took 10-16 s to
 open on the owner's phone. After changing frontend code, run `up.sh stop && up.sh` to rebuild
 (build log: /tmp/kanisa-build.log). `DEV=1 up.sh` starts developer mode instead.
+Plain address on port 80 (`http://100.95.33.43`, no `:5173`): up.sh also starts a second
+`vite preview --port 80` once this one-time setting exists (run by the owner, needs sudo):
+`echo 'net.ipv4.ip_unprivileged_port_start=80' | sudo tee /etc/sysctl.d/60-kanisa-port80.conf && sudo sysctl --system && sudo ufw allow 80/tcp`.
 Never `pkill -f` a pattern from an interactive command line: it matches and kills its own shell.
 Use `up.sh stop`.
 
