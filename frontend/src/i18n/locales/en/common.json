@@ -36,7 +36,8 @@
     "sundayHours": "7:00 AM – 2:00 PM",
     "copyright": "© 2024 Kanisa. All rights reserved.",
     "adminPanel": "Admin Panel",
-    "privacyPolicy": "Privacy Policy"
+    "privacyPolicy": "Privacy Policy",
+    "blurb": "Moravian Church Tanzania, Southern Western Province – headquartered in Mbeya. Reaching all people with the Gospel of Christ since 1891."
   },
   "common": {
     "loading": "Loading...",
@@ -74,6 +75,12 @@
     "download": "Download",
     "play": "Play",
     "pause": "Pause",
-    "volume": "Volume"
+    "volume": "Volume",
+    "toggleMenu": "Open or close the menu"
+  },
+  "whatsapp": {
+    "title": "Church Support",
+    "welcome": "Welcome! We will help you as quickly as we can.",
+    "start": "Start a chat"
   }
 }

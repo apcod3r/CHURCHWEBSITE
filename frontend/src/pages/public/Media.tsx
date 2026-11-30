@@ -47,7 +47,7 @@ export default function Media() {
         <div className="absolute inset-0 bg-hero-gradient" />
         <div className="section-container relative z-10 text-center">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <div className="tag mb-5 mx-auto w-fit">Media</div>
+            <div className="tag mb-5 mx-auto w-fit">{t('common:nav.media')}</div>
             <h1 className="section-title text-white mb-4" style={{ fontFamily: 'var(--font-display)' }}>
               {t('pages:media.pageTitle')}
             </h1>
@@ -199,7 +199,7 @@ export default function Media() {
                 )}
                 {!sermonLoading && sermons.length === 0 && (
                   <div className="text-center py-20">
-                    <p style={{ color: 'var(--color-muted)' }}>Hakuna mahubiri yaliyoongezwa bado.</p>
+                    <p style={{ color: 'var(--color-muted)' }}>{t('pages:media.labels.noSermons')}</p>
                   </div>
                 )}
                 {!sermonLoading && sermons.length > 0 && (
@@ -212,7 +212,7 @@ export default function Media() {
                           <div className="flex gap-4 p-5">
                             <div className="relative w-24 h-24 rounded-xl overflow-hidden bg-card-gradient flex items-center justify-center shrink-0">
                               {sermon.thumbnail ? (
-                                <img src={sermon.thumbnail as string} alt="" className="w-full h-full object-cover" />
+                                <img loading="lazy" src={sermon.thumbnail as string} alt="" className="w-full h-full object-cover" />
                               ) : (
                                 <span className="text-2xl font-bold text-white/20" style={{ fontFamily: 'var(--font-display)' }}>
                                   {(sermon.preacher as string)?.charAt(0)}
@@ -268,7 +268,7 @@ export default function Media() {
                   <>
                     {albums.length === 0 && (
                       <div className="text-center py-20">
-                        <p style={{ color: 'var(--color-muted)' }}>Hakuna albamu zilizoongezwa bado.</p>
+                        <p style={{ color: 'var(--color-muted)' }}>{t('pages:media.labels.noAlbums')}</p>
                       </div>
                     )}
                     {albums.length > 0 && (
@@ -281,7 +281,7 @@ export default function Media() {
                               className="card-base overflow-hidden group cursor-pointer">
                               <div className="relative h-48 bg-card-gradient flex items-center justify-center overflow-hidden">
                                 {album.cover_image ? (
-                                  <img src={album.cover_image as string} alt="" className="w-full h-full object-cover" />
+                                  <img loading="lazy" src={album.cover_image as string} alt="" className="w-full h-full object-cover" />
                                 ) : (
                                   <span className="text-2xl font-bold text-white/10" style={{ fontFamily: 'var(--font-display)' }}>
                                     {l(album, 'title', lang)}
@@ -289,7 +289,7 @@ export default function Media() {
                                 )}
                                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300"
                                   style={{ backgroundColor: 'rgba(124,58,237,0.4)' }}>
-                                  <div className="glass rounded-full px-4 py-2 text-white text-sm font-semibold">Tazama Albamu</div>
+                                  <div className="glass rounded-full px-4 py-2 text-white text-sm font-semibold">{t('pages:media.labels.viewAlbum')}</div>
                                 </div>
                                 <div className="absolute bottom-3 right-3 glass rounded-lg px-2 py-1 text-xs text-white">
                                   {((album.photos as unknown[]) ?? []).length} picha
@@ -320,7 +320,7 @@ export default function Media() {
                 {!galleryLoading && selectedAlbumId && selectedAlbum && (
                   <div>
                     <button onClick={() => setSelectedAlbumId(null)} className="btn-ghost mb-6 flex items-center gap-2">
-                      ← Rudi
+                      {t('pages:media.labels.back')}
                     </button>
                     <h2 className="text-white text-xl font-bold mb-6" style={{ fontFamily: 'var(--font-display)' }}>
                       {l(selectedAlbum, 'title', lang)}
@@ -331,7 +331,7 @@ export default function Media() {
                           initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: i * 0.04 }}
                           className="aspect-square rounded-xl overflow-hidden bg-card-gradient flex items-center justify-center cursor-pointer hover:scale-105 transition-transform duration-300">
                           {photo.url ? (
-                            <img src={photo.url as string} alt={l(photo, 'caption', lang)} className="w-full h-full object-cover" />
+                            <img loading="lazy" src={photo.url as string} alt={l(photo, 'caption', lang)} className="w-full h-full object-cover" />
                           ) : (
                             <span className="text-white/20 font-bold" style={{ fontFamily: 'var(--font-display)' }}>{i + 1}</span>
                           )}

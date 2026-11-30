@@ -36,7 +36,8 @@
     "sundayHours": "7:00 AM – 2:00 PM",
     "copyright": "© 2024 Kanisa. Haki zote zimehifadhiwa.",
     "adminPanel": "Paneli ya Usimamizi",
-    "privacyPolicy": "Sera ya Faragha"
+    "privacyPolicy": "Sera ya Faragha",
+    "blurb": "Kanisa la Moravian Tanzania, Jimbo la Kusini Magharibi – Makao Makuu Mbeya. Tukiwafikia watu wote kwa Injili ya Kristo tangu 1891."
   },
   "common": {
     "loading": "Inapakia...",
@@ -74,6 +75,12 @@
     "download": "Pakua",
     "play": "Cheza",
     "pause": "Simamisha",
-    "volume": "Sauti"
+    "volume": "Sauti",
+    "toggleMenu": "Fungua au funga menyu"
+  },
+  "whatsapp": {
+    "title": "Kanisa Support",
+    "welcome": "Karibu! Tutakusaidia haraka iwezekanavyo.",
+    "start": "Anza Mazungumzo"
   }
 }

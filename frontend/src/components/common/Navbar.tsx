@@ -162,7 +162,7 @@ export default function Navbar() {
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             className="xl:hidden btn-ghost p-2"
-            aria-label="Toggle menu"
+            aria-label={t('common:common.toggleMenu')}
           >
             <AnimatePresence mode="wait">
               {mobileOpen ? (

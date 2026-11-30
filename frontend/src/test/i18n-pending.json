@@ -1,17 +1,1 @@
-[
-  "components/common/Footer.tsx",
-  "components/common/Navbar.tsx",
-  "components/common/WhatsAppFAB.tsx",
-  "components/home/HeroView.tsx",
-  "components/layout/ProtectedRoute.tsx",
-  "components/ui/AnimatedNumber.tsx",
-  "pages/public/Habari.tsx",
-  "pages/public/Historia.tsx",
-  "pages/public/Home.tsx",
-  "pages/public/Idara.tsx",
-  "pages/public/Mawasiliano.tsx",
-  "pages/public/Media.tsx",
-  "pages/public/Programu.tsx",
-  "pages/public/Shirika.tsx",
-  "pages/public/Utawala.tsx"
-]
+[]

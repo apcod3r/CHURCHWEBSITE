@@ -26,7 +26,7 @@ export default function Utawala() {
         <div className="absolute inset-0 bg-hero-gradient" />
         <div className="section-container relative z-10 text-center">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <div className="tag mb-5 mx-auto w-fit">Utawala</div>
+            <div className="tag mb-5 mx-auto w-fit">{t('common:nav.leadership')}</div>
             <h1 className="section-title text-white mb-4" style={{ fontFamily: 'var(--font-display)' }}>
               {t('pages:leadership.pageTitle')}
             </h1>
@@ -52,7 +52,7 @@ export default function Utawala() {
       {isError && (
         <section className="py-20 bg-section-gradient">
           <div className="section-container text-center">
-            <p style={{ color: 'var(--color-muted)' }}>Hitilafu ya kupakia viongozi. Jaribu tena.</p>
+            <p style={{ color: 'var(--color-muted)' }}>{t('pages:leadership.labels.loadError')}</p>
           </div>
         </section>
       )}
@@ -105,13 +105,13 @@ export default function Utawala() {
                   {!!seniorLeader.email && (
                     <a href={`mailto:${seniorLeader.email as string}`} className="btn-outline flex items-center gap-2 text-sm">
                       <Mail size={16} />
-                      <span>Barua Pepe</span>
+                      <span>{t('pages:leadership.labels.email')}</span>
                     </a>
                   )}
                   {!!seniorLeader.phone && (
                     <a href={`tel:${seniorLeader.phone as string}`} className="btn-ghost flex items-center gap-2 text-sm">
                       <Phone size={16} />
-                      <span>Simu</span>
+                      <span>{t('pages:leadership.labels.phone')}</span>
                     </a>
                   )}
                 </div>
@@ -126,7 +126,7 @@ export default function Utawala() {
         <section style={{ backgroundColor: 'var(--color-primary-900)' }} className="py-20">
           <div className="section-container">
             <div className="text-center mb-12">
-              <div className="tag mb-4 mx-auto w-fit">Timu</div>
+              <div className="tag mb-4 mx-auto w-fit">{t('pages:leadership.labels.team')}</div>
               <h2 className="section-title text-white">{t('pages:leadership.profiles')}</h2>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -143,7 +143,7 @@ export default function Utawala() {
                     <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-white font-bold text-xl shrink-0 overflow-hidden"
                       style={{ background: 'linear-gradient(135deg, var(--color-accent-800), var(--color-accent-600))' }}>
                       {leader.image
-                        ? <img src={leader.image as string} alt="" className="w-full h-full object-cover" />
+                        ? <img loading="lazy" src={leader.image as string} alt="" className="w-full h-full object-cover" />
                         : (leader.name as string)?.charAt(0)}
                     </div>
                     <div>
@@ -177,7 +177,7 @@ export default function Utawala() {
       <section className="py-20 bg-section-gradient">
         <div className="section-container max-w-3xl">
           <div className="text-center mb-12">
-            <div className="tag mb-4 mx-auto w-fit">Nyaraka</div>
+            <div className="tag mb-4 mx-auto w-fit">{t('pages:leadership.labels.documents')}</div>
             <h2 className="section-title text-white">{t('pages:leadership.governance')}</h2>
           </div>
           <div className="space-y-4">

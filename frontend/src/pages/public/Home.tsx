@@ -114,7 +114,7 @@ export default function Home() {
               viewport={{ once: true }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="tag mb-5">Historia</div>
+              <div className="tag mb-5">{t('common:nav.history')}</div>
               <h2 className="section-title text-white mb-6">
                 {t('pages:home.churchIntro')}
               </h2>
@@ -123,7 +123,7 @@ export default function Home() {
                 <div className="glass rounded-xl p-5">
                   <h3 className="font-semibold text-white mb-2 flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--color-accent-500)' }} />
-                    Dhamira
+                    {t('pages:home.labels.mission')}
                   </h3>
                   <p className="text-sm leading-relaxed" style={{ color: 'var(--color-muted)' }}>
                     {t('pages:home.missionText')}
@@ -132,7 +132,7 @@ export default function Home() {
                 <div className="glass rounded-xl p-5">
                   <h3 className="font-semibold text-white mb-2 flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--color-crimson-500)' }} />
-                    Maono
+                    {t('pages:home.labels.vision')}
                   </h3>
                   <p className="text-sm leading-relaxed" style={{ color: 'var(--color-muted)' }}>
                     {t('pages:home.visionText')}
@@ -141,7 +141,7 @@ export default function Home() {
               </div>
               <div className="mt-8 flex gap-4">
                 <Link to="/historia" className="btn-primary">
-                  <span>Historia Kamili</span>
+                  <span>{t('pages:home.labels.fullHistory')}</span>
                   <ArrowRight size={16} />
                 </Link>
               </div>
@@ -204,7 +204,7 @@ export default function Home() {
                 >
                   <div className="relative h-44 overflow-hidden rounded-xl mb-4 bg-card-gradient flex items-center justify-center">
                     {prog.image ? (
-                      <img src={prog.image as string} alt="" className="w-full h-full object-cover" />
+                      <img loading="lazy" src={prog.image as string} alt="" className="w-full h-full object-cover" />
                     ) : (
                       <span className="text-xl font-bold text-white/20" style={{ fontFamily: 'var(--font-display)' }}>
                         {l(prog, 'title', lang)}
@@ -317,7 +317,7 @@ export default function Home() {
           transition={{ duration: 0.7 }}
           className="section-container relative z-10 text-center"
         >
-          <div className="tag mb-6 mx-auto w-fit">Jiunge Nasi</div>
+          <div className="tag mb-6 mx-auto w-fit">{t('common:cta.joinUs')}</div>
           <h2 className="section-title text-white mb-4">
             {t('pages:home.joinCommunity')}
           </h2>
@@ -361,6 +361,7 @@ function SectionHeader({ tag, title, subtitle, centered = false }: {
 }
 
 function NewsCard({ item, lang, index }: { item: Record<string, unknown>; lang: string; index: number }) {
+  const { t } = useTranslation('common')
   return (
     <motion.article
       variants={fadeUpVariant}
@@ -373,7 +374,7 @@ function NewsCard({ item, lang, index }: { item: Record<string, unknown>; lang: 
       <Link to={`/habari/${item.id as number}`}>
         <div className="relative h-44 overflow-hidden bg-card-gradient flex items-center justify-center">
           {item.image ? (
-            <img src={item.image as string} alt="" className="w-full h-full object-cover" />
+            <img loading="lazy" src={item.image as string} alt="" className="w-full h-full object-cover" />
           ) : (
             <span className="text-white/20 font-bold text-xl" style={{ fontFamily: 'var(--font-display)' }}>
               {item.category as string}
@@ -386,7 +387,7 @@ function NewsCard({ item, lang, index }: { item: Record<string, unknown>; lang: 
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
             <span className="flex items-center gap-2 text-white text-sm font-medium">
-              <Play size={14} /> Soma Zaidi
+              <Play size={14} /> {t('common:cta.readMore')}
             </span>
           </div>
         </div>
@@ -409,7 +410,7 @@ function NewsCard({ item, lang, index }: { item: Record<string, unknown>; lang: 
           </p>
           <div className="mt-4 flex items-center gap-2 text-xs font-medium"
             style={{ color: 'var(--color-accent-400)' }}>
-            Soma Zaidi <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
+            {t('common:cta.readMore')} <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
           </div>
         </div>
       </Link>

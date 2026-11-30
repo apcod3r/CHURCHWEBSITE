@@ -31,7 +31,7 @@ export default function Shirika() {
         <div className="absolute inset-0 bg-hero-gradient" />
         <div className="section-container relative z-10 text-center">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <div className="tag mb-5 mx-auto w-fit">Shirika</div>
+            <div className="tag mb-5 mx-auto w-fit">{t('pages:branches.labels.tag')}</div>
             <h1 className="section-title text-white mb-4" style={{ fontFamily: 'var(--font-display)' }}>
               {t('pages:branches.pageTitle')}
             </h1>
@@ -63,7 +63,7 @@ export default function Shirika() {
       <section className="py-20 bg-section-gradient">
         <div className="section-container">
           <div className="text-center mb-12">
-            <div className="tag mb-4 mx-auto w-fit">Matawi</div>
+            <div className="tag mb-4 mx-auto w-fit">{t('pages:branches.labels.branches')}</div>
             <h2 className="section-title text-white">{t('pages:branches.allBranches')}</h2>
             {total > 0 && (
               <p className="mt-2 text-sm" style={{ color: 'var(--color-muted)' }}>
@@ -82,13 +82,13 @@ export default function Shirika() {
 
           {isError && (
             <div className="text-center py-20">
-              <p style={{ color: 'var(--color-muted)' }}>Hitilafu ya kupakia matawi. Jaribu tena.</p>
+              <p style={{ color: 'var(--color-muted)' }}>{t('pages:branches.labels.loadError')}</p>
             </div>
           )}
 
           {!isLoading && !isError && branches.length === 0 && (
             <div className="text-center py-20">
-              <p style={{ color: 'var(--color-muted)' }}>Hakuna matawi yaliyoongezwa bado.</p>
+              <p style={{ color: 'var(--color-muted)' }}>{t('pages:branches.labels.empty')}</p>
             </div>
           )}
 
@@ -111,7 +111,7 @@ export default function Shirika() {
                       </span>
                       {i === 0 && page === 1 && (
                         <div className="absolute top-4 left-4">
-                          <span className="badge-live">Kanisa Kuu</span>
+                          <span className="badge-live">{t('pages:branches.labels.main')}</span>
                         </div>
                       )}
                       <div className="absolute bottom-4 left-4 right-4 glass rounded-xl p-3 flex items-center gap-3">
@@ -140,7 +140,7 @@ export default function Shirika() {
                             className="btn-primary text-sm flex items-center gap-2"
                           >
                             <MapPin size={14} />
-                            <span>Pata Ramani</span>
+                            <span>{t('pages:branches.labels.map')}</span>
                           </a>
                         )}
                         {!!branch.phone && (
@@ -149,7 +149,7 @@ export default function Shirika() {
                             className="btn-outline text-sm flex items-center gap-2"
                           >
                             <Phone size={14} />
-                            <span>Piga Simu</span>
+                            <span>{t('pages:branches.labels.call')}</span>
                           </a>
                         )}
                       </div>
@@ -173,13 +173,13 @@ export default function Shirika() {
       {/* CTA */}
       <section style={{ backgroundColor: 'var(--color-primary-900)' }} className="py-20">
         <div className="section-container text-center max-w-2xl">
-          <div className="tag mb-6 mx-auto w-fit">Ungana</div>
+          <div className="tag mb-6 mx-auto w-fit">{t('pages:branches.labels.connect')}</div>
           <h2 className="section-title text-white mb-4">{t('pages:branches.findBranch')}</h2>
           <p className="section-subtitle mx-auto text-center mb-8">
-            Tuna matawi karibu nawe. Wasiliana nasi upate tawi linalokufaa zaidi.
+            {t('pages:branches.labels.near')}
           </p>
           <a href="/mawasiliano" className="btn-primary mx-auto inline-flex items-center gap-2">
-            <span>Wasiliana Nasi</span>
+            <span>{t('common:cta.contactUs')}</span>
             <ArrowRight size={16} />
           </a>
         </div>

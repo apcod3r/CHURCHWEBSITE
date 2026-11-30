@@ -78,7 +78,7 @@ export default function Mawasiliano() {
         <div className="absolute inset-0 bg-hero-gradient" />
         <div className="section-container relative z-10 text-center">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <div className="tag mb-5 mx-auto w-fit">Mawasiliano</div>
+            <div className="tag mb-5 mx-auto w-fit">{t('common:nav.contact')}</div>
             <h1 className="section-title text-white mb-4" style={{ fontFamily: 'var(--font-display)' }}>
               {t('pages:contact.pageTitle')}
             </h1>
@@ -102,7 +102,7 @@ export default function Mawasiliano() {
             >
               {CONTACT_INFO.some((c) => c.value) && (
               <h2 className="section-title text-white mb-8" style={{ fontFamily: 'var(--font-display)' }}>
-                Pata Habari Zetu
+                {t('pages:contact.labels.follow')}
               </h2>
               )}
               <div className="space-y-4">
@@ -163,14 +163,14 @@ export default function Mawasiliano() {
                     <CheckCircle size={40} className="text-white" />
                   </div>
                   <h3 className="text-white text-2xl font-bold mb-3" style={{ fontFamily: 'var(--font-display)' }}>
-                    Asante!
+                    {t('pages:contact.labels.thanks')}
                   </h3>
                   <p style={{ color: 'var(--color-muted)' }}>{t('pages:contact.messageSent')}</p>
                   <button
                     onClick={() => { setSent(false); setForm({ name: '', email: '', phone: '', subject: '', message: '' }) }}
                     className="btn-outline mt-8"
                   >
-                    Tuma Ujumbe Mwingine
+                    {t('pages:contact.labels.sendAnother')}
                   </button>
                 </motion.div>
               ) : (
@@ -228,7 +228,7 @@ export default function Mawasiliano() {
                         }}
                         onFocus={e => (e.target.style.borderColor = 'var(--color-accent-600)')}
                         onBlur={e => (e.target.style.borderColor = 'rgba(255,255,255,0.08)')}
-                        placeholder="Andika ujumbe wako hapa..."
+                        placeholder={t('pages:contact.labels.messagePlaceholder')}
                       />
                     </div>
                     <button
@@ -239,7 +239,7 @@ export default function Mawasiliano() {
                       {sendMessage.isPending ? (
                         <>
                           <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                          <span>Inatuma...</span>
+                          <span>{t('pages:contact.labels.sending')}</span>
                         </>
                       ) : (
                         <>

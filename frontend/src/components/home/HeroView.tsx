@@ -73,7 +73,7 @@ export default function HeroView({ hero, lang, preview }: {
           <motion.div className="absolute inset-0" style={{ y: preview ? 0 : heroY, scale: 1.08 }}>
             <img
               src={bgImages[0]?.url ?? 'https://www.emct.or.tz/img/JENGO.jpg'}
-              alt="Kanisa la Moravian Tanzania"
+              alt={t('pages:home.heroAlt')}
               className="w-full h-full object-cover"
               style={{ objectPosition: objectPosition(bgImages[0]) }}
               loading="eager"

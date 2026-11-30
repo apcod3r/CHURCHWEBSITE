@@ -69,7 +69,7 @@ export default function Footer() {
               </div>
             </Link>
             <p className="text-sm leading-relaxed mb-6" style={{ color: 'var(--color-muted)' }}>
-              Kanisa la Moravian Tanzania, Jimbo la Kusini Magharibi – Makao Makuu Mbeya. Tukiwafikia watu wote kwa Injili ya Kristo tangu 1891.
+              {t('common:footer.blurb')}
             </p>
 
             {/* Social Links */}

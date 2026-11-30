@@ -1,7 +1,12 @@
 import pending from './i18n-pending.json'
 
 /** Brand names that are the same in both languages. */
-export const ALLOWLIST = ['WhatsApp', 'Facebook', 'YouTube', 'Instagram', 'FM']
+export const ALLOWLIST = ['WhatsApp', 'Facebook', 'YouTube', 'Instagram', 'FM',
+  // The church's name in the logo is the same in both languages.
+  'MORAVIAN', 'Kusini Magharibi', 'Mbeya']
+
+/** Program code the text pattern can catch between a ">" and a "<" (generics, arrows, comparisons). */
+const CODE = /^\s*(const|let|type|import|export)\b|[=;{}]|\?\?|&&|\[\]|\breturn\b|\w\.\w|\w\(|\)\s*$/m
 
 const JSX_TEXT = />\s*[^<>{}\s][^<>{}]*[A-Za-z]{2,}[^<>{}]*</g
 const ATTR_TEXT = /(placeholder|title|alt|aria-label|label)="[^"]*[A-Za-z]{2,}[^"]*"/g
@@ -26,6 +31,7 @@ function isAllowed(text: string): boolean {
 function findings(src: string): string[] {
   const jsx = [...src.matchAll(JSX_TEXT)]
     .map((m) => m[0])
+    .filter((hit) => !CODE.test(hit.slice(1, -1).trim()))
     .filter((hit) => !isAllowed(hit.slice(1, -1).trim()))
   // Judge an attribute by its value only, so aria-label="WhatsApp" is allowed.
   const attrs = [...src.matchAll(ATTR_TEXT)]
