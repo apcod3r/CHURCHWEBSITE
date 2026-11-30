@@ -71,9 +71,17 @@ def update_album(album_id: int, payload: GalleryAlbumUpdate, db: Session = Depen
     if not obj:
         raise HTTPException(status_code=404, detail="Album not found.")
     bilingual.check(bilingual.merged(obj, payload.model_dump(exclude_none=True)), "published", ['title'], ['description'])
-    updated = crud_album.update(db, db_obj=obj, obj_in=payload.model_dump(exclude_none=True))
+    data = payload.model_dump(exclude_none=True, exclude={"photos"})
+    if data:
+        crud_album.update(db, db_obj=obj, obj_in=data)
+    if payload.photos is not None:
+        db.query(GalleryPhoto).filter(GalleryPhoto.album_id == album_id).delete()
+        for photo in payload.photos:
+            db.add(GalleryPhoto(album_id=album_id, **photo.model_dump()))
+        db.commit()
+    db.refresh(obj)
     cache_delete_prefix(_PREFIX)
-    return updated
+    return GalleryAlbumResponse.model_validate(obj)
 
 
 @router.delete("/{album_id}", dependencies=[Depends(get_current_editor)])

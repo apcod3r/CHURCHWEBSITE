@@ -36,6 +36,8 @@ class GalleryAlbumUpdate(BaseModel):
     cover_image: Optional[str] = None
     date: Optional[date] = None
     published: Optional[bool] = None
+    # When sent, the album's photos are replaced by this list (add, remove, reorder).
+    photos: Optional[List[PhotoSchema]] = None
 
 
 class GalleryAlbumResponse(TimestampSchema, GalleryAlbumBase):
