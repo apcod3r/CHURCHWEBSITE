@@ -801,3 +801,22 @@ body {
 .a-look-light { background: #f4f6fb; color: #0a1f44; }
 .a-settings-save { position: sticky; bottom: 0; display: flex; justify-content: flex-end; align-items: center; gap: 14px;
   padding: 14px 0; background: var(--c-bg); flex-wrap: wrap; }
+.a-focus { position: relative; border-radius: 10px; overflow: hidden; cursor: crosshair; background: var(--c-panel2); aspect-ratio: 16 / 9; }
+.a-focus img { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; }
+.a-focus:focus-visible { outline: 3px solid var(--c-accent); outline-offset: 2px; }
+.a-focus-ring { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%;
+  border: 3px solid #ffffff; box-shadow: 0 0 0 3px var(--c-accent); pointer-events: none; }
+.a-front { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 20px; align-items: start; }
+@media (max-width: 1180px) { .a-front { grid-template-columns: minmax(0, 1fr); } }
+.a-front-main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.a-front-side { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 12px; }
+.a-preview { margin: 0; }
+.a-preview-frame { overflow: hidden; border-radius: 12px; isolation: isolate; box-shadow: 0 1px 3px rgba(10, 31, 68, 0.15); background: #0a1628; }
+.a-front-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin: 10px 0; }
+.a-front-photo { display: flex; flex-direction: column; gap: 8px; }
+.a-front-photo .a-row-actions { justify-content: space-between; align-items: center; }
+.a-segmented { display: inline-flex; border: 1px solid var(--c-line); border-radius: 10px; overflow: hidden; margin-bottom: 14px; }
+.a-segmented button { padding: 10px 18px; min-height: 44px; background: var(--c-panel); color: var(--c-ink); border: 0; font: 600 15px/1 var(--font-ui); cursor: pointer; }
+.a-segmented button + button { border-left: 1px solid var(--c-line); }
+.a-segmented button.on { background: var(--c-accent); color: #ffffff; }
+.a-range { width: 100%; accent-color: var(--c-accent); min-height: 32px; }

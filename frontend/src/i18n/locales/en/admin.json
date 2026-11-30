@@ -634,5 +634,58 @@
       "events": "Event",
       "sermons": "Sermon"
     }
+  },
+  "front": {
+    "title": "Front Page",
+    "help": "The photos and words at the very top of the website.",
+    "tabFront": "Front page",
+    "tabVerses": "Bible verses",
+    "photos": "Photos",
+    "photosHelp": "Click the important part of each photo (for example, people's faces). That part will not be cut off on phones.",
+    "addPhotos": "Add photos",
+    "uploading": "Uploading…",
+    "removePhoto": "Remove this photo",
+    "photoN": "Photo {{n}}",
+    "noPhotos": "No photos yet. The usual photo of the church building will be shown.",
+    "interval": "Change photo every (seconds)",
+    "useVideo": "Use a video instead of photos",
+    "video": "Video link (MP4)",
+    "words": "Welcome words",
+    "wordsHelp": "The second line of the church name is shown in a different colour.",
+    "fields": {
+      "church_name": "Church name",
+      "tagline": "Short words at the top",
+      "subtitle": "Short description",
+      "btn1_label": "First button",
+      "btn2_label": "Second button",
+      "btn1_href": "First button opens",
+      "btn2_href": "Second button opens"
+    },
+    "layout": "Where the words go, and darkness",
+    "left": "Left",
+    "center": "Centre",
+    "right": "Right",
+    "darkness": "Darkness over the photo",
+    "previewTitle": "This is how it will look",
+    "computer": "Computer",
+    "phone": "Phone",
+    "restore": "Restore previous",
+    "publish": "Publish changes",
+    "published": "The changes are now on the website.",
+    "loadError": "Could not load. Please try again.",
+    "versesHelp": "One verse is shown at the top of the front page each day, in turn.",
+    "addVerse": "Add Verse",
+    "newVerse": "New verse",
+    "editVerse": "Change verse",
+    "verseFields": {
+      "verse": "Verse",
+      "reference": "Book, chapter and verse",
+      "reflection": "Short reflection"
+    },
+    "save": "Save",
+    "noVerses": "No verses yet.",
+    "confirmVerse": "Remove this verse?",
+    "confirmVerseBody": "It will no longer appear on the front page.",
+    "confirmYes": "Yes, remove"
   }
 }

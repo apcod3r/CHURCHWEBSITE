@@ -634,5 +634,58 @@
       "events": "Tukio",
       "sermons": "Mahubiri"
     }
+  },
+  "front": {
+    "title": "Ukurasa wa Mbele",
+    "help": "Picha na maneno yanayoonekana juu kabisa ya tovuti.",
+    "tabFront": "Ukurasa wa mbele",
+    "tabVerses": "Mistari ya Biblia",
+    "photos": "Picha",
+    "photosHelp": "Bofya sehemu muhimu ya kila picha (k.m. nyuso za watu). Sehemu hiyo haitakatwa kwenye simu.",
+    "addPhotos": "Ongeza picha",
+    "uploading": "Inapakia…",
+    "removePhoto": "Ondoa picha hii",
+    "photoN": "Picha {{n}}",
+    "noPhotos": "Hakuna picha bado. Picha ya kawaida ya jengo la kanisa itaonyeshwa.",
+    "interval": "Badilisha picha kila sekunde",
+    "useVideo": "Tumia video badala ya picha",
+    "video": "Kiungo cha video (MP4)",
+    "words": "Maneno ya kukaribisha",
+    "wordsHelp": "Mstari wa pili wa jina la kanisa unaonekana kwa rangi tofauti.",
+    "fields": {
+      "church_name": "Jina la kanisa",
+      "tagline": "Maneno mafupi ya juu",
+      "subtitle": "Maelezo mafupi",
+      "btn1_label": "Kitufe cha kwanza",
+      "btn2_label": "Kitufe cha pili",
+      "btn1_href": "Kitufe cha kwanza kinafungua",
+      "btn2_href": "Kitufe cha pili kinafungua"
+    },
+    "layout": "Mahali pa maneno na giza",
+    "left": "Kushoto",
+    "center": "Katikati",
+    "right": "Kulia",
+    "darkness": "Giza juu ya picha",
+    "previewTitle": "Hivi ndivyo itakavyoonekana",
+    "computer": "Kompyuta",
+    "phone": "Simu",
+    "restore": "Rudisha ya awali",
+    "publish": "Chapisha mabadiliko",
+    "published": "Mabadiliko yamechapishwa kwenye tovuti.",
+    "loadError": "Imeshindwa kupakia. Jaribu tena.",
+    "versesHelp": "Mstari mmoja unaonyeshwa juu ya ukurasa wa mbele kila siku, kwa zamu.",
+    "addVerse": "Ongeza Mstari",
+    "newVerse": "Mstari mpya",
+    "editVerse": "Badilisha mstari",
+    "verseFields": {
+      "verse": "Mstari",
+      "reference": "Kitabu, sura na mstari",
+      "reflection": "Tafakari fupi"
+    },
+    "save": "Hifadhi",
+    "noVerses": "Hakuna mistari bado.",
+    "confirmVerse": "Ondoa mstari huu?",
+    "confirmVerseBody": "Hautaonekana tena kwenye ukurasa wa mbele.",
+    "confirmYes": "Ndiyo, ondoa"
   }
 }
