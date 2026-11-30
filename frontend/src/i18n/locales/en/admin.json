@@ -234,9 +234,22 @@
     "add": "Add News",
     "fields": {
       "title": "Title",
-      "excerpt": "Summary",
-      "content": "The story"
-    }
+      "excerpt": "Short summary shown on the news list",
+      "content": "The story",
+      "image": "Photo",
+      "category": "Kind of news",
+      "author": "Written by",
+      "date": "Date",
+      "featured": "Show at the top of the home page",
+      "details": "Other details"
+    },
+    "newTitle": "Add news",
+    "editTitle": "Change news",
+    "formHelp": "Write in the language you are comfortable with. We fill in the other language for you to check.",
+    "confirmTitle": "Remove this news?",
+    "confirmBody": "It will leave the website. You will have 10 seconds to undo.",
+    "confirmYes": "Yes, remove",
+    "saved": "News saved."
   },
   "ui": {
     "tabs": {
@@ -335,5 +348,15 @@
     "submitting": "Signing in...",
     "wrong": "The email or password is not correct. Please try again.",
     "back": "Back to the website"
+  },
+  "categories": {
+    "news": {
+      "matukio": "Events",
+      "matangazo": "Announcements",
+      "miradi": "Projects",
+      "vijana": "Youth",
+      "jamii": "Community",
+      "teknolojia": "Technology"
+    }
   }
 }

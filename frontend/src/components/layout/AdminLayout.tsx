@@ -10,6 +10,7 @@ import { useAuth } from '../../contexts/AuthContext'
 import { useUnreadCounts } from '../../hooks/useAdmin'
 import LanguageSwitch from '../admin/LanguageSwitch'
 import ProfileMenu from '../admin/ProfileMenu'
+import { UndoProvider } from '../../lib/undo'
 
 type Item = { to: string; key: string; icon: LucideIcon; count?: 'messages' | 'prayers'; adminOnly?: boolean; end?: boolean }
 
@@ -91,7 +92,7 @@ export default function AdminLayout() {
             <ProfileMenu />
           </div>
         </header>
-        <main className="a-content"><Outlet /></main>
+        <main className="a-content"><UndoProvider><Outlet /></UndoProvider></main>
       </div>
     </div>
   )

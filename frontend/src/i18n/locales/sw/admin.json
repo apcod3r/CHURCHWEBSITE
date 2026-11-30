@@ -234,9 +234,22 @@
     "add": "Ongeza Habari Mpya",
     "fields": {
       "title": "Kichwa",
-      "excerpt": "Muhtasari",
-      "content": "Habari kamili"
-    }
+      "excerpt": "Muhtasari mfupi unaoonekana kwenye orodha ya habari",
+      "content": "Habari kamili",
+      "image": "Picha",
+      "category": "Aina ya habari",
+      "author": "Mwandishi",
+      "date": "Tarehe",
+      "featured": "Onyesha juu kwenye ukurasa wa kwanza",
+      "details": "Maelezo mengine"
+    },
+    "newTitle": "Ongeza habari",
+    "editTitle": "Badilisha habari",
+    "formHelp": "Andika kwa lugha unayoiweza. Tutajaza lugha nyingine ili uikague.",
+    "confirmTitle": "Ondoa habari hii?",
+    "confirmBody": "Itaondoka kwenye tovuti. Utakuwa na sekunde 10 za kurudisha.",
+    "confirmYes": "Ndiyo, ondoa",
+    "saved": "Habari imehifadhiwa."
   },
   "ui": {
     "tabs": {
@@ -335,5 +348,15 @@
     "submitting": "Inaingia...",
     "wrong": "Barua pepe au nenosiri si sahihi. Jaribu tena.",
     "back": "Rudi kwenye tovuti"
+  },
+  "categories": {
+    "news": {
+      "matukio": "Matukio",
+      "matangazo": "Matangazo",
+      "miradi": "Miradi",
+      "vijana": "Vijana",
+      "jamii": "Jamii",
+      "teknolojia": "Teknolojia"
+    }
   }
 }

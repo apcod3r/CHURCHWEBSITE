@@ -13,7 +13,6 @@
   "pages/admin/sections/HeroAdmin.tsx",
   "pages/admin/sections/LeadersAdmin.tsx",
   "pages/admin/sections/MediaAdmin.tsx",
-  "pages/admin/sections/NewsAdmin.tsx",
   "pages/admin/sections/ProgramsAdmin.tsx",
   "pages/admin/sections/UsersAdmin.tsx",
   "pages/public/Habari.tsx",

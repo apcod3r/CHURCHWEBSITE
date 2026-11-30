@@ -22,6 +22,7 @@ import Mawasiliano from './pages/public/Mawasiliano'
 import AdminLogin from './pages/admin/Login'
 import Dashboard from './pages/admin/Dashboard'
 import NewsAdmin from './pages/admin/sections/NewsAdmin'
+import NewsForm from './pages/admin/sections/NewsForm'
 import EventsAdmin from './pages/admin/sections/EventsAdmin'
 import LeadersAdmin from './pages/admin/sections/LeadersAdmin'
 import ProgramsAdmin from './pages/admin/sections/ProgramsAdmin'
@@ -100,9 +101,9 @@ export default function App() {
         <Route path="/admin" element={<ProtectedRoute />}>
           <Route element={<AdminLayout />}>
             <Route index element={<Legacy><Dashboard /></Legacy>} />
-            <Route path="news" element={<Legacy><NewsAdmin /></Legacy>} />
-            <Route path="news/new" element={<Legacy><NewsAdmin /></Legacy>} />
-            <Route path="news/:id" element={<Legacy><NewsAdmin /></Legacy>} />
+            <Route path="news" element={<NewsAdmin />} />
+            <Route path="news/new" element={<NewsForm />} />
+            <Route path="news/:id" element={<NewsForm />} />
             <Route path="events" element={<Legacy><EventsAdmin /></Legacy>} />
             <Route path="programs" element={<Legacy><ProgramsAdmin /></Legacy>} />
             <Route path="sermons" element={<Legacy><MediaAdmin /></Legacy>} />

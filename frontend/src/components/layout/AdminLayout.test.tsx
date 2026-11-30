@@ -6,6 +6,10 @@ import { renderWithProviders } from '../../test/renderWithProviders'
 import { contactService } from '../../services/content.service'
 import { authService } from '../../services/auth.service'
 import AdminLayout from './AdminLayout'
+import { render } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { useUndoableRemove } from '../../lib/undoContext'
 
 let role = 'editor'
 vi.mock('../../contexts/AuthContext', () => ({
@@ -80,4 +84,22 @@ test('shows the greeting, role and language switch', async () => {
   renderLayout()
   expect(await screen.findByText('Karibu, Neema K.')).toBeInTheDocument()
   expect(screen.getByRole('button', { name: 'English' })).toBeInTheDocument()
+})
+
+
+function NeedsUndo() {
+  useUndoableRemove()
+  return <p>Inaweza kuondoa</p>
+}
+
+test('pages inside the admin can use Undo (the frame provides it)', async () => {
+  // Rendered without the test helper, which would supply Undo itself.
+  render(
+    <QueryClientProvider client={new QueryClient()}>
+      <MemoryRouter initialEntries={['/admin']}>
+        <Routes><Route path="/admin" element={<AdminLayout />}><Route index element={<NeedsUndo />} /></Route></Routes>
+      </MemoryRouter>
+    </QueryClientProvider>,
+  )
+  expect(await screen.findByText('Inaweza kuondoa')).toBeInTheDocument()
 })

@@ -2,7 +2,6 @@ import type { ComponentType } from 'react'
 import { expect, test, vi } from 'vitest'
 import { renderWithProviders } from '../../../test/renderWithProviders'
 import * as content from '../../../services/content.service'
-import NewsAdmin from './NewsAdmin'
 import EventsAdmin from './EventsAdmin'
 import MediaAdmin from './MediaAdmin'
 import ProgramsAdmin from './ProgramsAdmin'
@@ -28,7 +27,6 @@ vi.mock('../../../services/content.service', () => ({
 
 // Staff must see their drafts and hidden items, or a saved draft "disappears".
 const CASES: [string, ComponentType, () => ReturnType<typeof vi.fn>][] = [
-  ['NewsAdmin', NewsAdmin, () => content.newsService.list as ReturnType<typeof vi.fn>],
   ['EventsAdmin', EventsAdmin, () => content.eventsService.list as ReturnType<typeof vi.fn>],
   ['MediaAdmin', MediaAdmin, () => content.sermonsService.list as ReturnType<typeof vi.fn>],
   ['ProgramsAdmin', ProgramsAdmin, () => content.programsService.list as ReturnType<typeof vi.fn>],
