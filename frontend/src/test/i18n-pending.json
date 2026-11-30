@@ -6,7 +6,6 @@
   "components/common/WhatsAppFAB.tsx",
   "components/layout/ProtectedRoute.tsx",
   "components/ui/AnimatedNumber.tsx",
-  "pages/admin/Dashboard.tsx",
   "pages/admin/sections/HeroAdmin.tsx",
   "pages/public/Habari.tsx",
   "pages/public/Historia.tsx",

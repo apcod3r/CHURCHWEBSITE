@@ -591,5 +591,32 @@
     "tooShort": "Nenosiri liwe na herufi 8 au zaidi.",
     "needAll": "Jaza jina, barua pepe na nenosiri.",
     "you": "(wewe)"
+  },
+  "home": {
+    "title": "Mwanzo",
+    "help": "Unataka kufanya nini leo?",
+    "tiles": {
+      "news": "Andika habari",
+      "event": "Ongeza tukio",
+      "front": "Badilisha ukurasa wa mbele",
+      "live": "Tuko hewani"
+    },
+    "tileHelp": {
+      "news": "Habari mpya kwa tovuti",
+      "event": "Ibada, mkutano au programu",
+      "front": "Picha na maneno ya juu",
+      "live": "Washa alama ya Live"
+    },
+    "inbox": "Mawasiliano",
+    "messages": "Ujumbe mpya {{n}}",
+    "prayers": "Maombi yanayosubiri {{n}}",
+    "drafts": "Rasimu zinazosubiri",
+    "noDrafts": "Hakuna rasimu zinazosubiri.",
+    "open": "Fungua",
+    "kinds": {
+      "news": "Habari",
+      "events": "Tukio",
+      "sermons": "Mahubiri"
+    }
   }
 }

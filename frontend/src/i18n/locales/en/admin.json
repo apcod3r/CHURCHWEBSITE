@@ -591,5 +591,32 @@
     "tooShort": "The password needs 8 characters or more.",
     "needAll": "Fill in the name, email and password.",
     "you": "(you)"
+  },
+  "home": {
+    "title": "Home",
+    "help": "What would you like to do today?",
+    "tiles": {
+      "news": "Write news",
+      "event": "Add event",
+      "front": "Change front page",
+      "live": "Go live"
+    },
+    "tileHelp": {
+      "news": "A new story for the website",
+      "event": "A service, meeting or programme",
+      "front": "The photo and words at the top",
+      "live": "Turn on the Live badge"
+    },
+    "inbox": "Messages",
+    "messages": "{{n}} new messages",
+    "prayers": "{{n}} prayer requests waiting",
+    "drafts": "Drafts waiting",
+    "noDrafts": "No drafts waiting.",
+    "open": "Open",
+    "kinds": {
+      "news": "News",
+      "events": "Event",
+      "sermons": "Sermon"
+    }
   }
 }

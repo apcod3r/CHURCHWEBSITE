@@ -100,7 +100,7 @@ export default function App() {
         {/* ── Admin routes (protected) ── */}
         <Route path="/admin" element={<ProtectedRoute />}>
           <Route element={<AdminLayout />}>
-            <Route index element={<Legacy><Dashboard /></Legacy>} />
+            <Route index element={<Dashboard />} />
             <Route path="news" element={<NewsAdmin />} />
             <Route path="news/new" element={<NewsForm />} />
             <Route path="news/:id" element={<NewsForm />} />
