@@ -227,5 +227,67 @@
   },
   "undo": {
     "removed": "{{label}} removed"
+  },
+  "news": {
+    "title": "News",
+    "help": "Here you add, change and remove the news shown on the website.",
+    "add": "Add News",
+    "fields": {
+      "title": "Title",
+      "excerpt": "Summary",
+      "content": "The story"
+    }
+  },
+  "ui": {
+    "tabs": {
+      "all": "All",
+      "live": "On the website",
+      "draft": "Not published yet"
+    },
+    "status": {
+      "live": "On the website",
+      "draft": "Not published yet",
+      "hidden": "Hidden",
+      "featured": "On the front page"
+    },
+    "edit": "Edit",
+    "remove": "Remove",
+    "searchPlaceholder": "Search...",
+    "loading": "Loading...",
+    "empty": "Nothing here yet.",
+    "loadError": "The list could not be loaded. Please try again.",
+    "optional": "optional",
+    "writingIn": "I am writing in:",
+    "otherVersion": "{{lang}} version",
+    "otherHelp": "Filled in automatically. Please read it and fix anything that sounds wrong.",
+    "fill": "Fill in automatically",
+    "filling": "Filling in...",
+    "checked": "I have checked the {{lang}} version",
+    "whoCanSee": "Who can see this?",
+    "onlyStaff": "Only staff (save as a draft)",
+    "everyone": "Everyone on the website",
+    "saveDraft": "Save draft",
+    "publishNow": "Publish now",
+    "saving": "Saving...",
+    "needBoth": "To publish, fill in both languages for: {{fields}}.",
+    "needCheck": "Tick that you have checked the {{lang}} version.",
+    "rich": {
+      "bold": "Bold",
+      "italic": "Italic",
+      "heading": "Heading",
+      "list": "List",
+      "numbered": "Numbered list",
+      "link": "Link",
+      "photo": "Photo",
+      "linkPrompt": "Type the link address (starts with https://)",
+      "uploadError": "The photo could not be uploaded. Please try again."
+    },
+    "image": {
+      "choose": "Drag a photo here, or click to choose one",
+      "change": "Change photo",
+      "remove": "Remove photo",
+      "uploading": "Uploading photo...",
+      "notImage": "Choose a picture file (JPG, PNG or WEBP)."
+    }
   }
 }

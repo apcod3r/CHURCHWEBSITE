@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { api } from '../services/api'
 import { canPublish, isBlank, otherLang } from '../lib/bilingual'
@@ -33,11 +33,11 @@ export function useBilingualForm<T extends Record<string, unknown>>(
   const [translateError, setTranslateError] = useState<string | null>(null)
   const autoFilled = useRef<Record<string, string>>({})
   const valuesRef = useRef(values)
-  valuesRef.current = values
+  useEffect(() => { valuesRef.current = values }, [values])
 
   const pairFields = useMemo(() => new Set(pairs.flatMap((p) => [`${p.name}_sw`, `${p.name}_en`])), [pairs])
 
-  const set = useCallback((name: keyof T, value: unknown) => {
+  const set = useCallback((name: keyof T | string, value: unknown) => {
     setValues((v) => {
       const next = { ...v, [name]: value }
       valuesRef.current = next

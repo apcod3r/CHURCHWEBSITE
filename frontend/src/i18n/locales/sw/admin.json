@@ -227,5 +227,67 @@
   },
   "undo": {
     "removed": "{{label}} imeondolewa"
+  },
+  "news": {
+    "title": "Habari",
+    "help": "Hapa unaongeza, kubadilisha na kuondoa habari zinazoonekana kwenye tovuti.",
+    "add": "Ongeza Habari Mpya",
+    "fields": {
+      "title": "Kichwa",
+      "excerpt": "Muhtasari",
+      "content": "Habari kamili"
+    }
+  },
+  "ui": {
+    "tabs": {
+      "all": "Zote",
+      "live": "Zinaonekana kwenye tovuti",
+      "draft": "Bado hazijachapishwa"
+    },
+    "status": {
+      "live": "Inaonekana kwenye tovuti",
+      "draft": "Bado haijachapishwa",
+      "hidden": "Imefichwa",
+      "featured": "Iko ukurasa wa mbele"
+    },
+    "edit": "Badilisha",
+    "remove": "Ondoa",
+    "searchPlaceholder": "Tafuta...",
+    "loading": "Inapakia...",
+    "empty": "Bado hakuna kitu hapa.",
+    "loadError": "Imeshindwa kupakia orodha. Jaribu tena.",
+    "optional": "si lazima",
+    "writingIn": "Ninaandika kwa:",
+    "otherVersion": "Toleo la {{lang}}",
+    "otherHelp": "Limejazwa moja kwa moja. Tafadhali lisome na urekebishe chochote kisichosikika vizuri.",
+    "fill": "Jaza moja kwa moja",
+    "filling": "Inajaza...",
+    "checked": "Nimekagua toleo la {{lang}}",
+    "whoCanSee": "Nani anaweza kuona hii?",
+    "onlyStaff": "Wafanyakazi tu (hifadhi kama rasimu)",
+    "everyone": "Kila mtu kwenye tovuti",
+    "saveDraft": "Hifadhi rasimu",
+    "publishNow": "Chapisha sasa",
+    "saving": "Inahifadhi...",
+    "needBoth": "Ili kuchapisha, jaza lugha zote mbili kwa: {{fields}}.",
+    "needCheck": "Weka alama kwamba umekagua toleo la {{lang}}.",
+    "rich": {
+      "bold": "Herufi nzito",
+      "italic": "Mlalo",
+      "heading": "Kichwa kidogo",
+      "list": "Orodha",
+      "numbered": "Orodha ya namba",
+      "link": "Kiungo",
+      "photo": "Picha",
+      "linkPrompt": "Andika anwani ya kiungo (inaanza na https://)",
+      "uploadError": "Imeshindwa kupakia picha. Jaribu tena."
+    },
+    "image": {
+      "choose": "Buruta picha hapa, au bofya kuchagua moja",
+      "change": "Badilisha picha",
+      "remove": "Ondoa picha",
+      "uploading": "Inapakia picha...",
+      "notImage": "Chagua faili la picha (JPG, PNG au WEBP)."
+    }
   }
 }

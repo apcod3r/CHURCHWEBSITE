@@ -4,6 +4,9 @@
  */
 export type Lang = 'sw' | 'en'
 
+/** Language names are written in their own language, so each reader recognises theirs. */
+export const LANG_NAME: Record<Lang, string> = { sw: 'Kiswahili', en: 'English' }
+
 export function otherLang(l: Lang): Lang {
   return l === 'sw' ? 'en' : 'sw'
 }

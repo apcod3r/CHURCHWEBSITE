@@ -1,16 +1,23 @@
+import { useEffect } from 'react'
 import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Link, Route, Routes } from 'react-router-dom'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import '../i18n'
 import i18n from '../i18n'
-import { UNDO_DELAY_MS, UndoProvider, useUndoableRemove } from './undo'
+import { UndoProvider } from './undo'
+import { UNDO_DELAY_MS, useUndoableRemove } from './undoContext'
 
 beforeEach(() => { vi.useFakeTimers(); void i18n.changeLanguage('sw') })
 afterEach(() => vi.useRealTimers())
 
-let api: ReturnType<typeof useUndoableRemove>
-function Grab() { api = useUndoableRemove(); return null }
+const holder: { api?: ReturnType<typeof useUndoableRemove> } = {}
+function Grab() {
+  const ctx = useUndoableRemove()
+  useEffect(() => { holder.api = ctx })
+  return null
+}
+const api = { remove: (o: Parameters<ReturnType<typeof useUndoableRemove>['remove']>[0]) => holder.api!.remove(o), isPending: (k: string) => holder.api!.isPending(k) }
 
 function renderProvider(extra?: React.ReactNode) {
   return render(<MemoryRouter><UndoProvider><Grab />{extra}</UndoProvider></MemoryRouter>)
