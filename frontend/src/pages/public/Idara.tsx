@@ -4,6 +4,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Users, Heart, Star, Music, Shield, Globe, Mail, ChevronRight, X } from 'lucide-react'
 import { useDepartments } from '../../hooks/useContent'
 import { l } from '../../utils/lang'
+import { preview } from '../../utils/richText'
+import RichTextView from '../../components/common/RichTextView'
 
 const ICON_MAP: Record<string, typeof Users> = {
   Users, Heart, Star, Music, Shield, Globe
@@ -25,7 +27,7 @@ export default function Idara() {
         <div className="absolute inset-0 bg-hero-gradient" />
         <div className="section-container relative z-10 text-center">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <div className="tag mb-5 mx-auto w-fit">Idara</div>
+            <div className="tag mb-5 mx-auto w-fit">{t('common:nav.departments')}</div>
             <h1 className="section-title text-white mb-4" style={{ fontFamily: 'var(--font-display)' }}>
               {t('pages:departments.pageTitle')}
             </h1>
@@ -48,13 +50,13 @@ export default function Idara() {
 
           {isError && (
             <div className="text-center py-20">
-              <p style={{ color: 'var(--color-muted)' }}>Hitilafu ya kupakia idara. Jaribu tena.</p>
+              <p style={{ color: 'var(--color-muted)' }}>{t('pages:departments.labels.loadError')}</p>
             </div>
           )}
 
           {!isLoading && !isError && deptList.length === 0 && (
             <div className="text-center py-20">
-              <p style={{ color: 'var(--color-muted)' }}>Hakuna idara zilizoongezwa bado.</p>
+              <p style={{ color: 'var(--color-muted)' }}>{t('pages:departments.labels.empty')}</p>
             </div>
           )}
 
@@ -83,7 +85,7 @@ export default function Idara() {
                       {l(dept, 'name', lang)}
                     </h3>
                     <p className="text-sm leading-relaxed mb-5" style={{ color: 'var(--color-muted)' }}>
-                      {l(dept, 'description', lang).substring(0, 120)}...
+                      {preview(l(dept, 'description', lang), 120)}
                     </p>
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2 text-xs" style={{ color: 'var(--color-muted)' }}>
@@ -91,7 +93,7 @@ export default function Idara() {
                         <span>{dept.leader as string}</span>
                       </div>
                       <div className="flex items-center gap-1 text-xs font-semibold" style={{ color }}>
-                        Soma Zaidi <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                        {t('common:cta.readMore')} <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
                       </div>
                     </div>
                   </motion.div>
@@ -153,9 +155,9 @@ export default function Idara() {
 
                     <div className="h-px mb-6" style={{ background: `linear-gradient(90deg, ${color}44, transparent)` }} />
 
-                    <p className="leading-relaxed mb-6" style={{ color: 'var(--color-muted)' }}>
-                      {l(selectedDept, 'description', lang)}
-                    </p>
+                    <div className="leading-relaxed mb-6" style={{ color: 'var(--color-muted)' }}>
+                      <RichTextView html={l(selectedDept, 'description', lang)} />
+                    </div>
 
                     {activities.length > 0 && (
                       <>

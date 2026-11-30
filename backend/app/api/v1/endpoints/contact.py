@@ -40,7 +40,8 @@ def update_message(message_id: int, payload: ContactMessageUpdate, db: Session =
 
 @router.delete("/messages/{message_id}", dependencies=[Depends(get_current_editor)])
 def delete_message(message_id: int, db: Session = Depends(get_db)):
-    crud_contact.delete(db, id=message_id)
+    if not crud_contact.delete(db, id=message_id):
+        raise HTTPException(status_code=404, detail="Message not found.")
     return {"detail": "Deleted."}
 
 
@@ -67,5 +68,6 @@ def update_prayer(prayer_id: int, payload: PrayerRequestUpdate, db: Session = De
 
 @router.delete("/prayers/{prayer_id}", dependencies=[Depends(get_current_editor)])
 def delete_prayer(prayer_id: int, db: Session = Depends(get_db)):
-    crud_prayer.delete(db, id=prayer_id)
+    if not crud_prayer.delete(db, id=prayer_id):
+        raise HTTPException(status_code=404, detail="Prayer request not found.")
     return {"detail": "Deleted."}

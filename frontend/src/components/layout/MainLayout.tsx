@@ -4,16 +4,20 @@ import { motion, AnimatePresence } from 'framer-motion'
 import Navbar from '../common/Navbar'
 import Footer from '../common/Footer'
 import WhatsAppFAB from '../common/WhatsAppFAB'
+import { useSiteSettings } from '../../hooks/useContent'
 
 export default function MainLayout() {
   const location = useLocation()
+  // The look chosen in the admin's Mipangilio: "dark" (original) or "light" (white)
+  const { data: settings } = useSiteSettings()
+  const theme = (settings as { theme?: string } | undefined)?.theme === 'light' ? 'light' : 'dark'
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [location.pathname])
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--color-primary-800)' }}>
+    <div data-site-theme={theme} className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--color-primary-800)' }}>
       <Navbar />
       <AnimatePresence mode="wait">
         <motion.main

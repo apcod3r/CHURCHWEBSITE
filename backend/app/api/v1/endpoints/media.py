@@ -3,18 +3,22 @@ import uuid
 from fastapi import APIRouter, Depends, UploadFile, File, HTTPException
 from app.dependencies import get_current_editor
 from app.config import settings
+from app.utils.images import NotAnImage, compress_image
 
 router = APIRouter(prefix="/media", tags=["Media"])
 
 ALLOWED_TYPES = {
     # Images
-    "image/jpeg", "image/png", "image/webp", "image/gif", "image/svg+xml",
+    # (SVG is refused: it can carry scripts)
+    "image/jpeg", "image/png", "image/webp", "image/gif",
     # Video
     "video/mp4", "video/webm", "video/ogg", "video/quicktime",
     "video/x-msvideo", "video/x-ms-wmv",
     # Audio
     "audio/mpeg", "audio/mp4", "audio/ogg", "audio/wav",
     "audio/webm", "audio/x-m4a",
+    # Documents (constitution, policies)
+    "application/pdf",
 }
 
 
@@ -33,8 +37,18 @@ async def upload_file(file: UploadFile = File(...)):
     if len(contents) > max_bytes:
         raise HTTPException(status_code=413, detail=f"File exceeds {settings.MAX_UPLOAD_SIZE_MB} MB limit.")
 
+    # A PDF must really be one (its first bytes), not just be called one.
+    if file.content_type == "application/pdf" and not contents.startswith(b"%PDF-"):
+        raise HTTPException(status_code=400, detail="This file is not a PDF.")
+
     safe_name = _safe_filename(file.filename or "file")
     ext = os.path.splitext(safe_name)[1]
+    # Photos are made web-sized (rotated, at most 1920 px, quality 80) before saving.
+    if file.content_type.startswith("image/"):
+        try:
+            contents, ext = compress_image(contents, file.content_type)
+        except NotAnImage:
+            raise HTTPException(status_code=400, detail="This file is not a picture.")
     filename = f"{uuid.uuid4().hex}{ext}"
     media_dir = os.path.abspath(settings.MEDIA_DIR)
     dest = os.path.join(media_dir, filename)

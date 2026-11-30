@@ -1,26 +1,27 @@
-import { useState, type FormEvent, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { motion } from 'framer-motion'
-import { Lock, Mail, Eye, EyeOff, AlertCircle } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import type { FormEvent } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { useAuth } from '../../contexts/AuthContext'
+import { friendlyErrorKey } from '../../lib/friendlyError'
+import LanguageSwitch from '../../components/admin/LanguageSwitch'
 
 const ADMIN_ROLES = ['super_admin', 'admin', 'editor']
 
+/** Signing in to the admin: white, in Swahili or English, with plain error sentences. */
 export default function AdminLogin() {
+  const { t } = useTranslation('admin')
   const { login, isAuthenticated, user, loading: authLoading } = useAuth()
   const navigate = useNavigate()
-
-  useEffect(() => {
-    if (!authLoading && isAuthenticated && user && ADMIN_ROLES.includes(user.role)) {
-      navigate('/admin', { replace: true })
-    }
-  }, [authLoading, isAuthenticated, user, navigate])
-
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPw, setShowPw] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
+
+  useEffect(() => {
+    if (!authLoading && isAuthenticated && user && ADMIN_ROLES.includes(user.role)) navigate('/admin', { replace: true })
+  }, [authLoading, isAuthenticated, user, navigate])
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault()
@@ -29,136 +30,41 @@ export default function AdminLogin() {
     try {
       await login(email, password)
       navigate('/admin')
-    } catch {
-      setError('Barua pepe au nywila si sahihi. Jaribu tena.')
+    } catch (err) {
+      const status = (err as { response?: { status?: number } })?.response?.status
+      setError(status === 401 ? t('login.wrong') : t(friendlyErrorKey(err)))
     } finally {
       setSubmitting(false)
     }
   }
 
   return (
-    <div
-      className="min-h-screen flex items-center justify-center p-4"
-      style={{ background: 'linear-gradient(135deg, var(--color-primary-950) 0%, var(--color-primary-800) 100%)' }}
-    >
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="w-full max-w-md"
-      >
-        {/* Logo */}
-        <div className="text-center mb-10">
-          <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-white text-2xl font-bold mx-auto mb-4"
-            style={{ background: 'linear-gradient(135deg, var(--color-accent-700), var(--color-accent-500))', boxShadow: 'var(--shadow-glow-accent)' }}>
-            M
-          </div>
-          <h1 className="text-2xl font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
-            Paneli ya Usimamizi
-          </h1>
-          <p className="text-sm mt-1" style={{ color: 'var(--color-muted)' }}>
-            Kanisa la Moravian Tanzania – Kusini Magharibi
-          </p>
+    <div className="a-root a-login">
+      <div className="a-login-lang"><LanguageSwitch /></div>
+      <form className="a-card a-login-card" onSubmit={handleSubmit}>
+        <div className="a-brand-mark a-login-mark" aria-hidden="true">M</div>
+        <h1 className="a-title">{t('login.title')}</h1>
+        <p className="a-subtitle">{t('login.help')}</p>
+        <div className="a-field a-login-field">
+          <label htmlFor="login-email" className="a-label">{t('login.email')}</label>
+          <input id="login-email" type="email" autoComplete="username" required className="a-input"
+            value={email} onChange={(e) => setEmail(e.target.value)} />
         </div>
-
-        {/* Card */}
-        <div className="card-base p-8">
-          <h2 className="text-lg font-semibold text-white mb-6">Ingia kwenye Akaunti</h2>
-
-          {error && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              className="flex items-center gap-3 p-4 rounded-xl mb-5 text-sm"
-              style={{ backgroundColor: 'rgba(220,38,38,0.1)', border: '1px solid rgba(220,38,38,0.3)', color: 'var(--color-crimson-400)' }}
-            >
-              <AlertCircle size={16} className="shrink-0" />
-              {error}
-            </motion.div>
-          )}
-
-          <form onSubmit={handleSubmit} className="space-y-5">
-            {/* Email */}
-            <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider mb-2"
-                style={{ color: 'var(--color-muted)', fontFamily: 'var(--font-ui)' }}>
-                Barua Pepe
-              </label>
-              <div className="relative">
-                <Mail size={16} className="absolute left-4 top-1/2 -translate-y-1/2"
-                  style={{ color: 'var(--color-muted)' }} />
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                  placeholder="admin@moravian-tz.or.tz"
-                  className="w-full pl-11 pr-4 py-3 rounded-xl text-sm outline-none transition-all duration-200"
-                  style={{
-                    backgroundColor: 'rgba(255,255,255,0.05)',
-                    border: '1px solid rgba(255,255,255,0.08)',
-                    color: 'white',
-                  }}
-                  onFocus={e => (e.target.style.borderColor = 'var(--color-accent-600)')}
-                  onBlur={e => (e.target.style.borderColor = 'rgba(255,255,255,0.08)')}
-                />
-              </div>
-            </div>
-
-            {/* Password */}
-            <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider mb-2"
-                style={{ color: 'var(--color-muted)', fontFamily: 'var(--font-ui)' }}>
-                Nywila
-              </label>
-              <div className="relative">
-                <Lock size={16} className="absolute left-4 top-1/2 -translate-y-1/2"
-                  style={{ color: 'var(--color-muted)' }} />
-                <input
-                  type={showPw ? 'text' : 'password'}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                  placeholder="••••••••"
-                  className="w-full pl-11 pr-11 py-3 rounded-xl text-sm outline-none transition-all duration-200"
-                  style={{
-                    backgroundColor: 'rgba(255,255,255,0.05)',
-                    border: '1px solid rgba(255,255,255,0.08)',
-                    color: 'white',
-                  }}
-                  onFocus={e => (e.target.style.borderColor = 'var(--color-accent-600)')}
-                  onBlur={e => (e.target.style.borderColor = 'rgba(255,255,255,0.08)')}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPw(!showPw)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 cursor-pointer"
-                  style={{ color: 'var(--color-muted)' }}
-                >
-                  {showPw ? <EyeOff size={16} /> : <Eye size={16} />}
-                </button>
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              disabled={submitting}
-              className="btn-primary w-full justify-center disabled:opacity-60 disabled:cursor-not-allowed"
-            >
-              {submitting ? (
-                <span className="flex items-center gap-2">
-                  <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  Inaingia...
-                </span>
-              ) : 'Ingia'}
-            </button>
-          </form>
+        <div className="a-field">
+          <label htmlFor="login-password" className="a-label">{t('login.password')}</label>
+          <input id="login-password" type={showPw ? 'text' : 'password'} autoComplete="current-password" required className="a-input"
+            value={password} onChange={(e) => setPassword(e.target.value)} />
+          <label className="a-check">
+            <input type="checkbox" checked={showPw} onChange={(e) => setShowPw(e.target.checked)} />
+            <span>{t('login.show')}</span>
+          </label>
         </div>
-
-        <p className="text-center text-xs mt-6" style={{ color: 'var(--color-surface-500)' }}>
-          © 2024 Kanisa la Moravian Tanzania – Kusini Magharibi
-        </p>
-      </motion.div>
+        {error && <p className="a-error" role="alert">{error}</p>}
+        <button type="submit" className="a-btn a-btn-primary a-login-submit" disabled={submitting}>
+          {submitting ? t('login.submitting') : t('login.submit')}
+        </button>
+        <Link to="/" className="a-login-back">{t('login.back')}</Link>
+      </form>
     </div>
   )
 }

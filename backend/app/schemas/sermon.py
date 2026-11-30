@@ -5,8 +5,8 @@ from app.schemas.base import TimestampSchema
 
 
 class SermonBase(BaseModel):
-    title_sw: str
-    title_en: str
+    title_sw: str = ""
+    title_en: str = ""
     preacher: str
     date: date
     featured: bool = False

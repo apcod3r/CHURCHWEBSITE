@@ -59,7 +59,7 @@ export default function Navbar() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className={cn(
-          'fixed top-0 left-0 right-0 z-50 transition-all duration-500',
+          'site-nav fixed top-0 left-0 right-0 z-50 transition-all duration-500',
           scrolled
             ? 'glass border-b border-white/[0.06] py-3'
             : 'bg-transparent py-5'
@@ -162,7 +162,7 @@ export default function Navbar() {
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             className="xl:hidden btn-ghost p-2"
-            aria-label="Toggle menu"
+            aria-label={t('common:common.toggleMenu')}
           >
             <AnimatePresence mode="wait">
               {mobileOpen ? (

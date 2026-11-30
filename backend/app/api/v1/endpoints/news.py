@@ -1,5 +1,6 @@
 import json
 from typing import Optional
+from app.core import bilingual
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
@@ -58,6 +59,7 @@ def get_news(
 
 @router.post("/", response_model=NewsResponse, dependencies=[Depends(get_current_editor)])
 def create_news(payload: NewsCreate, db: Session = Depends(get_db)):
+    bilingual.check(payload.model_dump(), "published", ['title', 'excerpt', 'content'], [])
     obj = crud_news.create(db, obj_in=payload.model_dump())
     cache_delete_prefix(_PREFIX)
     return obj
@@ -68,6 +70,7 @@ def update_news(news_id: int, payload: NewsUpdate, db: Session = Depends(get_db)
     obj = crud_news.get(db, news_id)
     if not obj:
         raise HTTPException(status_code=404, detail="Article not found.")
+    bilingual.check(bilingual.merged(obj, payload.model_dump(exclude_none=True)), "published", ['title', 'excerpt', 'content'], [])
     updated = crud_news.update(db, db_obj=obj, obj_in=payload.model_dump(exclude_none=True))
     cache_delete_prefix(_PREFIX)
     return updated

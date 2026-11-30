@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import {
-  newsService, eventsService, leadersService, historyService, siteSettingsService, programsService,
+  newsService, eventsService, leadersService, historyService, siteSettingsService, documentsService, programsService,
   branchesService, departmentsService, sermonsService, galleryService,
   contactService, usersService, mediaService, heroService, verseService,
 } from '../services/content.service'
@@ -30,6 +30,8 @@ export function useNewsItem(id: number) {
     queryKey: KEYS.newsItem(id),
     queryFn: () => newsService.get(id),
     enabled: Number.isInteger(id) && id > 0,
+    // 404 means the article doesn't exist: no point retrying it
+    retry: (count, error) => (error as { response?: { status?: number } })?.response?.status !== 404 && count < 2,
   })
 }
 export function useCreateNews() {
@@ -189,10 +191,10 @@ export function useSendPrayer() {
   return useMutation({ mutationFn: contactService.sendPrayer })
 }
 export function useContactMessages() {
-  return useQuery({ queryKey: KEYS.messages, queryFn: contactService.listMessages })
+  return useQuery({ queryKey: KEYS.messages, queryFn: contactService.listMessages, refetchInterval: 60_000 })
 }
 export function usePrayerRequests() {
-  return useQuery({ queryKey: KEYS.prayers, queryFn: contactService.listPrayers })
+  return useQuery({ queryKey: KEYS.prayers, queryFn: contactService.listPrayers, refetchInterval: 60_000 })
 }
 
 // ── Media ─────────────────────────────────────────────────────────────────────
@@ -313,4 +315,25 @@ export function useUpdatePrayer() {
 export function useDeletePrayer() {
   const qc = useQueryClient()
   return useMutation({ mutationFn: contactService.removePrayer, onSuccess: () => qc.invalidateQueries({ queryKey: KEYS.prayers }) })
+}
+
+// ── Documents ────────────────────────────────────────────────────────────────
+export function useDocuments(opts?: { includeDrafts?: boolean }) {
+  const includeDrafts = opts?.includeDrafts ?? false
+  return useQuery({
+    queryKey: ['documents', includeDrafts],
+    queryFn: () => documentsService.list(includeDrafts ? { include_drafts: true } : undefined),
+  })
+}
+export function useCreateDocument() {
+  const qc = useQueryClient()
+  return useMutation({ mutationFn: documentsService.create, onSuccess: () => qc.invalidateQueries({ queryKey: ['documents'] }) })
+}
+export function useUpdateDocument(id: number) {
+  const qc = useQueryClient()
+  return useMutation({ mutationFn: (b: unknown) => documentsService.update(id, b), onSuccess: () => qc.invalidateQueries({ queryKey: ['documents'] }) })
+}
+export function useDeleteDocument() {
+  const qc = useQueryClient()
+  return useMutation({ mutationFn: documentsService.remove, onSuccess: () => qc.invalidateQueries({ queryKey: ['documents'] }) })
 }

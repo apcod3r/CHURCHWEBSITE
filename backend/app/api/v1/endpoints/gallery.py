@@ -1,4 +1,5 @@
 from typing import Optional
+from app.core import bilingual
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
@@ -52,6 +53,7 @@ def get_album(
 
 @router.post("/", response_model=GalleryAlbumResponse, dependencies=[Depends(get_current_editor)])
 def create_album(payload: GalleryAlbumCreate, db: Session = Depends(get_db)):
+    bilingual.check(payload.model_dump(), "published", ['title'], ['description'])
     photos = payload.photos
     data = payload.model_dump(exclude={"photos"})
     album = crud_album.create(db, obj_in=data)
@@ -68,9 +70,18 @@ def update_album(album_id: int, payload: GalleryAlbumUpdate, db: Session = Depen
     obj = crud_album.get(db, album_id)
     if not obj:
         raise HTTPException(status_code=404, detail="Album not found.")
-    updated = crud_album.update(db, db_obj=obj, obj_in=payload.model_dump(exclude_none=True))
+    bilingual.check(bilingual.merged(obj, payload.model_dump(exclude_none=True)), "published", ['title'], ['description'])
+    data = payload.model_dump(exclude_none=True, exclude={"photos"})
+    if data:
+        crud_album.update(db, db_obj=obj, obj_in=data)
+    if payload.photos is not None:
+        db.query(GalleryPhoto).filter(GalleryPhoto.album_id == album_id).delete()
+        for photo in payload.photos:
+            db.add(GalleryPhoto(album_id=album_id, **photo.model_dump()))
+        db.commit()
+    db.refresh(obj)
     cache_delete_prefix(_PREFIX)
-    return updated
+    return GalleryAlbumResponse.model_validate(obj)
 
 
 @router.delete("/{album_id}", dependencies=[Depends(get_current_editor)])

@@ -1,4 +1,5 @@
 from typing import Optional
+from app.core import bilingual
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
@@ -51,6 +52,7 @@ def get_sermon(
 
 @router.post("/", response_model=SermonResponse, dependencies=[Depends(get_current_editor)])
 def create_sermon(payload: SermonCreate, db: Session = Depends(get_db)):
+    bilingual.check(payload.model_dump(), "published", ['title'], ['series'])
     obj = crud_sermon.create(db, obj_in=payload.model_dump())
     cache_delete_prefix(_PREFIX)
     return obj
@@ -61,6 +63,7 @@ def update_sermon(sermon_id: int, payload: SermonUpdate, db: Session = Depends(g
     obj = crud_sermon.get(db, sermon_id)
     if not obj:
         raise HTTPException(status_code=404, detail="Sermon not found.")
+    bilingual.check(bilingual.merged(obj, payload.model_dump(exclude_none=True)), "published", ['title'], ['series'])
     updated = crud_sermon.update(db, db_obj=obj, obj_in=payload.model_dump(exclude_none=True))
     cache_delete_prefix(_PREFIX)
     return updated

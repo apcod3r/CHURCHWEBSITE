@@ -3,6 +3,8 @@ import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { useHistory, useLeaders } from '../../hooks/useContent'
 import { l } from '../../utils/lang'
+import { preview } from '../../utils/richText'
+import RichTextView from '../../components/common/RichTextView'
 
 type Row = Record<string, unknown>
 
@@ -14,6 +16,7 @@ const TYPE_COLORS: Record<string, string> = {
 }
 
 function PageHero({ title, subtitle }: { title: string; subtitle: string }) {
+  const { t } = useTranslation('common')
   return (
     <section className="relative pt-36 pb-20 overflow-hidden">
       <div className="absolute inset-0 bg-hero-gradient" />
@@ -25,7 +28,7 @@ function PageHero({ title, subtitle }: { title: string; subtitle: string }) {
       />
       <div className="section-container relative z-10 text-center">
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-          <div className="tag mb-5 mx-auto w-fit">Historia</div>
+          <div className="tag mb-5 mx-auto w-fit">{t('common:nav.history')}</div>
           <h1 className="section-title text-white mb-4" style={{ fontFamily: 'var(--font-display)' }}>{title}</h1>
           <div className="divider-accent mx-auto mb-5" />
           <p className="section-subtitle mx-auto text-center">{subtitle}</p>
@@ -61,9 +64,9 @@ function TimelineItem({ milestone, index }: { milestone: Row; index: number }) {
         <h3 className="text-white font-semibold text-lg mb-2" style={{ fontFamily: 'var(--font-display)' }}>
           {l(milestone, 'title', lang)}
         </h3>
-        <p className="text-sm leading-relaxed" style={{ color: 'var(--color-muted)' }}>
-          {l(milestone, 'description', lang)}
-        </p>
+        <div className="text-sm leading-relaxed" style={{ color: 'var(--color-muted)' }}>
+          <RichTextView html={l(milestone, 'description', lang)} />
+        </div>
       </motion.div>
 
       {/* Center dot */}
@@ -101,7 +104,7 @@ export default function Historia() {
       <section className="py-20 bg-section-gradient">
         <div className="section-container max-w-4xl">
           <div className="text-center mb-12">
-            <div className="tag mb-4 mx-auto w-fit">Ratiba ya Wakati</div>
+            <div className="tag mb-4 mx-auto w-fit">{t('pages:history.labels.timeline')}</div>
             <h2 className="section-title text-white">{t('pages:history.timeline')}</h2>
           </div>
           <div className="relative space-y-12">
@@ -126,7 +129,7 @@ export default function Historia() {
       <section style={{ backgroundColor: 'var(--color-primary-900)' }} className="py-20">
         <div className="section-container">
           <div className="text-center mb-12">
-            <div className="tag mb-4 mx-auto w-fit">Viongozi</div>
+            <div className="tag mb-4 mx-auto w-fit">{t('pages:history.labels.leaders')}</div>
             <h2 className="section-title text-white">{t('pages:history.formerLeaders')}</h2>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -142,13 +145,13 @@ export default function Historia() {
                 <div className="w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center text-white font-bold text-2xl overflow-hidden"
                   style={{ background: 'linear-gradient(135deg, var(--color-accent-700), var(--color-accent-500))' }}>
                   {leader.image
-                    ? <img src={leader.image as string} alt="" className="w-full h-full object-cover" />
+                    ? <img loading="lazy" src={leader.image as string} alt="" className="w-full h-full object-cover" />
                     : (leader.name as string)?.charAt(0)}
                 </div>
                 <h3 className="text-white font-semibold text-lg mb-1">{leader.name as string}</h3>
                 <p className="text-sm mb-3" style={{ color: 'var(--color-accent-400)' }}>{l(leader, 'role', lang)}</p>
                 <p className="text-sm leading-relaxed" style={{ color: 'var(--color-muted)' }}>
-                  {l(leader, 'bio', lang).length > 100 ? `${l(leader, 'bio', lang).substring(0, 100)}...` : l(leader, 'bio', lang)}
+                  {preview(l(leader, 'bio', lang), 100)}
                 </p>
               </motion.div>
             ))}

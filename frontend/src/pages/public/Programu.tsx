@@ -5,6 +5,7 @@ import { Clock, User } from 'lucide-react'
 import { usePrograms, useEvents } from '../../hooks/useContent'
 import Pagination from '../../components/ui/Pagination'
 import { l } from '../../utils/lang'
+import { preview } from '../../utils/richText'
 
 const CATS = ['Zote', 'kanisa', 'vijana', 'wanawake', 'jamii']
 const PER_PAGE = 12
@@ -39,7 +40,7 @@ export default function Programu() {
         <div className="absolute inset-0 bg-hero-gradient" />
         <div className="section-container relative z-10 text-center">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <div className="tag mb-5 mx-auto w-fit">Programu</div>
+            <div className="tag mb-5 mx-auto w-fit">{t('pages:programs.labels.tag')}</div>
             <h1 className="section-title text-white mb-4" style={{ fontFamily: 'var(--font-display)' }}>
               {t('pages:programs.pageTitle')}
             </h1>
@@ -103,7 +104,7 @@ export default function Programu() {
                     >
                       <div className="h-48 bg-card-gradient flex items-center justify-center relative overflow-hidden">
                         {prog.image ? (
-                          <img src={prog.image as string} alt="" className="w-full h-full object-cover" />
+                          <img loading="lazy" src={prog.image as string} alt="" className="w-full h-full object-cover" />
                         ) : (
                           <span className="text-2xl font-bold text-white/10" style={{ fontFamily: 'var(--font-display)' }}>
                             {l(prog, 'title', lang)}
@@ -111,7 +112,7 @@ export default function Programu() {
                         )}
                         {!!prog.featured && (
                           <div className="absolute top-3 right-3">
-                            <span className="tag text-[10px]">Maarufu</span>
+                            <span className="tag text-[10px]">{t('pages:programs.labels.featured')}</span>
                           </div>
                         )}
                       </div>
@@ -121,7 +122,7 @@ export default function Programu() {
                           {l(prog, 'title', lang)}
                         </h3>
                         <p className="text-sm leading-relaxed mb-5" style={{ color: 'var(--color-muted)' }}>
-                          {l(prog, 'description', lang).substring(0, 120)}...
+                          {preview(l(prog, 'description', lang), 120)}
                         </p>
                         <div className="space-y-2 pt-4 border-t border-white/[0.06]">
                           <div className="flex items-center gap-2 text-xs" style={{ color: 'var(--color-muted)' }}>
@@ -141,7 +142,7 @@ export default function Programu() {
 
               {filtered.length === 0 && !progLoading && (
                 <div className="text-center py-16">
-                  <p style={{ color: 'var(--color-muted)' }}>Hakuna programu zilizopatikana.</p>
+                  <p style={{ color: 'var(--color-muted)' }}>{t('pages:programs.labels.empty')}</p>
                 </div>
               )}
 
@@ -161,7 +162,7 @@ export default function Programu() {
       <section style={{ backgroundColor: 'var(--color-primary-900)' }} className="py-20">
         <div className="section-container">
           <div className="text-center mb-12">
-            <div className="tag mb-4 mx-auto w-fit">Kalenda</div>
+            <div className="tag mb-4 mx-auto w-fit">{t('pages:programs.labels.calendar')}</div>
             <h2 className="section-title text-white">{t('pages:programs.eventsCalendar')}</h2>
           </div>
 
@@ -175,7 +176,7 @@ export default function Programu() {
 
           {!eventLoading && events.length === 0 && (
             <div className="text-center py-10">
-              <p style={{ color: 'var(--color-muted)' }}>Hakuna matukio yaliyopangwa hivi karibuni.</p>
+              <p style={{ color: 'var(--color-muted)' }}>{t('pages:programs.labels.noEvents')}</p>
             </div>
           )}
 
@@ -203,7 +204,7 @@ export default function Programu() {
                       {l(event, 'title', lang)}
                     </h3>
                     <p className="text-xs mb-2" style={{ color: 'var(--color-muted)' }}>
-                      {l(event, 'description', lang).substring(0, 60)}...
+                      {preview(l(event, 'description', lang), 60)}
                     </p>
                     <div className="flex items-center gap-3 text-xs" style={{ color: 'var(--color-muted)' }}>
                       <span className="flex items-center gap-1">

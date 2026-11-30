@@ -1,195 +1,125 @@
-import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom'
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { useAuth } from '../../contexts/AuthContext'
+import { useEffect, useState } from 'react'
+import { Link, NavLink, Outlet } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import {
-  LayoutDashboard, Newspaper, Calendar, Users, Image,
-  GitBranch, Building2, Radio, Settings, LogOut,
-  Menu, ChevronRight, Layout, Landmark, Shapes, Inbox,
+  LayoutDashboard, Newspaper, Calendar, Building2, Mic, Image, Radio, Shapes, GitBranch, Users,
+  Landmark, FileText, Layout, Mail, HeartHandshake, Settings, KeyRound, Menu, X, ExternalLink,
 } from 'lucide-react'
-import { cn } from '../../utils/cn'
+import type { LucideIcon } from 'lucide-react'
+import { useAuth } from '../../contexts/AuthContext'
+import { useUnreadCounts } from '../../hooks/useAdmin'
+import LanguageSwitch from '../admin/LanguageSwitch'
+import ProfileMenu from '../admin/ProfileMenu'
+import { UndoProvider } from '../../lib/undo'
 
-const ADMIN_NAV = [
-  { icon: LayoutDashboard, label: 'Dashibodi', path: '/admin' },
-  { icon: Newspaper, label: 'Habari', path: '/admin/news' },
-  { icon: Calendar, label: 'Matukio', path: '/admin/events' },
-  { icon: Users, label: 'Viongozi', path: '/admin/leaders' },
-  { icon: Landmark, label: 'Historia', path: '/admin/history' },
-  { icon: Building2, label: 'Programu', path: '/admin/programs' },
-  { icon: GitBranch, label: 'Matawi', path: '/admin/branches' },
-  { icon: Shapes, label: 'Idara', path: '/admin/departments' },
-  { icon: Radio, label: 'Media', path: '/admin/media' },
-  { icon: Image, label: 'Galeria', path: '/admin/gallery' },
-  { icon: Inbox, label: 'Ujumbe na Maombi', path: '/admin/inbox' },
-  { icon: Users, label: 'Watumiaji', path: '/admin/users' },
-  { icon: Layout, label: 'Ukurasa wa Kwanza', path: '/admin/hero' },
-  { icon: Settings, label: 'Mipangilio', path: '/admin/settings' },
+type Item = { to: string; key: string; icon: LucideIcon; count?: 'messages' | 'prayers'; adminOnly?: boolean; end?: boolean }
+
+const GROUPS: { key: string; items: Item[] }[] = [
+  { key: 'content', items: [
+    { to: '/admin', key: 'home', icon: LayoutDashboard, end: true },
+    { to: '/admin/news', key: 'news', icon: Newspaper },
+    { to: '/admin/events', key: 'events', icon: Calendar },
+    { to: '/admin/programs', key: 'programs', icon: Building2 },
+    { to: '/admin/sermons', key: 'sermons', icon: Mic },
+    { to: '/admin/photos', key: 'photos', icon: Image },
+    { to: '/admin/live', key: 'live', icon: Radio },
+  ] },
+  { key: 'church', items: [
+    { to: '/admin/departments', key: 'departments', icon: Shapes },
+    { to: '/admin/branches', key: 'branches', icon: GitBranch },
+    { to: '/admin/leaders', key: 'leaders', icon: Users },
+    { to: '/admin/history', key: 'history', icon: Landmark },
+    { to: '/admin/documents', key: 'documents', icon: FileText },
+    { to: '/admin/front-page', key: 'frontPage', icon: Layout },
+  ] },
+  { key: 'messages', items: [
+    { to: '/admin/messages', key: 'messages', icon: Mail, count: 'messages' },
+    { to: '/admin/prayers', key: 'prayers', icon: HeartHandshake, count: 'prayers' },
+  ] },
+  { key: 'system', items: [
+    { to: '/admin/settings', key: 'settings', icon: Settings },
+    { to: '/admin/users', key: 'users', icon: KeyRound, adminOnly: true },
+  ] },
 ]
 
+const NARROW = 1024
+
+function isNarrowNow() {
+  return typeof window !== 'undefined' && window.innerWidth < NARROW
+}
+
+function useNarrow() {
+  const [narrow, setNarrow] = useState(isNarrowNow)
+  useEffect(() => {
+    const onResize = () => { setNarrow(isNarrowNow()) }
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+  return narrow
+}
+
+/** The white admin: grouped sidebar (a menu button on phones), greeting, language and profile. */
 export default function AdminLayout() {
-  const location = useLocation()
-  const navigate = useNavigate()
-  const { user, logout } = useAuth()
-  const [sidebarOpen, setSidebarOpen] = useState(true)
-  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false)
+  const { t } = useTranslation('admin')
+  const { user } = useAuth()
+  const counts = useUnreadCounts()
+  const narrow = useNarrow()
+  const [menuOpen, setMenuOpen] = useState(false)
+  const isAdmin = user?.role === 'admin' || user?.role === 'super_admin'
 
-  const isActive = (path: string) =>
-    path === '/admin' ? location.pathname === '/admin' : location.pathname.startsWith(path)
-
-  const SidebarContent = () => (
-    <div className="flex flex-col h-full">
-      {/* Logo */}
-      <div className="p-6 border-b" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
-        <Link to="/" className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl flex items-center justify-center text-white font-bold"
-            style={{ background: 'linear-gradient(135deg, var(--color-accent-700), var(--color-accent-500))' }}>
-            K
-          </div>
-          {sidebarOpen && (
-            <div>
-              <div className="text-white font-bold text-base" style={{ fontFamily: 'var(--font-display)' }}>KANISA</div>
-              <div className="text-[10px] tracking-widest uppercase" style={{ color: 'var(--color-accent-400)' }}>Admin Panel</div>
-            </div>
-          )}
-        </Link>
-      </div>
-
-      {/* Nav */}
-      <nav className="flex-1 py-4 px-3 space-y-1 overflow-y-auto">
-        {ADMIN_NAV.map(({ icon: Icon, label, path }) => (
-          <Link
-            key={path}
-            to={path}
-            onClick={() => setMobileSidebarOpen(false)}
-            className={cn(
-              'flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200 group',
-              isActive(path)
-                ? 'text-white font-semibold'
-                : 'text-slate-400 hover:text-white hover:bg-white/5'
-            )}
-            style={isActive(path) ? {
-              backgroundColor: 'rgba(124,58,237,0.2)',
-              color: 'var(--color-accent-300)',
-              borderLeft: '3px solid var(--color-accent-600)',
-            } : {}}
-          >
-            <Icon size={18} className="shrink-0" />
-            {sidebarOpen && <span className="text-sm">{label}</span>}
-            {sidebarOpen && isActive(path) && (
-              <ChevronRight size={14} className="ml-auto" />
-            )}
-          </Link>
-        ))}
-      </nav>
-
-      {/* Footer */}
-      <div className="p-4 border-t" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
-        <div className={cn('flex items-center gap-3 mb-3', !sidebarOpen && 'justify-center')}>
-          <div className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-bold shrink-0"
-            style={{ backgroundColor: 'var(--color-accent-700)' }}>
-            A
-          </div>
-          {sidebarOpen && (
-            <div className="min-w-0">
-              <div className="text-white text-sm font-medium truncate">{user?.name ?? 'Admin'}</div>
-              <div className="text-xs truncate" style={{ color: 'var(--color-muted)' }}>{user?.email ?? ''}</div>
-            </div>
-          )}
+  return (
+    <div className="a-root a-shell">
+      {!narrow && <Sidebar isAdmin={isAdmin} counts={counts} />}
+      {narrow && menuOpen && (
+        <div className="a-side-overlay" onClick={(e) => { if (e.target === e.currentTarget) setMenuOpen(false) }}>
+          <Sidebar isAdmin={isAdmin} counts={counts} onNavigate={() => setMenuOpen(false)} />
         </div>
-        <button
-          onClick={() => { logout(); navigate('/admin/login') }}
-          className={cn(
-            'flex items-center gap-2 w-full px-3 py-2 rounded-xl text-sm transition-all duration-200 cursor-pointer',
-            'text-slate-400 hover:text-red-400 hover:bg-red-500/10',
-            !sidebarOpen && 'justify-center'
+      )}
+      <div className="a-main">
+        <header className="a-top">
+          {narrow && (
+            <button type="button" className="a-btn a-icon-btn" aria-label={menuOpen ? t('nav.closeMenu') : t('nav.openMenu')}
+              aria-expanded={menuOpen} onClick={() => setMenuOpen((o) => !o)}>
+              {menuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
           )}
-        >
-          <LogOut size={16} />
-          {sidebarOpen && <span>Toka</span>}
-        </button>
+          <div className="a-greeting">{t('nav.greeting', { name: user?.name ?? '' })}</div>
+          <div className="a-top-right">
+            <LanguageSwitch />
+            <a href="/" target="_blank" rel="noopener noreferrer" className="a-btn a-view-site">
+              <ExternalLink size={16} aria-hidden="true" /><span>{t('nav.viewSite')}</span>
+            </a>
+            <ProfileMenu />
+          </div>
+        </header>
+        <main className="a-content"><UndoProvider><Outlet /></UndoProvider></main>
       </div>
     </div>
   )
+}
 
+function Sidebar({ isAdmin, counts, onNavigate }: {
+  isAdmin: boolean; counts: { messages: number; prayers: number }; onNavigate?: () => void
+}) {
+  const { t } = useTranslation('admin')
   return (
-    <div className="flex h-screen overflow-hidden" style={{ backgroundColor: 'var(--color-primary-950)' }}>
-      {/* Desktop Sidebar */}
-      <motion.aside
-        animate={{ width: sidebarOpen ? 240 : 64 }}
-        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-        className="hidden lg:flex flex-col shrink-0 relative"
-        style={{
-          backgroundColor: 'var(--color-primary-900)',
-          borderRight: '1px solid rgba(255,255,255,0.06)',
-        }}
-      >
-        <button
-          onClick={() => setSidebarOpen(!sidebarOpen)}
-          className="absolute -right-3 top-20 w-6 h-6 rounded-full flex items-center justify-center z-10 cursor-pointer"
-          style={{
-            backgroundColor: 'var(--color-accent-700)',
-            border: '2px solid var(--color-primary-900)',
-          }}
-        >
-          <motion.div animate={{ rotate: sidebarOpen ? 0 : 180 }} transition={{ duration: 0.3 }}>
-            <ChevronRight size={12} className="text-white" />
-          </motion.div>
-        </button>
-        <SidebarContent />
-      </motion.aside>
-
-      {/* Mobile Sidebar */}
-      <AnimatePresence>
-        {mobileSidebarOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-              className="fixed inset-0 z-40 lg:hidden"
-              style={{ backgroundColor: 'rgba(0,0,0,0.6)' }}
-              onClick={() => setMobileSidebarOpen(false)}
-            />
-            <motion.aside
-              initial={{ x: -240 }} animate={{ x: 0 }} exit={{ x: -240 }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed left-0 top-0 bottom-0 w-60 z-50 lg:hidden"
-              style={{
-                backgroundColor: 'var(--color-primary-900)',
-                borderRight: '1px solid rgba(255,255,255,0.06)',
-              }}
-            >
-              <SidebarContent />
-            </motion.aside>
-          </>
-        )}
-      </AnimatePresence>
-
-      {/* Main content */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
-        {/* Top bar */}
-        <header className="shrink-0 h-16 flex items-center justify-between px-6"
-          style={{
-            backgroundColor: 'var(--color-primary-900)',
-            borderBottom: '1px solid rgba(255,255,255,0.06)',
-          }}>
-          <button
-            onClick={() => setMobileSidebarOpen(true)}
-            className="lg:hidden btn-ghost p-2"
-          >
-            <Menu size={20} />
-          </button>
-          <div className="flex items-center gap-2 ml-auto">
-            <Link to="/" className="text-xs px-3 py-1.5 rounded-lg transition-colors"
-              style={{ color: 'var(--color-muted)', backgroundColor: 'rgba(255,255,255,0.04)' }}>
-              ← Rudi Tovuti
-            </Link>
-          </div>
-        </header>
-
-        {/* Page content */}
-        <main className="flex-1 overflow-y-auto p-6">
-          <Outlet />
-        </main>
-      </div>
-    </div>
+    <nav className="a-side" aria-label={t('nav.mainMenu')}>
+      <Link to="/admin" className="a-brand">
+        <span className="a-brand-mark" aria-hidden="true">M</span>
+        <span><span className="a-brand-name">{t('nav.brand')}</span><span className="a-brand-sub">{t('nav.panel')}</span></span>
+      </Link>
+      {GROUPS.map((g) => (
+        <div key={g.key} className="a-side-group">
+          <div className="a-side-label">{t(`nav.groups.${g.key}`)}</div>
+          {g.items.filter((i) => !i.adminOnly || isAdmin).map(({ to, key, icon: Icon, count, end }) => (
+            <NavLink key={to} to={to} end={end} onClick={onNavigate} className={({ isActive }) => `a-side-link${isActive ? ' on' : ''}`}>
+              <Icon size={17} aria-hidden="true" />
+              <span>{t(`nav.${key}`)}</span>
+              {count && counts[count] > 0 && <span className="a-count">{counts[count]}</span>}
+            </NavLink>
+          ))}
+        </div>
+      ))}
+    </nav>
   )
 }

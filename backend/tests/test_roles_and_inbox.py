@@ -138,3 +138,9 @@ def test_admin_can_manage_editors(client, auth, make_user):
     h = auth("admin")
     assert client.patch(f"{U}{target.id}", json={"role": "viewer"}, headers=h).status_code == 200
     assert client.delete(f"{U}{target.id}", headers=h).status_code == 200
+
+
+def test_deleting_a_missing_message_or_prayer_is_404(client, auth):
+    h = auth("editor")
+    assert client.delete("/api/v1/contact/messages/999999", headers=h).status_code == 404
+    assert client.delete("/api/v1/contact/prayers/999999", headers=h).status_code == 404

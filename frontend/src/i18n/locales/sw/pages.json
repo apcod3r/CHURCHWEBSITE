@@ -22,7 +22,13 @@
       "programs": "Programu"
     },
     "upcoming": "Matukio Muhimu Wiki Hii",
-    "upcomingSubtitle": "Usiache matukio haya muhimu ya kanisa."
+    "upcomingSubtitle": "Usiache matukio haya muhimu ya kanisa.",
+    "heroAlt": "Kanisa la Moravian Tanzania",
+    "labels": {
+      "mission": "Dhamira",
+      "vision": "Maono",
+      "fullHistory": "Historia Kamili"
+    }
   },
   "history": {
     "pageTitle": "Historia ya Kanisa",
@@ -39,7 +45,11 @@
       "leadership": "Uongozi",
       "achievement": "Mafanikio"
     },
-    "empty": "Bado hakuna matukio ya kihistoria."
+    "empty": "Bado hakuna matukio ya kihistoria.",
+    "labels": {
+      "timeline": "Ratiba ya Wakati",
+      "leaders": "Viongozi"
+    }
   },
   "leadership": {
     "pageTitle": "Utawala na Uongozi",
@@ -53,7 +63,14 @@
     "constitution": "Katiba ya Kanisa",
     "policies": "Sera na Miongozo",
     "downloadConstitution": "Pakua Katiba",
-    "governance": "Kanuni za Utawala"
+    "governance": "Kanuni za Utawala",
+    "labels": {
+      "loadError": "Hitilafu ya kupakia viongozi. Jaribu tena.",
+      "email": "Barua Pepe",
+      "phone": "Simu",
+      "team": "Timu",
+      "documents": "Nyaraka"
+    }
   },
   "news": {
     "pageTitle": "Habari na Matangazo",
@@ -72,7 +89,12 @@
     "backToNews": "Rudi kwenye habari zote",
     "notFound": "Habari hii haipatikani.",
     "loadError": "Imeshindwa kupakia habari. Jaribu tena baadaye.",
-    "by": "Na"
+    "by": "Na",
+    "labels": {
+      "featuredBadge": "MAARUFU",
+      "featured": "Makala Maarufu",
+      "loadError": "Hitilafu ya kupakia habari. Jaribu tena."
+    }
   },
   "programs": {
     "pageTitle": "Programu na Miradi",
@@ -90,7 +112,14 @@
     "registerEvent": "Jiandikishe kwa Tukio",
     "sunday": "Jumapili",
     "wednesday": "Jumatano",
-    "friday": "Ijumaa"
+    "friday": "Ijumaa",
+    "labels": {
+      "tag": "Programu",
+      "featured": "Maarufu",
+      "empty": "Hakuna programu zilizopatikana.",
+      "calendar": "Kalenda",
+      "noEvents": "Hakuna matukio yaliyopangwa hivi karibuni."
+    }
   },
   "media": {
     "pageTitle": "Media – Vyombo vya Habari",
@@ -114,7 +143,13 @@
     "notLive": "Hatuko hewani kwa sasa",
     "radioUnavailable": "Redio haipatikani kwa sasa.",
     "watchLive": "Tazama moja kwa moja",
-    "clickToWatch": "Bonyeza kutazama"
+    "clickToWatch": "Bonyeza kutazama",
+    "labels": {
+      "noSermons": "Hakuna mahubiri yaliyoongezwa bado.",
+      "noAlbums": "Hakuna albamu zilizoongezwa bado.",
+      "viewAlbum": "Tazama Albamu",
+      "back": "← Rudi"
+    }
   },
   "branches": {
     "pageTitle": "Shirika – Matawi ya Kanisa",
@@ -128,7 +163,18 @@
     "services": "Ibada za Tawi",
     "serviceTime": "Muda wa Ibada",
     "branchPrograms": "Programu za Tawi",
-    "findBranch": "Pata Tawi Karibu Nawe"
+    "findBranch": "Pata Tawi Karibu Nawe",
+    "labels": {
+      "tag": "Shirika",
+      "branches": "Matawi",
+      "loadError": "Hitilafu ya kupakia matawi. Jaribu tena.",
+      "empty": "Hakuna matawi yaliyoongezwa bado.",
+      "main": "Kanisa Kuu",
+      "map": "Pata Ramani",
+      "call": "Piga Simu",
+      "connect": "Ungana",
+      "near": "Tuna matawi karibu nawe. Wasiliana nasi upate tawi linalokufaa zaidi."
+    }
   },
   "departments": {
     "pageTitle": "Idara za Kanisa",
@@ -143,7 +189,11 @@
     "leader": "Kiongozi wa Idara",
     "activities": "Shughuli na Programu",
     "contactDept": "Wasiliana na Idara",
-    "joinDept": "Jiunge na Idara Hii"
+    "joinDept": "Jiunge na Idara Hii",
+    "labels": {
+      "loadError": "Hitilafu ya kupakia idara. Jaribu tena.",
+      "empty": "Hakuna idara zilizoongezwa bado."
+    }
   },
   "contact": {
     "pageTitle": "Wasiliana Nasi",
@@ -163,7 +213,14 @@
     "messageSent": "Ujumbe wako umetumwa! Tutakujibu hivi karibuni.",
     "prayerRequest": "Ombi la Maombi",
     "prayerRequestText": "Tuma ombi lako la maombi. Wazee wa kanisa watakuombea.",
-    "followUs": "Tufuate"
+    "followUs": "Tufuate",
+    "labels": {
+      "follow": "Pata Habari Zetu",
+      "thanks": "Asante!",
+      "sendAnother": "Tuma Ujumbe Mwingine",
+      "sending": "Inatuma...",
+      "messagePlaceholder": "Andika ujumbe wako hapa..."
+    }
   },
   "admin": {
     "dashboard": "Dashibodi",

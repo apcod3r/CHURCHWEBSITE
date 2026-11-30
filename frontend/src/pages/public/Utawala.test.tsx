@@ -1,11 +1,12 @@
 import { screen } from '@testing-library/react'
 import { expect, test, vi } from 'vitest'
 import { renderWithProviders } from '../../test/renderWithProviders'
-import { leadersService } from '../../services/content.service'
+import { documentsService, leadersService } from '../../services/content.service'
 import Utawala from './Utawala'
 
 vi.mock('../../services/content.service', () => ({
   leadersService: { list: vi.fn() },
+  documentsService: { list: vi.fn().mockResolvedValue([]) },
 }))
 
 class IO {
@@ -45,4 +46,16 @@ test('Utawala shows no made-up governance documents', async () => {
   await vi.waitFor(() => expect(leadersService.list).toHaveBeenCalled())
   expect(screen.queryByText(/2\.4 MB/)).not.toBeInTheDocument()
   expect(screen.queryByText('Kanuni za Utawala')).not.toBeInTheDocument()
+})
+
+test('Utawala lists the uploaded documents with a working download link', async () => {
+  vi.mocked(leadersService.list).mockResolvedValue([])
+  vi.mocked(documentsService.list).mockResolvedValue([
+    { id: 1, title_sw: 'Katiba ya Kanisa', title_en: 'Church Constitution', description_sw: 'Hati ya msingi',
+      description_en: 'Founding document', file_url: '/media/files/katiba.pdf', file_size: 2_400_000, published: true },
+  ])
+  renderWithProviders(<Utawala />)
+  expect(await screen.findByText('Katiba ya Kanisa')).toBeInTheDocument()
+  expect(screen.getByText(/2\.3 MB/)).toBeInTheDocument()  // 2 400 000 bytes = 2.3 MB (1 MB = 1 048 576 bytes)
+  expect(screen.getByRole('link', { name: /Pakua/ })).toHaveAttribute('href', '/media/files/katiba.pdf')
 })

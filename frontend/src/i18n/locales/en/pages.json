@@ -22,7 +22,13 @@
       "programs": "Programs"
     },
     "upcoming": "Important Events This Week",
-    "upcomingSubtitle": "Don't miss these important church events."
+    "upcomingSubtitle": "Don't miss these important church events.",
+    "heroAlt": "Moravian Church Tanzania",
+    "labels": {
+      "mission": "Mission",
+      "vision": "Vision",
+      "fullHistory": "Full History"
+    }
   },
   "history": {
     "pageTitle": "Church History",
@@ -39,7 +45,11 @@
       "leadership": "Leadership",
       "achievement": "Achievement"
     },
-    "empty": "No history entries yet."
+    "empty": "No history entries yet.",
+    "labels": {
+      "timeline": "Timeline",
+      "leaders": "Leaders"
+    }
   },
   "leadership": {
     "pageTitle": "Leadership & Governance",
@@ -53,7 +63,14 @@
     "constitution": "Church Constitution",
     "policies": "Policies & Guidelines",
     "downloadConstitution": "Download Constitution",
-    "governance": "Governance Documents"
+    "governance": "Governance Documents",
+    "labels": {
+      "loadError": "Could not load the leaders. Please try again.",
+      "email": "Email",
+      "phone": "Phone",
+      "team": "Team",
+      "documents": "Documents"
+    }
   },
   "news": {
     "pageTitle": "News & Announcements",
@@ -72,7 +89,12 @@
     "backToNews": "Back to all news",
     "notFound": "This news article could not be found.",
     "loadError": "The article could not be loaded. Please try again later.",
-    "by": "By"
+    "by": "By",
+    "labels": {
+      "featuredBadge": "FEATURED",
+      "featured": "Featured Article",
+      "loadError": "Could not load the news. Please try again."
+    }
   },
   "programs": {
     "pageTitle": "Programs & Projects",
@@ -90,7 +112,14 @@
     "registerEvent": "Register for Event",
     "sunday": "Sunday",
     "wednesday": "Wednesday",
-    "friday": "Friday"
+    "friday": "Friday",
+    "labels": {
+      "tag": "Programs",
+      "featured": "Featured",
+      "empty": "No programs found.",
+      "calendar": "Calendar",
+      "noEvents": "No events are scheduled soon."
+    }
   },
   "media": {
     "pageTitle": "Media – Broadcasting",
@@ -114,7 +143,13 @@
     "notLive": "We are not live right now",
     "radioUnavailable": "The radio is not available right now.",
     "watchLive": "Watch live",
-    "clickToWatch": "Click to watch"
+    "clickToWatch": "Click to watch",
+    "labels": {
+      "noSermons": "No sermons have been added yet.",
+      "noAlbums": "No albums have been added yet.",
+      "viewAlbum": "View Album",
+      "back": "← Back"
+    }
   },
   "branches": {
     "pageTitle": "Congregations",
@@ -128,7 +163,18 @@
     "services": "Branch Services",
     "serviceTime": "Service Time",
     "branchPrograms": "Branch Programs",
-    "findBranch": "Find a Branch Near You"
+    "findBranch": "Find a Branch Near You",
+    "labels": {
+      "tag": "Congregations",
+      "branches": "Branches",
+      "loadError": "Could not load the branches. Please try again.",
+      "empty": "No branches have been added yet.",
+      "main": "Main Church",
+      "map": "Get Directions",
+      "call": "Call",
+      "connect": "Connect",
+      "near": "We have branches near you. Contact us to find the one that suits you best."
+    }
   },
   "departments": {
     "pageTitle": "Church Departments",
@@ -143,7 +189,11 @@
     "leader": "Department Leader",
     "activities": "Activities & Programs",
     "contactDept": "Contact Department",
-    "joinDept": "Join This Department"
+    "joinDept": "Join This Department",
+    "labels": {
+      "loadError": "Could not load the departments. Please try again.",
+      "empty": "No departments have been added yet."
+    }
   },
   "contact": {
     "pageTitle": "Contact Us",
@@ -163,7 +213,14 @@
     "messageSent": "Your message has been sent! We'll get back to you shortly.",
     "prayerRequest": "Prayer Request",
     "prayerRequestText": "Submit your prayer request. Church elders will pray for you.",
-    "followUs": "Follow Us"
+    "followUs": "Follow Us",
+    "labels": {
+      "follow": "Stay Connected",
+      "thanks": "Thank you!",
+      "sendAnother": "Send Another Message",
+      "sending": "Sending...",
+      "messagePlaceholder": "Write your message here..."
+    }
   },
   "admin": {
     "dashboard": "Dashboard",

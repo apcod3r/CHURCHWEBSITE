@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { motion, AnimatePresence } from 'framer-motion'
 import { MessageCircle, X } from 'lucide-react'
 import { useState } from 'react'
@@ -7,6 +8,7 @@ import { whatsappLink } from '../../utils/siteSettings'
 const WHATSAPP_MESSAGE = 'Habari! Nataka kujua zaidi kuhusu Kanisa la Moravian Tanzania – Jimbo la Kusini Magharibi, Mbeya.'
 
 export default function WhatsAppFAB() {
+  const { t } = useTranslation('common')
   const [open, setOpen] = useState(false)
   const { data } = useSiteSettings()
   // The number comes from the admin's Mipangilio; without one the button is not shown.
@@ -32,11 +34,11 @@ export default function WhatsAppFAB() {
               </div>
               <div>
                 <div className="text-white text-sm font-semibold">WhatsApp</div>
-                <div className="text-xs" style={{ color: 'var(--color-muted)' }}>Kanisa Support</div>
+                <div className="text-xs" style={{ color: 'var(--color-muted)' }}>{t('common:whatsapp.title')}</div>
               </div>
             </div>
             <p className="text-sm mb-4" style={{ color: 'var(--color-muted)' }}>
-              Karibu! Tutakusaidia haraka iwezekanavyo. 🙏
+              {t('common:whatsapp.welcome')}
             </p>
             <a
               href={href}
@@ -46,7 +48,7 @@ export default function WhatsAppFAB() {
               style={{ backgroundColor: '#25d366' }}
             >
               <MessageCircle size={16} />
-              Anza Mazungumzo
+              {t('common:whatsapp.start')}
             </a>
           </motion.div>
         )}

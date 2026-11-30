@@ -69,7 +69,7 @@ export default function Footer() {
               </div>
             </Link>
             <p className="text-sm leading-relaxed mb-6" style={{ color: 'var(--color-muted)' }}>
-              Kanisa la Moravian Tanzania, Jimbo la Kusini Magharibi – Makao Makuu Mbeya. Tukiwafikia watu wote kwa Injili ya Kristo tangu 1891.
+              {t('common:footer.blurb')}
             </p>
 
             {/* Social Links */}
@@ -125,8 +125,9 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Contact Info */}
+          {/* Contact Info (hidden when Mipangilio has none) */}
           <div>
+            {contacts.length > 0 && (<>
             <h3 className="text-white font-semibold text-sm uppercase tracking-widest mb-5"
               style={{ fontFamily: 'var(--font-ui)' }}>
               {t('common.address')}
@@ -143,6 +144,7 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
+            </>)}
           </div>
 
           {/* Working Hours */}
@@ -177,7 +179,7 @@ export default function Footer() {
                 onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = 'white' }}
                 onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = 'var(--color-muted)' }}
               >
-                🔐 {t('footer.adminPanel')}
+                {t('footer.adminPanel')}
               </Link>
             </div>
           </div>

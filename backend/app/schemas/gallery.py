@@ -13,8 +13,8 @@ class PhotoSchema(BaseModel):
 
 
 class GalleryAlbumBase(BaseModel):
-    title_sw: str
-    title_en: str
+    title_sw: str = ""
+    title_en: str = ""
     category: str
     description_sw: Optional[str] = None
     description_en: Optional[str] = None
@@ -36,6 +36,8 @@ class GalleryAlbumUpdate(BaseModel):
     cover_image: Optional[str] = None
     date: Optional[date] = None
     published: Optional[bool] = None
+    # When sent, the album's photos are replaced by this list (add, remove, reorder).
+    photos: Optional[List[PhotoSchema]] = None
 
 
 class GalleryAlbumResponse(TimestampSchema, GalleryAlbumBase):

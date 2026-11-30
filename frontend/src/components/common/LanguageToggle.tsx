@@ -23,7 +23,7 @@ export default function LanguageToggle({ variant = 'pill', className }: Language
   if (variant === 'pill') {
     return (
       <div className={cn('flex items-center gap-1 glass rounded-full p-1', className)}>
-        {(Object.entries(LANGUAGES) as [Language, typeof LANGUAGES[Language]][]).map(([code, { flag }]) => (
+        {(Object.entries(LANGUAGES) as [Language, typeof LANGUAGES[Language]][]).map(([code]) => (
           <button
             key={code}
             onClick={() => switchTo(code)}
@@ -35,7 +35,7 @@ export default function LanguageToggle({ variant = 'pill', className }: Language
             )}
             style={current === code ? { backgroundColor: 'var(--color-accent-600)' } : {}}
           >
-            {flag} {code.toUpperCase()}
+            {code.toUpperCase()}
           </button>
         ))}
       </div>
@@ -50,7 +50,7 @@ export default function LanguageToggle({ variant = 'pill', className }: Language
       >
         <Globe size={16} />
         <span className="text-sm font-medium">
-          {LANGUAGES[current].flag} {current.toUpperCase()}
+          {current.toUpperCase()}
         </span>
       </button>
 
@@ -63,7 +63,7 @@ export default function LanguageToggle({ variant = 'pill', className }: Language
             transition={{ duration: 0.15 }}
             className="absolute right-0 top-full mt-2 glass rounded-xl p-2 min-w-[140px] z-50"
           >
-            {(Object.entries(LANGUAGES) as [Language, typeof LANGUAGES[Language]][]).map(([code, { flag, label }]) => (
+            {(Object.entries(LANGUAGES) as [Language, typeof LANGUAGES[Language]][]).map(([code, { label }]) => (
               <button
                 key={code}
                 onClick={() => switchTo(code)}
@@ -75,7 +75,6 @@ export default function LanguageToggle({ variant = 'pill', className }: Language
                 )}
                 style={current === code ? { backgroundColor: 'rgba(124,58,237,0.2)', color: 'var(--color-accent-400)' } : {}}
               >
-                <span>{flag}</span>
                 <span>{label}</span>
                 {current === code && (
                   <span className="ml-auto w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--color-accent-500)' }} />

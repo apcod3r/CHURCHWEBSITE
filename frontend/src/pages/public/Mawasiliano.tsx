@@ -28,10 +28,10 @@ export default function Mawasiliano() {
   }
 
   const socialLinks = [
-    { label: 'Facebook', color: '#1877f2', emoji: '📘', href: st.facebook_url as string },
-    { label: 'YouTube', color: '#ff0000', emoji: '📺', href: st.youtube_url as string },
-    { label: 'Instagram', color: '#e1306c', emoji: '📸', href: st.instagram_url as string },
-    { label: 'WhatsApp', color: '#25d366', emoji: '💬', href: whatsappLink(st.whatsapp_number) ?? '' },
+    { label: 'Facebook', color: '#1877f2', href: st.facebook_url as string },
+    { label: 'YouTube', color: '#ff0000', href: st.youtube_url as string },
+    { label: 'Instagram', color: '#e1306c', href: st.instagram_url as string },
+    { label: 'WhatsApp', color: '#25d366', href: whatsappLink(st.whatsapp_number) ?? '' },
   ].filter((x) => x.href)
 
   const CONTACT_INFO = [
@@ -78,7 +78,7 @@ export default function Mawasiliano() {
         <div className="absolute inset-0 bg-hero-gradient" />
         <div className="section-container relative z-10 text-center">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <div className="tag mb-5 mx-auto w-fit">Mawasiliano</div>
+            <div className="tag mb-5 mx-auto w-fit">{t('common:nav.contact')}</div>
             <h1 className="section-title text-white mb-4" style={{ fontFamily: 'var(--font-display)' }}>
               {t('pages:contact.pageTitle')}
             </h1>
@@ -100,9 +100,11 @@ export default function Mawasiliano() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
+              {CONTACT_INFO.some((c) => c.value) && (
               <h2 className="section-title text-white mb-8" style={{ fontFamily: 'var(--font-display)' }}>
-                Pata Habari Zetu
+                {t('pages:contact.labels.follow')}
               </h2>
+              )}
               <div className="space-y-4">
                 {CONTACT_INFO.filter((c) => c.value).map(({ icon: Icon, label, value, color }) => (
                   <div key={label} className="card-base p-5 flex gap-4">
@@ -121,25 +123,12 @@ export default function Mawasiliano() {
                 ))}
               </div>
 
-              {/* Map, when a Google Maps link is saved in Mipangilio */}
-              {!!st.map_embed_url && (
-                <div className="mt-6 card-base overflow-hidden">
-                  <iframe
-                    src={st.map_embed_url as string}
-                    title={t('pages:contact.officeAddress')}
-                    className="w-full h-64 border-0"
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                  />
-                </div>
-              )}
-
               {/* Social links (hidden when none are saved) */}
               {socialLinks.length > 0 && (
               <div className="mt-8">
                 <h3 className="text-white font-semibold mb-4">{t('pages:contact.followUs')}</h3>
                 <div className="flex gap-3">
-                  {socialLinks.map(({ label, color, emoji, href }) => (
+                  {socialLinks.map(({ label, color, href }) => (
                     <a
                       key={label}
                       href={href}
@@ -148,7 +137,7 @@ export default function Mawasiliano() {
                       className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 cursor-pointer"
                       style={{ backgroundColor: color + '22', border: `1px solid ${color}44`, color }}
                     >
-                      {emoji} {label}
+                      {label}
                     </a>
                   ))}
                 </div>
@@ -174,14 +163,14 @@ export default function Mawasiliano() {
                     <CheckCircle size={40} className="text-white" />
                   </div>
                   <h3 className="text-white text-2xl font-bold mb-3" style={{ fontFamily: 'var(--font-display)' }}>
-                    Asante!
+                    {t('pages:contact.labels.thanks')}
                   </h3>
                   <p style={{ color: 'var(--color-muted)' }}>{t('pages:contact.messageSent')}</p>
                   <button
                     onClick={() => { setSent(false); setForm({ name: '', email: '', phone: '', subject: '', message: '' }) }}
                     className="btn-outline mt-8"
                   >
-                    Tuma Ujumbe Mwingine
+                    {t('pages:contact.labels.sendAnother')}
                   </button>
                 </motion.div>
               ) : (
@@ -239,7 +228,7 @@ export default function Mawasiliano() {
                         }}
                         onFocus={e => (e.target.style.borderColor = 'var(--color-accent-600)')}
                         onBlur={e => (e.target.style.borderColor = 'rgba(255,255,255,0.08)')}
-                        placeholder="Andika ujumbe wako hapa..."
+                        placeholder={t('pages:contact.labels.messagePlaceholder')}
                       />
                     </div>
                     <button
@@ -250,7 +239,7 @@ export default function Mawasiliano() {
                       {sendMessage.isPending ? (
                         <>
                           <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                          <span>Inatuma...</span>
+                          <span>{t('pages:contact.labels.sending')}</span>
                         </>
                       ) : (
                         <>
@@ -267,25 +256,18 @@ export default function Mawasiliano() {
         </div>
       </section>
 
-      {/* Map placeholder */}
-      <section style={{ backgroundColor: 'var(--color-primary-900)' }} className="h-72 relative overflow-hidden">
-        <div className="absolute inset-0 bg-card-gradient flex items-center justify-center">
-          <div className="text-center">
-            <MapPin size={40} className="mx-auto mb-3" style={{ color: 'var(--color-accent-500)' }} />
-            <p className="text-white font-semibold">{t('pages:contact.mapLocation')}</p>
-            <p className="text-sm mt-1" style={{ color: 'var(--color-muted)' }}>
-              Google Maps itaunganishwa baada ya backend kukamilika
-            </p>
-          </div>
-        </div>
-        {/* Grid overlay */}
-        <div className="absolute inset-0 opacity-[0.05]"
-          style={{
-            backgroundImage: `linear-gradient(rgba(124,58,237,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(124,58,237,0.5) 1px, transparent 1px)`,
-            backgroundSize: '40px 40px',
-          }}
-        />
-      </section>
+      {/* Map, when a Google Maps embed link is saved in Mipangilio (no placeholder otherwise) */}
+      {!!st.map_embed_url && (
+        <section className="h-80 relative overflow-hidden" style={{ backgroundColor: 'var(--color-primary-900)' }}>
+          <iframe
+            src={st.map_embed_url as string}
+            title={t('pages:contact.mapLocation')}
+            className="absolute inset-0 w-full h-full border-0"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </section>
+      )}
     </div>
   )
 }

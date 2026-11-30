@@ -10,8 +10,8 @@ import swAdmin from './locales/sw/admin.json'
 import enAdmin from './locales/en/admin.json'
 
 export const LANGUAGES = {
-  sw: { label: 'Kiswahili', flag: '🇹🇿' },
-  en: { label: 'English', flag: '🇬🇧' },
+  sw: { label: 'Kiswahili' },
+  en: { label: 'English' },
 } as const
 
 export type Language = keyof typeof LANGUAGES

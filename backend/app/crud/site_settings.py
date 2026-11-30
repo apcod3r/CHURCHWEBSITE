@@ -7,6 +7,13 @@ from app.models.site_settings import SiteSettings
 from app.schemas.site_settings import PAIRS, TEXT_FIELDS, URL_FIELDS
 
 
+_MAX_LENGTH = {
+    column.name: column.type.length
+    for column in SiteSettings.__table__.columns
+    if getattr(column.type, "length", None)
+}
+
+
 def _invalid(field: str) -> HTTPException:
     return HTTPException(status_code=422, detail={"code": "invalid_field", "field": field})
 
@@ -15,7 +22,7 @@ def get_site_settings(db: Session) -> SiteSettings:
     """The single settings row; created empty on first read."""
     row = db.get(SiteSettings, 1)
     if row is None:
-        row = SiteSettings(id=1, is_live=False)
+        row = SiteSettings(id=1, is_live=False, theme="dark")
         db.add(row)
         db.commit()
         db.refresh(row)
@@ -25,10 +32,18 @@ def get_site_settings(db: Session) -> SiteSettings:
 def clean_update(data: dict, current: SiteSettings) -> dict:
     """Normalise and validate the fields being changed. Raises 422 naming the field."""
     out = dict(data)
+    if "theme" in out and out["theme"] is None:  # the look can't be emptied, only switched
+        out.pop("theme")
     for field in TEXT_FIELDS:
         if field in out and out[field] is not None:
             value = out[field].strip()
             out[field] = value or None
+
+    # Longer than the column holds: name the field instead of failing with a server error.
+    for field, value in out.items():
+        limit = _MAX_LENGTH.get(field)
+        if limit and isinstance(value, str) and len(value) > limit:
+            raise _invalid(field)
 
     for field in URL_FIELDS:
         value = out.get(field)

@@ -4,6 +4,8 @@ from sqlalchemy.orm import Session
 from app.dependencies import get_db, get_current_active_admin, get_current_user
 from app.crud.user import crud_user
 from app.schemas.user import UserCreate, UserUpdate, UserResponse
+from app.schemas.auth import SetPasswordRequest
+from app.core.security import hash_password
 from app.utils.pagination import paginate, get_skip
 
 router = APIRouter(prefix="/users", tags=["Users"])
@@ -87,3 +89,22 @@ def delete_user(
     _check_can_manage(current_user, target=user)
     crud_user.delete(db, id=user_id)
     return {"detail": "Deleted."}
+
+
+@router.put("/{user_id}/password")
+def set_user_password(
+    user_id: int,
+    payload: SetPasswordRequest,
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_active_admin),
+):
+    """An admin sets a new password for someone who forgot theirs (same rules as other
+    account changes: admins manage editors and viewers, a super admin manages everyone).
+    For your own password use /auth/change-password."""
+    user = crud_user.get(db, user_id)
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found.")
+    _check_can_manage(current_user, target=user)
+    user.hashed_password = hash_password(payload.new_password)
+    db.commit()
+    return {"detail": "Password set."}

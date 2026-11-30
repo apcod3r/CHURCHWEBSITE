@@ -1,172 +1,173 @@
 import { useState } from 'react'
+import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Mail, HeartHandshake, Phone, Trash2, Lock } from 'lucide-react'
-import toast from 'react-hot-toast'
+import { useQueryClient } from '@tanstack/react-query'
+import { Lock, Phone } from 'lucide-react'
 import {
-  useContactMessages, usePrayerRequests, useUpdateMessage, useDeleteMessage,
-  useUpdatePrayer, useDeletePrayer,
+  useContactMessages, usePrayerRequests, useUpdateMessage, useUpdatePrayer,
 } from '../../../hooks/useContent'
+import { contactService } from '../../../services/content.service'
+import { useUndoableRemove } from '../../../lib/undoContext'
+import { friendlyErrorKey } from '../../../lib/friendlyError'
 
-type Row = { [key: string]: unknown; id: number }
+type Row = { id: number; [key: string]: unknown }
+type Kind = 'messages' | 'prayers'
 
-function countUnread(rows: Row[]): number {
-  return rows.filter(isUnread).length
-}
-function isUnread(m: Row): boolean {
-  return !m.is_read
-}
-function countWaiting(rows: Row[]): number {
-  return rows.filter(isWaiting).length
-}
-function isWaiting(p: Row): boolean {
-  return p.status !== 'prayed'
-}
+const STEPS: [Intl.RelativeTimeFormatUnit, number][] = [
+  ['minute', 60], ['hour', 3600], ['day', 86400], ['week', 604800], ['month', 2592000], ['year', 31536000],
+]
 
-function when(value: unknown): string {
-  return typeof value === 'string' ? new Date(value).toLocaleString('sw-KE', { dateStyle: 'medium', timeStyle: 'short' }) : ''
-}
-
-/** Admin: messages from the contact form and prayer requests. */
-export default function InboxAdmin() {
-  // Swahili-only like the rest of the admin until it gets its own language switch.
-  const { i18n } = useTranslation()
-  const t = i18n.getFixedT('sw', 'admin', 'inbox')
-  const [tab, setTab] = useState('messages' as 'messages' | 'prayers')
-
-  const messages = ((useContactMessages().data as Row[] | undefined) ?? [])
-  const prayers = ((usePrayerRequests().data as Row[] | undefined) ?? [])
-  const unread = countUnread(messages)
-  const waiting = countWaiting(prayers)
-
-  return (
-    <div className="max-w-4xl space-y-6">
-      <h1 className="text-2xl font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>{t('title')}</h1>
-
-      <div className="flex gap-2">
-        <TabButton active={tab === 'messages'} onClick={() => setTab('messages')}
-          icon={<Mail size={16} />} label={t('messagesTab')} count={unread} />
-        <TabButton active={tab === 'prayers'} onClick={() => setTab('prayers')}
-          icon={<HeartHandshake size={16} />} label={t('prayersTab')} count={waiting} />
-      </div>
-
-      {tab === 'messages' ? <Messages rows={messages} t={t} /> : <Prayers rows={prayers} t={t} />}
-    </div>
-  )
+/** "3 days ago" / "siku 3 zilizopita", in the screen language. */
+function ago(value: unknown, lang: string, nowText: string): string {
+  if (typeof value !== 'string') return ''
+  const seconds = (new Date(value).getTime() - Date.now()) / 1000
+  if (Math.abs(seconds) < 60) return nowText
+  let unit: Intl.RelativeTimeFormatUnit = 'minute'
+  let size = 60
+  for (const [u, s] of STEPS) {
+    if (Math.abs(seconds) >= s) { unit = u; size = s }
+  }
+  return new Intl.RelativeTimeFormat(lang === 'en' ? 'en' : 'sw', { numeric: 'auto' }).format(Math.round(seconds / size), unit)
 }
 
-type T = (key: string) => string
-
-function TabButton({ active, onClick, icon, label, count }: {
-  active: boolean; onClick: () => void; icon: React.ReactNode; label: string; count: number
-}) {
-  return (
-    <button onClick={onClick}
-      className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium cursor-pointer transition-all"
-      style={active
-        ? { backgroundColor: 'var(--color-accent-700)', color: 'white' }
-        : { backgroundColor: 'rgba(255,255,255,0.05)', color: 'var(--color-muted)' }}>
-      {icon}
-      <span>{label}</span>
-      {count > 0 && (
-        <span className="text-xs px-1.5 rounded-full" style={{ backgroundColor: 'var(--color-crimson-600)', color: 'white' }}>
-          {count}
-        </span>
-      )}
-    </button>
-  )
+function isWaiting(row: Row, kind: Kind) {
+  return kind === 'messages' ? !row.is_read : row.status !== 'prayed'
 }
 
-function Messages({ rows, t }: { rows: Row[]; t: T }) {
+/** Admin inbox: messages from the Contact page, or prayer requests (one kind per page). */
+export default function InboxAdmin({ kind }: { kind: Kind }) {
+  return kind === 'messages' ? <MessagesInbox /> : <PrayersInbox />
+}
+
+function MessagesInbox() {
+  const { data, isLoading, isError } = useContactMessages()
+  return <Inbox kind="messages" data={data} isLoading={isLoading} isError={isError} />
+}
+
+function PrayersInbox() {
+  const { data, isLoading, isError } = usePrayerRequests()
+  return <Inbox kind="prayers" data={data} isLoading={isLoading} isError={isError} />
+}
+
+function Inbox({ kind, data, isLoading, isError }: { kind: Kind; data: unknown; isLoading: boolean; isError: boolean }) {
+  const { t, i18n } = useTranslation('admin')
+  const qc = useQueryClient()
+  const undo = useUndoableRemove()
+  const [tab, setTab] = useState<'all' | 'waiting'>('all')
   const [openId, setOpenId] = useState(null as number | null)
-  const update = useUpdateMessage()
-  const del = useDeleteMessage()
+  const setRead = useUpdateMessage()
+  const setPrayed = useUpdatePrayer()
 
-  if (rows.length === 0) return <Empty text={t('noMessages')} />
+  const rows = ((Array.isArray(data) ? data : []) as Row[]).filter((r) => !undo.isPending(`${kind}:${r.id}`))
+  const waiting = rows.filter((r) => isWaiting(r, kind))
+  const shown = tab === 'waiting' ? waiting : rows
+  const listKey = kind === 'messages' ? ['contact-messages'] : ['prayer-requests']
+  const when = (r: Row) => ago(r.created_at, i18n.language, t('inbox.agoNow'))
 
-  function open(m: Row) {
-    setOpenId(openId === m.id ? null : m.id)
-    if (!m.is_read) update.mutate({ id: m.id, is_read: true })
+  function toggle(r: Row) {
+    setOpenId(openId === r.id ? null : r.id)
+    if (kind === 'messages' && !r.is_read) setRead.mutate({ id: r.id, is_read: true })
   }
 
-  async function remove(id: number) {
-    if (!confirm(t('confirmDelete'))) return
-    try { await del.mutateAsync(id); toast.success(t('deleted')) } catch { toast.error(t('error')) }
+  function remove(r: Row) {
+    undo.remove({
+      key: `${kind}:${r.id}`,
+      label: String(kind === 'messages' ? r.subject : r.name),
+      run: () => (kind === 'messages' ? contactService.removeMessage(r.id) : contactService.removePrayer(r.id)),
+      onDone: () => { void qc.invalidateQueries({ queryKey: listKey }) },
+    })
   }
+
+  const failure = setRead.error ?? setPrayed.error
 
   return (
-    <div className="space-y-3">
-      {rows.map((m) => (
-        <div key={m.id} className="card-base overflow-hidden">
-          <button onClick={() => open(m)} className="w-full text-left p-4 flex items-center gap-3 cursor-pointer">
-            {!m.is_read && <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: 'var(--color-accent-400)' }} />}
-            <div className="flex-1 min-w-0">
-              <div className={`truncate ${m.is_read ? 'text-white/80' : 'text-white font-semibold'}`}>{m.subject as string}</div>
-              <div className="text-xs truncate" style={{ color: 'var(--color-muted)' }}>{m.name as string} · {when(m.created_at)}</div>
-            </div>
-            {!m.is_read && <span className="text-xs px-2 py-0.5 rounded-full" style={{ backgroundColor: 'rgba(124,58,237,0.2)', color: 'var(--color-accent-400)' }}>{t('unread')}</span>}
+    <div className="a-page">
+      <h1 className="a-title">{t(`inbox.${kind}Title`)}</h1>
+      <p className="a-subtitle">{t(`inbox.${kind}Help`)}</p>
+      <div className="a-toolbar">
+        <div role="tablist" className="a-tabs">
+          <button role="tab" type="button" aria-selected={tab === 'all'} className={tab === 'all' ? 'on' : ''} onClick={() => setTab('all')}>
+            {t('inbox.tabsAll')} ({rows.length})
           </button>
-          {openId === m.id && (
-            <div className="px-4 pb-4 space-y-3 border-t border-white/[0.06] pt-3">
-              <p className="text-sm whitespace-pre-line leading-relaxed text-white/90">{m.message as string}</p>
-              <div className="text-xs space-y-1" style={{ color: 'var(--color-muted)' }}>
-                <div>{t('from')}: {m.name as string} · {m.email as string}</div>
-                {!!m.phone && <div className="flex items-center gap-1"><Phone size={11} /> {m.phone as string}</div>}
-              </div>
-              <div className="flex flex-wrap gap-2">
-                <a href={`mailto:${m.email as string}?subject=${encodeURIComponent('Re: ' + (m.subject as string))}`}
-                  className="btn-primary text-xs px-3 py-2">{t('reply')}</a>
-                <button onClick={() => update.mutate({ id: m.id, is_read: false })} className="btn-ghost text-xs px-3 py-2">{t('markUnread')}</button>
-                <button onClick={() => remove(m.id)} className="btn-ghost text-xs px-3 py-2 flex items-center gap-1"
-                  style={{ color: 'var(--color-crimson-400)' }}><Trash2 size={12} /> {t('delete')}</button>
-              </div>
-            </div>
-          )}
+          <button role="tab" type="button" aria-selected={tab === 'waiting'} className={tab === 'waiting' ? 'on' : ''} onClick={() => setTab('waiting')}>
+            {t(kind === 'messages' ? 'inbox.tabsUnread' : 'inbox.tabsWaiting')} ({waiting.length})
+          </button>
         </div>
-      ))}
+      </div>
+      <InboxBody loading={isLoading} failed={isError} empty={shown.length === 0}
+        emptyText={t(kind === 'messages' ? 'inbox.noMessages' : 'inbox.noPrayers')} errorText={t('inbox.loadError')}>
+        {kind === 'messages'
+          ? shown.map((r) => <MessageItem key={r.id} r={r} open={openId === r.id} when={when(r)} onToggle={() => toggle(r)}
+              onUnread={() => setRead.mutate({ id: r.id, is_read: false })} onRemove={() => remove(r)} />)
+          : shown.map((r) => <PrayerItem key={r.id} r={r} when={when(r)} onRemove={() => remove(r)}
+              onToggle={() => setPrayed.mutate({ id: r.id, status: r.status === 'prayed' ? 'pending' : 'prayed' })} />)}
+      </InboxBody>
+      {failure && <p className="a-error" role="alert">{t(friendlyErrorKey(failure))}</p>}
     </div>
   )
 }
 
-function Prayers({ rows, t }: { rows: Row[]; t: T }) {
-  const update = useUpdatePrayer()
-  const del = useDeletePrayer()
-
-  if (rows.length === 0) return <Empty text={t('noPrayers')} />
-
-  async function remove(id: number) {
-    if (!confirm(t('confirmDeletePrayer'))) return
-    try { await del.mutateAsync(id); toast.success(t('deleted')) } catch { toast.error(t('error')) }
-  }
-
+function MessageItem({ r, open, when, onToggle, onUnread, onRemove }: {
+  r: Row; open: boolean; when: string; onToggle: () => void; onUnread: () => void; onRemove: () => void
+}) {
+  const { t } = useTranslation('admin')
+  const mail = `mailto:${String(r.email ?? '')}?subject=${encodeURIComponent(`Re: ${String(r.subject ?? '')}`)}`
   return (
-    <div className="space-y-3">
-      {rows.map((p) => {
-        const prayed = p.status === 'prayed'
-        return (
-          <div key={p.id} className="card-base p-4 space-y-3">
-            <div className="flex items-center gap-2 text-xs" style={{ color: 'var(--color-muted)' }}>
-              <span className="text-white font-medium text-sm">{p.name as string}</span>
-              <span>· {when(p.created_at)}</span>
-              {!!p.is_private && <span className="flex items-center gap-1"><Lock size={11} /> {t('private')}</span>}
-              <span className="ml-auto px-2 py-0.5 rounded-full"
-                style={prayed ? { backgroundColor: 'rgba(16,185,129,0.15)', color: '#34d399' } : { backgroundColor: 'rgba(245,158,11,0.15)', color: 'var(--color-gold-500)' }}>
-                {prayed ? t('prayed') : t('pending')}
-              </span>
-            </div>
-            <p className="text-sm whitespace-pre-line leading-relaxed text-white/90">{p.request as string}</p>
-            <div className="flex flex-wrap gap-2">
-              <button onClick={() => update.mutate({ id: p.id, status: prayed ? 'pending' : 'prayed' })}
-                className="btn-ghost text-xs px-3 py-2">{prayed ? t('markPending') : t('markPrayed')}</button>
-              <button onClick={() => remove(p.id)} className="btn-ghost text-xs px-3 py-2 flex items-center gap-1"
-                style={{ color: 'var(--color-crimson-400)' }}><Trash2 size={12} /> {t('delete')}</button>
-            </div>
+    <div className={`a-inbox-item${r.is_read ? '' : ' unread'}`}>
+      <button type="button" className="a-inbox-head" aria-expanded={open} onClick={onToggle}>
+        <span className="a-inbox-title">{String(r.subject ?? '')}</span>
+        <span className="a-row-meta">{String(r.name ?? '')} · {when}</span>
+        {!r.is_read && <span className="a-pill a-pill-new">{t('inbox.unread')}</span>}
+      </button>
+      {open && (
+        <div className="a-inbox-body">
+          <p className="a-inbox-text">{String(r.message ?? '')}</p>
+          <p className="a-row-meta">{t('inbox.from')}: {String(r.name ?? '')} · {String(r.email ?? '')}</p>
+          {!!r.phone && <p className="a-row-meta"><Phone size={12} aria-hidden="true" /> {String(r.phone)}</p>}
+          <div className="a-row-actions">
+            <a className="a-btn a-btn-primary" href={mail}>{t('inbox.reply')}</a>
+            <button type="button" className="a-btn" onClick={onUnread}>{t('inbox.markUnread')}</button>
+            <button type="button" className="a-btn a-btn-danger" onClick={onRemove}>{t('ui.remove')}</button>
           </div>
-        )
-      })}
+        </div>
+      )}
     </div>
   )
 }
 
-function Empty({ text }: { text: string }) {
-  return <div className="card-base p-10 text-center" style={{ color: 'var(--color-muted)' }}>{text}</div>
+function PrayerItem({ r, when, onToggle, onRemove }: { r: Row; when: string; onToggle: () => void; onRemove: () => void }) {
+  const { t } = useTranslation('admin')
+  const prayed = r.status === 'prayed'
+  return (
+    <div className="a-inbox-item">
+      <div className="a-inbox-head a-inbox-static">
+        <span className="a-inbox-title">{String(r.name ?? '')}</span>
+        <span className="a-row-meta">{when}</span>
+        {!!r.is_private && <span className="a-pill a-pill-private"><Lock size={11} aria-hidden="true" /> {t('inbox.private')}</span>}
+        <span className={`a-pill ${prayed ? 'a-pill-live' : 'a-pill-draft'}`}>{t(prayed ? 'inbox.prayed' : 'inbox.pending')}</span>
+      </div>
+      <div className="a-inbox-body">
+        <p className="a-inbox-text">{String(r.request ?? '')}</p>
+        <div className="a-row-actions">
+          <button type="button" className="a-btn" onClick={onToggle}>{t(prayed ? 'inbox.markPending' : 'inbox.markPrayed')}</button>
+          <button type="button" className="a-btn a-btn-danger" onClick={onRemove}>{t('ui.remove')}</button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function InboxBody({ loading, failed, empty, emptyText, errorText, children }: {
+  loading: boolean; failed: boolean; empty: boolean; emptyText: string; errorText: string; children: ReactNode
+}) {
+  if (loading) {
+    return <div className="a-list">{[0, 1, 2].map((i) => <div key={i} className="a-row a-skeleton" />)}</div>
+  }
+  if (failed) {
+    return <p className="a-state" role="alert">{errorText}</p>
+  }
+  if (empty) {
+    return <p className="a-state">{emptyText}</p>
+  }
+  return <div className="a-inbox">{children}</div>
 }

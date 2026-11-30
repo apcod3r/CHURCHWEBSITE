@@ -1,5 +1,6 @@
 from typing import Optional
 
+from app.core import bilingual
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
@@ -48,6 +49,7 @@ def get_department(
 
 @router.post("/", response_model=DepartmentResponse, dependencies=[Depends(get_current_editor)])
 def create_department(payload: DepartmentCreate, db: Session = Depends(get_db)):
+    bilingual.check(payload.model_dump(), "is_active", ['name', 'description'], [])
     activities = payload.activities
     data = payload.model_dump(exclude={"activities"})
     dept = crud_department.create(db, obj_in=data)
@@ -64,6 +66,7 @@ def update_department(dept_id: int, payload: DepartmentUpdate, db: Session = Dep
     obj = crud_department.get(db, dept_id)
     if not obj:
         raise HTTPException(status_code=404, detail="Department not found.")
+    bilingual.check(bilingual.merged(obj, payload.model_dump(exclude_none=True)), "is_active", ['name', 'description'], [])
     data = payload.model_dump(exclude_none=True, exclude={"activities"})
     if data:
         crud_department.update(db, db_obj=obj, obj_in=data)

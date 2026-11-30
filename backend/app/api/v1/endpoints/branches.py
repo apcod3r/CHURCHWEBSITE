@@ -1,4 +1,5 @@
 from typing import Optional
+from app.core import bilingual
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
@@ -51,6 +52,7 @@ def get_branch(
 
 @router.post("/", response_model=BranchResponse, dependencies=[Depends(get_current_editor)])
 def create_branch(payload: BranchCreate, db: Session = Depends(get_db)):
+    bilingual.check(payload.model_dump(), "is_active", ['location', 'service_time'], [])
     obj = crud_branch.create(db, obj_in=payload.model_dump())
     cache_delete_prefix(_PREFIX)
     return obj
@@ -61,6 +63,7 @@ def update_branch(branch_id: int, payload: BranchUpdate, db: Session = Depends(g
     obj = crud_branch.get(db, branch_id)
     if not obj:
         raise HTTPException(status_code=404, detail="Branch not found.")
+    bilingual.check(bilingual.merged(obj, payload.model_dump(exclude_none=True)), "is_active", ['location', 'service_time'], [])
     updated = crud_branch.update(db, db_obj=obj, obj_in=payload.model_dump(exclude_none=True))
     cache_delete_prefix(_PREFIX)
     return updated

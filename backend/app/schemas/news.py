@@ -1,3 +1,4 @@
+from app.core.html import RichText
 from pydantic import BaseModel
 from typing import Optional
 from datetime import date
@@ -5,12 +6,12 @@ from app.schemas.base import TimestampSchema
 
 
 class NewsBase(BaseModel):
-    title_sw: str
-    title_en: str
-    excerpt_sw: str
-    excerpt_en: str
-    content_sw: str
-    content_en: str
+    title_sw: str = ""
+    title_en: str = ""
+    excerpt_sw: str = ""
+    excerpt_en: str = ""
+    content_sw: RichText = ""
+    content_en: RichText = ""
     category: str
     author: str
     featured: bool = False
@@ -28,8 +29,8 @@ class NewsUpdate(BaseModel):
     title_en: Optional[str] = None
     excerpt_sw: Optional[str] = None
     excerpt_en: Optional[str] = None
-    content_sw: Optional[str] = None
-    content_en: Optional[str] = None
+    content_sw: Optional[RichText] = None
+    content_en: Optional[RichText] = None
     category: Optional[str] = None
     author: Optional[str] = None
     featured: Optional[bool] = None

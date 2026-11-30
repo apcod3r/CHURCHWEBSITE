@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Literal, Optional
 from pydantic import BaseModel
 
 TEXT_FIELDS = (
@@ -35,9 +35,11 @@ class SiteSettingsUpdate(BaseModel):
     history_intro_sw: Optional[str] = None
     history_intro_en: Optional[str] = None
     members_count: Optional[str] = None
+    theme: Optional[Literal["dark", "light"]] = None
 
 
 class SiteSettingsResponse(SiteSettingsUpdate):
     is_live: bool = False
+    theme: Literal["dark", "light"] = "dark"
 
     model_config = {"from_attributes": True}

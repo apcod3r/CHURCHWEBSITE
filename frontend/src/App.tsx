@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
 
 // Layouts
@@ -21,7 +21,22 @@ import Mawasiliano from './pages/public/Mawasiliano'
 // Admin pages
 import AdminLogin from './pages/admin/Login'
 import Dashboard from './pages/admin/Dashboard'
-import ContentEditor from './pages/admin/ContentEditor'
+import NewsAdmin from './pages/admin/sections/NewsAdmin'
+import NewsForm from './pages/admin/sections/NewsForm'
+import EventsAdmin from './pages/admin/sections/EventsAdmin'
+import LeadersAdmin from './pages/admin/sections/LeadersAdmin'
+import ProgramsAdmin from './pages/admin/sections/ProgramsAdmin'
+import BranchesAdmin from './pages/admin/sections/BranchesAdmin'
+import SermonsAdmin from './pages/admin/sections/SermonsAdmin'
+import PhotosAdmin from './pages/admin/sections/PhotosAdmin'
+import UsersAdmin from './pages/admin/sections/UsersAdmin'
+import HeroAdmin from './pages/admin/sections/HeroAdmin'
+import HistoryAdmin from './pages/admin/sections/HistoryAdmin'
+import SettingsAdmin from './pages/admin/sections/SettingsAdmin'
+import DepartmentsAdmin from './pages/admin/sections/DepartmentsAdmin'
+import InboxAdmin from './pages/admin/sections/InboxAdmin'
+import AccountAdmin from './pages/admin/sections/AccountAdmin'
+import DocumentsAdmin from './pages/admin/sections/DocumentsAdmin'
 
 function NotFound() {
   return (
@@ -80,22 +95,32 @@ export default function App() {
         <Route path="/admin" element={<ProtectedRoute />}>
           <Route element={<AdminLayout />}>
             <Route index element={<Dashboard />} />
-            <Route path="news" element={<ContentEditor type="news" />} />
-            <Route path="news/new" element={<ContentEditor type="news" />} />
-            <Route path="events" element={<ContentEditor type="events" />} />
-            <Route path="events/new" element={<ContentEditor type="events" />} />
-            <Route path="leaders" element={<ContentEditor type="leaders" />} />
-            <Route path="leaders/new" element={<ContentEditor type="leaders" />} />
-            <Route path="history" element={<ContentEditor type="history" />} />
-            <Route path="departments" element={<ContentEditor type="departments" />} />
-            <Route path="inbox" element={<ContentEditor type="inbox" />} />
-            <Route path="programs" element={<ContentEditor type="programs" />} />
-            <Route path="branches" element={<ContentEditor type="branches" />} />
-            <Route path="media" element={<ContentEditor type="media" />} />
-            <Route path="gallery" element={<ContentEditor type="gallery" />} />
-            <Route path="users" element={<ContentEditor type="users" />} />
-            <Route path="hero" element={<ContentEditor type="hero" />} />
-            <Route path="settings" element={<ContentEditor type="settings" />} />
+            <Route path="news" element={<NewsAdmin />} />
+            <Route path="news/new" element={<NewsForm />} />
+            <Route path="news/:id" element={<NewsForm />} />
+            <Route path="events" element={<EventsAdmin />} />
+            <Route path="programs" element={<ProgramsAdmin />} />
+            <Route path="sermons" element={<SermonsAdmin />} />
+            <Route path="photos" element={<PhotosAdmin />} />
+            <Route path="live" element={<SettingsAdmin section="live" />} />
+            <Route path="departments" element={<DepartmentsAdmin />} />
+            <Route path="branches" element={<BranchesAdmin />} />
+            <Route path="leaders" element={<LeadersAdmin />} />
+            <Route path="history" element={<HistoryAdmin />} />
+            <Route path="documents" element={<DocumentsAdmin />} />
+            <Route path="front-page" element={<HeroAdmin />} />
+            <Route path="messages" element={<InboxAdmin kind="messages" />} />
+            <Route path="prayers" element={<InboxAdmin kind="prayers" />} />
+            <Route path="settings" element={<SettingsAdmin />} />
+            <Route path="users" element={<UsersAdmin />} />
+            <Route path="account" element={<AccountAdmin />} />
+            {/* Old addresses still work */}
+            <Route path="media" element={<Navigate to="/admin/sermons" replace />} />
+            <Route path="gallery" element={<Navigate to="/admin/photos" replace />} />
+            <Route path="hero" element={<Navigate to="/admin/front-page" replace />} />
+            <Route path="inbox" element={<Navigate to="/admin/messages" replace />} />
+            <Route path="events/new" element={<Navigate to="/admin/events" replace />} />
+            <Route path="leaders/new" element={<Navigate to="/admin/leaders" replace />} />
           </Route>
         </Route>
 

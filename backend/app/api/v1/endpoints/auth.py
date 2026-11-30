@@ -5,10 +5,10 @@ from slowapi import Limiter
 from slowapi.util import get_remote_address
 
 from app.dependencies import get_db, get_current_user
-from app.schemas.auth import LoginRequest, TokenResponse, RefreshRequest
+from app.schemas.auth import LoginRequest, TokenResponse, RefreshRequest, ChangePasswordRequest
 from app.schemas.user import UserResponse
 from app.crud.user import crud_user
-from app.core.security import create_access_token, create_refresh_token, decode_token
+from app.core.security import create_access_token, create_refresh_token, decode_token, hash_password, verify_password
 
 router = APIRouter(prefix="/auth", tags=["Auth"])
 limiter = Limiter(key_func=get_remote_address)
@@ -48,3 +48,19 @@ def refresh(request: Request, payload: RefreshRequest, db: Session = Depends(get
 @router.get("/me", response_model=UserResponse)
 def me(current_user=Depends(get_current_user)):
     return current_user
+
+
+@router.post("/change-password")
+@limiter.limit("5/minute")
+def change_password(
+    request: Request,
+    payload: ChangePasswordRequest,
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user),
+):
+    """Any signed-in user changes their own password; the current one is required."""
+    if not verify_password(payload.current_password, current_user.hashed_password):
+        raise HTTPException(status_code=400, detail={"code": "wrong_password"})
+    current_user.hashed_password = hash_password(payload.new_password)
+    db.commit()
+    return {"detail": "Password changed."}

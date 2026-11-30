@@ -10,6 +10,7 @@ from app.models.sermon import Sermon
 from app.models.gallery import GalleryAlbum
 from app.models.contact import ContactMessage, PrayerRequest
 from app.models.history import HistoryMilestone
+from app.models.document import Document
 
 crud_event = CRUDBase(Event)
 crud_leader = CRUDBase(Leader)
@@ -21,3 +22,4 @@ crud_album = CRUDBase(GalleryAlbum)
 crud_contact = CRUDBase(ContactMessage)
 crud_prayer = CRUDBase(PrayerRequest)
 crud_history = CRUDBase(HistoryMilestone)
+crud_document = CRUDBase(Document)

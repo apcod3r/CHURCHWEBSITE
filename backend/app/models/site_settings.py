@@ -30,3 +30,5 @@ class SiteSettings(TimestampMixin, Base):
     history_intro_sw = Column(Text, nullable=True)
     history_intro_en = Column(Text, nullable=True)
     members_count = Column(String(50), nullable=True)
+    # Public site look: "dark" (the original) or "light" (the white look)
+    theme = Column(String(10), nullable=False, default="dark")

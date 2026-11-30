@@ -84,3 +84,19 @@ def test_map_share_link_rejected_embed_link_accepted(client, auth):
     assert share.json()["detail"]["field"] == "map_embed_url"
     embed = client.put(URL, json={"map_embed_url": "https://www.google.com/maps/embed?pb=!1m18"}, headers=h)
     assert embed.status_code == 200, embed.text
+
+
+def test_too_long_text_names_the_field(client, auth):
+    r = client.put(URL, json={"phone_primary": "1" * 51}, headers=auth("editor"))
+    assert r.status_code == 422
+    assert r.json()["detail"] == {"code": "invalid_field", "field": "phone_primary"}
+
+
+
+def test_theme_defaults_to_dark_and_switches(client, auth):
+    assert client.get(URL).json()["theme"] == "dark"
+    h = auth("editor")
+    r = client.put(URL, json={"theme": "light"}, headers=h)
+    assert r.status_code == 200, r.text
+    assert client.get(URL).json()["theme"] == "light"
+    assert client.put(URL, json={"theme": "purple"}, headers=h).status_code == 422

@@ -55,7 +55,7 @@ export default function Habari() {
         <div className="absolute inset-0 bg-hero-gradient" />
         <div className="section-container relative z-10 text-center">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <div className="tag mb-5 mx-auto w-fit">Habari</div>
+            <div className="tag mb-5 mx-auto w-fit">{t('common:nav.news')}</div>
             <h1 className="section-title text-white mb-4" style={{ fontFamily: 'var(--font-display)' }}>
               {t('pages:news.pageTitle')}
             </h1>
@@ -81,12 +81,12 @@ export default function Habari() {
                       <img src={featured.image as string} alt="" className="w-full h-full object-cover" />
                     ) : (
                       <span className="text-4xl font-bold text-white/10" style={{ fontFamily: 'var(--font-display)' }}>
-                        FEATURED
+                        {t('pages:news.labels.featuredBadge')}
                       </span>
                     )}
                     <div className="absolute inset-0 bg-gradient-to-r from-transparent to-primary-900/50" />
                     <div className="absolute top-4 left-4">
-                      <span className="badge-live">Makala Maarufu</span>
+                      <span className="badge-live">{t('pages:news.labels.featured')}</span>
                     </div>
                   </div>
                   <div className="p-8 flex flex-col justify-center">
@@ -107,7 +107,7 @@ export default function Habari() {
                       </div>
                       <span className="text-sm font-medium flex items-center gap-1"
                         style={{ color: 'var(--color-accent-400)' }}>
-                        Soma Zaidi <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                        {t('common:cta.readMore')} <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                       </span>
                     </div>
                   </div>
@@ -173,7 +173,7 @@ export default function Habari() {
 
           {isError && (
             <div className="text-center py-20">
-              <p style={{ color: 'var(--color-muted)' }}>Hitilafu ya kupakia habari. Jaribu tena.</p>
+              <p style={{ color: 'var(--color-muted)' }}>{t('pages:news.labels.loadError')}</p>
             </div>
           )}
 
@@ -199,7 +199,7 @@ export default function Habari() {
                     <Link to={`/habari/${item.id as number}`}>
                       <div className="h-44 bg-card-gradient flex items-center justify-center relative overflow-hidden">
                         {item.image ? (
-                          <img src={item.image as string} alt="" className="w-full h-full object-cover" />
+                          <img loading="lazy" src={item.image as string} alt="" className="w-full h-full object-cover" />
                         ) : (
                           <span className="text-white/20 font-bold text-xl" style={{ fontFamily: 'var(--font-display)' }}>
                             {item.category as string}
@@ -225,7 +225,7 @@ export default function Habari() {
                         </p>
                         <div className="mt-4 flex items-center gap-1 text-xs font-medium"
                           style={{ color: 'var(--color-accent-400)' }}>
-                          Soma Zaidi <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
+                          {t('common:cta.readMore')} <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
                         </div>
                       </div>
                     </Link>
