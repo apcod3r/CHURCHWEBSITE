@@ -10,6 +10,7 @@ from app.core import bilingual
 from app.dependencies import get_db, get_current_editor
 from app.crud.hero import get_settings, update_settings, get_today_verse, crud_verse
 from app.config import settings as app_settings
+from app.utils.images import NotAnImage, compress_image
 
 router = APIRouter(prefix="/hero", tags=["Hero"])
 verse_router = APIRouter(prefix="/verses", tags=["Verses"])
@@ -125,7 +126,10 @@ async def upload_hero_image(file: UploadFile = File(...), db: Session = Depends(
     if len(contents) > max_bytes:
         raise HTTPException(413, f"File exceeds {app_settings.MAX_UPLOAD_SIZE_MB} MB limit.")
 
-    ext = os.path.splitext(os.path.basename(file.filename or "img"))[1]
+    try:
+        contents, ext = compress_image(contents, file.content_type)
+    except NotAnImage:
+        raise HTTPException(400, "This file is not a picture.")
     filename = f"hero_{uuid.uuid4().hex}{ext}"
     media_dir = os.path.abspath(app_settings.MEDIA_DIR)
     os.makedirs(media_dir, exist_ok=True)
