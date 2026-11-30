@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
 
 // Layouts
@@ -21,7 +21,27 @@ import Mawasiliano from './pages/public/Mawasiliano'
 // Admin pages
 import AdminLogin from './pages/admin/Login'
 import Dashboard from './pages/admin/Dashboard'
-import ContentEditor from './pages/admin/ContentEditor'
+import NewsAdmin from './pages/admin/sections/NewsAdmin'
+import EventsAdmin from './pages/admin/sections/EventsAdmin'
+import LeadersAdmin from './pages/admin/sections/LeadersAdmin'
+import ProgramsAdmin from './pages/admin/sections/ProgramsAdmin'
+import BranchesAdmin from './pages/admin/sections/BranchesAdmin'
+import MediaAdmin from './pages/admin/sections/MediaAdmin'
+import GalleryAdmin from './pages/admin/sections/GalleryAdmin'
+import UsersAdmin from './pages/admin/sections/UsersAdmin'
+import HeroAdmin from './pages/admin/sections/HeroAdmin'
+import HistoryAdmin from './pages/admin/sections/HistoryAdmin'
+import SettingsAdmin from './pages/admin/sections/SettingsAdmin'
+import DepartmentsAdmin from './pages/admin/sections/DepartmentsAdmin'
+import InboxAdmin from './pages/admin/sections/InboxAdmin'
+import AccountAdmin from './pages/admin/sections/AccountAdmin'
+import DocumentsAdmin from './pages/admin/sections/DocumentsAdmin'
+import type { ReactNode } from 'react'
+
+/** Sections not yet rebuilt (admin plan Part D) keep their original dark look. */
+function Legacy({ children }: { children: ReactNode }) {
+  return <div className="a-legacy">{children}</div>
+}
 
 function NotFound() {
   return (
@@ -79,25 +99,33 @@ export default function App() {
         {/* ── Admin routes (protected) ── */}
         <Route path="/admin" element={<ProtectedRoute />}>
           <Route element={<AdminLayout />}>
-            <Route index element={<Dashboard />} />
-            <Route path="news" element={<ContentEditor type="news" />} />
-            <Route path="news/new" element={<ContentEditor type="news" />} />
-            <Route path="events" element={<ContentEditor type="events" />} />
-            <Route path="events/new" element={<ContentEditor type="events" />} />
-            <Route path="leaders" element={<ContentEditor type="leaders" />} />
-            <Route path="leaders/new" element={<ContentEditor type="leaders" />} />
-            <Route path="history" element={<ContentEditor type="history" />} />
-            <Route path="departments" element={<ContentEditor type="departments" />} />
-            <Route path="inbox" element={<ContentEditor type="inbox" />} />
-            <Route path="account" element={<ContentEditor type="account" />} />
-            <Route path="documents" element={<ContentEditor type="documents" />} />
-            <Route path="programs" element={<ContentEditor type="programs" />} />
-            <Route path="branches" element={<ContentEditor type="branches" />} />
-            <Route path="media" element={<ContentEditor type="media" />} />
-            <Route path="gallery" element={<ContentEditor type="gallery" />} />
-            <Route path="users" element={<ContentEditor type="users" />} />
-            <Route path="hero" element={<ContentEditor type="hero" />} />
-            <Route path="settings" element={<ContentEditor type="settings" />} />
+            <Route index element={<Legacy><Dashboard /></Legacy>} />
+            <Route path="news" element={<Legacy><NewsAdmin /></Legacy>} />
+            <Route path="news/new" element={<Legacy><NewsAdmin /></Legacy>} />
+            <Route path="news/:id" element={<Legacy><NewsAdmin /></Legacy>} />
+            <Route path="events" element={<Legacy><EventsAdmin /></Legacy>} />
+            <Route path="programs" element={<Legacy><ProgramsAdmin /></Legacy>} />
+            <Route path="sermons" element={<Legacy><MediaAdmin /></Legacy>} />
+            <Route path="photos" element={<Legacy><GalleryAdmin /></Legacy>} />
+            <Route path="live" element={<Legacy><SettingsAdmin /></Legacy>} />
+            <Route path="departments" element={<Legacy><DepartmentsAdmin /></Legacy>} />
+            <Route path="branches" element={<Legacy><BranchesAdmin /></Legacy>} />
+            <Route path="leaders" element={<Legacy><LeadersAdmin /></Legacy>} />
+            <Route path="history" element={<Legacy><HistoryAdmin /></Legacy>} />
+            <Route path="documents" element={<Legacy><DocumentsAdmin /></Legacy>} />
+            <Route path="front-page" element={<Legacy><HeroAdmin /></Legacy>} />
+            <Route path="messages" element={<Legacy><InboxAdmin initialTab="messages" /></Legacy>} />
+            <Route path="prayers" element={<Legacy><InboxAdmin initialTab="prayers" /></Legacy>} />
+            <Route path="settings" element={<Legacy><SettingsAdmin /></Legacy>} />
+            <Route path="users" element={<Legacy><UsersAdmin /></Legacy>} />
+            <Route path="account" element={<Legacy><AccountAdmin /></Legacy>} />
+            {/* Old addresses still work */}
+            <Route path="media" element={<Navigate to="/admin/sermons" replace />} />
+            <Route path="gallery" element={<Navigate to="/admin/photos" replace />} />
+            <Route path="hero" element={<Navigate to="/admin/front-page" replace />} />
+            <Route path="inbox" element={<Navigate to="/admin/messages" replace />} />
+            <Route path="events/new" element={<Navigate to="/admin/events" replace />} />
+            <Route path="leaders/new" element={<Navigate to="/admin/leaders" replace />} />
           </Route>
         </Route>
 

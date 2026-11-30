@@ -27,11 +27,11 @@ function when(value: unknown): string {
 }
 
 /** Admin: messages from the contact form and prayer requests. */
-export default function InboxAdmin() {
+export default function InboxAdmin({ initialTab = 'messages' }: { initialTab?: 'messages' | 'prayers' }) {
   // Swahili-only like the rest of the admin until it gets its own language switch.
   const { i18n } = useTranslation()
   const t = i18n.getFixedT('sw', 'admin', 'inbox')
-  const [tab, setTab] = useState('messages' as 'messages' | 'prayers')
+  const [tab, setTab] = useState(initialTab)
 
   const messagesQuery = useContactMessages()
   const prayersQuery = usePrayerRequests()

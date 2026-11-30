@@ -289,5 +289,51 @@
       "uploading": "Inapakia picha...",
       "notImage": "Chagua faili la picha (JPG, PNG au WEBP)."
     }
+  },
+  "nav": {
+    "groups": {
+      "content": "Maudhui",
+      "church": "Kanisa",
+      "messages": "Mawasiliano",
+      "system": "Mfumo"
+    },
+    "home": "Mwanzo",
+    "news": "Habari",
+    "events": "Matukio",
+    "programs": "Programu",
+    "sermons": "Mahubiri",
+    "photos": "Picha",
+    "live": "TV na Redio Live",
+    "departments": "Idara",
+    "branches": "Matawi",
+    "leaders": "Viongozi",
+    "history": "Historia",
+    "documents": "Nyaraka",
+    "frontPage": "Ukurasa wa Mbele",
+    "messages": "Ujumbe",
+    "prayers": "Maombi",
+    "settings": "Mipangilio",
+    "users": "Watumiaji",
+    "openMenu": "Fungua menyu",
+    "closeMenu": "Funga menyu",
+    "greeting": "Karibu, {{name}}",
+    "viewSite": "Tazama tovuti",
+    "signOut": "Toka",
+    "changePassword": "Badilisha nenosiri langu",
+    "brand": "Moravian Kusini Magharibi",
+    "panel": "Paneli ya Usimamizi",
+    "mainMenu": "Menyu kuu"
+  },
+  "login": {
+    "title": "Ingia kwenye Paneli",
+    "help": "Tumia barua pepe na nenosiri ulilopewa na msimamizi.",
+    "email": "Barua pepe",
+    "password": "Nenosiri",
+    "show": "Onyesha nenosiri",
+    "hide": "Ficha nenosiri",
+    "submit": "Ingia",
+    "submitting": "Inaingia...",
+    "wrong": "Barua pepe au nenosiri si sahihi. Jaribu tena.",
+    "back": "Rudi kwenye tovuti"
   }
 }

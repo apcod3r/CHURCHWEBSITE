@@ -289,5 +289,51 @@
       "uploading": "Uploading photo...",
       "notImage": "Choose a picture file (JPG, PNG or WEBP)."
     }
+  },
+  "nav": {
+    "groups": {
+      "content": "Content",
+      "church": "Church",
+      "messages": "Messages",
+      "system": "System"
+    },
+    "home": "Home",
+    "news": "News",
+    "events": "Events",
+    "programs": "Programmes",
+    "sermons": "Sermons",
+    "photos": "Photos",
+    "live": "Live TV & Radio",
+    "departments": "Departments",
+    "branches": "Branches",
+    "leaders": "Leaders",
+    "history": "History",
+    "documents": "Documents",
+    "frontPage": "Front Page",
+    "messages": "Messages",
+    "prayers": "Prayer Requests",
+    "settings": "Settings",
+    "users": "Users",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "greeting": "Welcome, {{name}}",
+    "viewSite": "View website",
+    "signOut": "Sign out",
+    "changePassword": "Change my password",
+    "brand": "Moravian South Western",
+    "panel": "Admin Panel",
+    "mainMenu": "Main menu"
+  },
+  "login": {
+    "title": "Sign in to the Panel",
+    "help": "Use the email and password the head admin gave you.",
+    "email": "Email",
+    "password": "Password",
+    "show": "Show password",
+    "hide": "Hide password",
+    "submit": "Sign in",
+    "submitting": "Signing in...",
+    "wrong": "The email or password is not correct. Please try again.",
+    "back": "Back to the website"
   }
 }
