@@ -27,8 +27,8 @@ import EventsAdmin from './pages/admin/sections/EventsAdmin'
 import LeadersAdmin from './pages/admin/sections/LeadersAdmin'
 import ProgramsAdmin from './pages/admin/sections/ProgramsAdmin'
 import BranchesAdmin from './pages/admin/sections/BranchesAdmin'
-import MediaAdmin from './pages/admin/sections/MediaAdmin'
-import GalleryAdmin from './pages/admin/sections/GalleryAdmin'
+import SermonsAdmin from './pages/admin/sections/SermonsAdmin'
+import PhotosAdmin from './pages/admin/sections/PhotosAdmin'
 import UsersAdmin from './pages/admin/sections/UsersAdmin'
 import HeroAdmin from './pages/admin/sections/HeroAdmin'
 import HistoryAdmin from './pages/admin/sections/HistoryAdmin'
@@ -106,8 +106,8 @@ export default function App() {
             <Route path="news/:id" element={<NewsForm />} />
             <Route path="events" element={<EventsAdmin />} />
             <Route path="programs" element={<ProgramsAdmin />} />
-            <Route path="sermons" element={<Legacy><MediaAdmin /></Legacy>} />
-            <Route path="photos" element={<Legacy><GalleryAdmin /></Legacy>} />
+            <Route path="sermons" element={<SermonsAdmin />} />
+            <Route path="photos" element={<PhotosAdmin />} />
             <Route path="live" element={<Legacy><SettingsAdmin /></Legacy>} />
             <Route path="departments" element={<DepartmentsAdmin />} />
             <Route path="branches" element={<BranchesAdmin />} />

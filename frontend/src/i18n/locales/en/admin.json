@@ -516,5 +516,56 @@
       "file_url": "PDF file",
       "sort_order": "Order number (smaller comes first)"
     }
+  },
+  "sermons": {
+    "title": "Sermons",
+    "help": "Recorded sermons shown on the Media page.",
+    "add": "Add Sermon",
+    "newTitle": "Add a sermon",
+    "editTitle": "Change sermon",
+    "confirmTitle": "Remove this sermon?",
+    "confirmBody": "It will leave the website. You will have 10 seconds to undo.",
+    "confirmYes": "Yes, remove",
+    "fields": {
+      "title": "Title",
+      "series": "Series",
+      "preacher": "Preacher",
+      "date": "Date",
+      "scripture": "Scripture",
+      "thumbnail": "Small picture",
+      "video_url": "Link to the YouTube or Facebook video",
+      "audio_url": "Sermon audio (MP3)",
+      "featured": "Show on the home page"
+    },
+    "notVideo": "This link is not a YouTube or Facebook video.",
+    "notMp3": "Choose an MP3 file.",
+    "uploading": "Uploading...",
+    "removeAudio": "Remove audio"
+  },
+  "photos": {
+    "title": "Photos",
+    "help": "Photo albums shown on the Media page.",
+    "add": "Add Album",
+    "newTitle": "Add an album",
+    "editTitle": "Change album",
+    "confirmTitle": "Remove this album?",
+    "confirmBody": "It will leave the website with its photos. You will have 10 seconds to undo.",
+    "confirmYes": "Yes, remove",
+    "fields": {
+      "title": "Album name",
+      "description": "Description",
+      "date": "Date",
+      "category": "Kind",
+      "photos": "Photos in the album"
+    },
+    "add_photos": "Add photos",
+    "uploading": "Uploading photo {{n}} of {{total}}...",
+    "photo": "Photo {{n}}",
+    "removePhoto": "Remove this photo",
+    "up": "Move up",
+    "down": "Move down",
+    "cover": "Cover photo",
+    "count": "{{n}} photos",
+    "none": "No photos in this album yet."
   }
 }

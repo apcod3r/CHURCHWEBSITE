@@ -756,3 +756,11 @@ body {
 .a-login-submit { width: 100%; justify-content: center; margin-top: 8px; }
 .a-login-back { display: block; text-align: center; margin-top: 16px; color: var(--c-muted); font-size: 14px; }
 .a-color { width: 64px; height: 44px; border: 1px solid var(--c-line); border-radius: 10px; background: var(--c-panel); padding: 3px; cursor: pointer; }
+.a-video { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; margin-top: 8px; }
+.a-audio { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.a-file-btn { position: relative; overflow: hidden; align-self: flex-start; }
+.a-file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.a-photo-grid { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.a-photo { background: var(--c-panel2); border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+.a-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+.a-photo-actions { display: flex; gap: 6px; flex-wrap: wrap; }

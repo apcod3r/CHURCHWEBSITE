@@ -516,5 +516,56 @@
       "file_url": "Faili la PDF",
       "sort_order": "Nambari ya mpangilio (ndogo inakuja kwanza)"
     }
+  },
+  "sermons": {
+    "title": "Mahubiri",
+    "help": "Mahubiri yaliyorekodiwa yanayoonekana kwenye ukurasa wa Media.",
+    "add": "Ongeza Mahubiri",
+    "newTitle": "Ongeza mahubiri",
+    "editTitle": "Badilisha mahubiri",
+    "confirmTitle": "Ondoa mahubiri haya?",
+    "confirmBody": "Yataondoka kwenye tovuti. Utakuwa na sekunde 10 za kurudisha.",
+    "confirmYes": "Ndiyo, ondoa",
+    "fields": {
+      "title": "Kichwa",
+      "series": "Mfululizo",
+      "preacher": "Mhubiri",
+      "date": "Tarehe",
+      "scripture": "Andiko",
+      "thumbnail": "Picha ndogo",
+      "video_url": "Kiungo cha video ya YouTube au Facebook",
+      "audio_url": "Sauti ya mahubiri (MP3)",
+      "featured": "Onyesha kwenye ukurasa wa kwanza"
+    },
+    "notVideo": "Kiungo hiki si video ya YouTube wala Facebook.",
+    "notMp3": "Chagua faili la MP3.",
+    "uploading": "Inapakia...",
+    "removeAudio": "Ondoa sauti"
+  },
+  "photos": {
+    "title": "Picha",
+    "help": "Albamu za picha zinazoonekana kwenye ukurasa wa Media.",
+    "add": "Ongeza Albamu",
+    "newTitle": "Ongeza albamu",
+    "editTitle": "Badilisha albamu",
+    "confirmTitle": "Ondoa albamu hii?",
+    "confirmBody": "Itaondoka kwenye tovuti pamoja na picha zake. Utakuwa na sekunde 10 za kurudisha.",
+    "confirmYes": "Ndiyo, ondoa",
+    "fields": {
+      "title": "Jina la albamu",
+      "description": "Maelezo",
+      "date": "Tarehe",
+      "category": "Aina",
+      "photos": "Picha za albamu"
+    },
+    "add_photos": "Ongeza picha",
+    "uploading": "Inapakia picha {{n}} kati ya {{total}}...",
+    "photo": "Picha {{n}}",
+    "removePhoto": "Ondoa picha hii",
+    "up": "Sogeza juu",
+    "down": "Sogeza chini",
+    "cover": "Picha ya jalada",
+    "count": "Picha {{n}}",
+    "none": "Bado hakuna picha kwenye albamu hii."
   }
 }
