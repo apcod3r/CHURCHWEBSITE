@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import { expect, test } from 'vitest'
-import { RichTextView, preview, toPlainText } from './richText'
+import { preview, toPlainText } from './richText'
+import RichTextView from '../components/common/RichTextView'
 
 test('formatted text shows its formatting, and entities read normally', () => {
   render(<RichTextView html={'<p>Upendo <strong>na</strong> huruma &amp; amani</p>'} />)

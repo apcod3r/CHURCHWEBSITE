@@ -3,7 +3,8 @@ import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { useHistory, useLeaders } from '../../hooks/useContent'
 import { l } from '../../utils/lang'
-import { RichTextView, preview } from '../../utils/richText'
+import { preview } from '../../utils/richText'
+import RichTextView from '../../components/common/RichTextView'
 
 type Row = Record<string, unknown>
 

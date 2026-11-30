@@ -37,12 +37,6 @@ import DepartmentsAdmin from './pages/admin/sections/DepartmentsAdmin'
 import InboxAdmin from './pages/admin/sections/InboxAdmin'
 import AccountAdmin from './pages/admin/sections/AccountAdmin'
 import DocumentsAdmin from './pages/admin/sections/DocumentsAdmin'
-import type { ReactNode } from 'react'
-
-/** Sections not yet rebuilt (admin plan Part D) keep their original dark look. */
-function Legacy({ children }: { children: ReactNode }) {
-  return <div className="a-legacy">{children}</div>
-}
 
 function NotFound() {
   return (
@@ -119,7 +113,7 @@ export default function App() {
             <Route path="prayers" element={<InboxAdmin kind="prayers" />} />
             <Route path="settings" element={<SettingsAdmin />} />
             <Route path="users" element={<UsersAdmin />} />
-            <Route path="account" element={<Legacy><AccountAdmin /></Legacy>} />
+            <Route path="account" element={<AccountAdmin />} />
             {/* Old addresses still work */}
             <Route path="media" element={<Navigate to="/admin/sermons" replace />} />
             <Route path="gallery" element={<Navigate to="/admin/photos" replace />} />

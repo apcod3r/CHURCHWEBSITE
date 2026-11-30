@@ -4,7 +4,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Users, Heart, Star, Music, Shield, Globe, Mail, ChevronRight, X } from 'lucide-react'
 import { useDepartments } from '../../hooks/useContent'
 import { l } from '../../utils/lang'
-import { RichTextView, preview } from '../../utils/richText'
+import { preview } from '../../utils/richText'
+import RichTextView from '../../components/common/RichTextView'
 
 const ICON_MAP: Record<string, typeof Users> = {
   Users, Heart, Star, Music, Shield, Globe

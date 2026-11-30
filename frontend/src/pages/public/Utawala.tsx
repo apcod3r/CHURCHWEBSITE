@@ -4,7 +4,8 @@ import { Mail, Phone, Download, FileText } from 'lucide-react'
 import { useLeaders, useDocuments } from '../../hooks/useContent'
 import { formatSize } from '../../lib/fileSize'
 import { l } from '../../utils/lang'
-import { RichTextView, preview } from '../../utils/richText'
+import { preview } from '../../utils/richText'
+import RichTextView from '../../components/common/RichTextView'
 
 export default function Utawala() {
   const { t, i18n } = useTranslation(['common', 'pages'])

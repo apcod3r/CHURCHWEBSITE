@@ -4,7 +4,7 @@ import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, Calendar, User } from 'lucide-react'
 import { useNewsItem } from '../../hooks/useContent'
 import { l } from '../../utils/lang'
-import { RichTextView } from '../../utils/richText'
+import RichTextView from '../../components/common/RichTextView'
 
 function isNotFound(error: unknown): boolean {
   const status = (error as { response?: { status?: number } } | null)?.response?.status

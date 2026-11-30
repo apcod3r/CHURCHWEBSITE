@@ -1,6 +1,4 @@
 [
-  "components/admin/AdminModal.tsx",
-  "components/admin/AdminShell.tsx",
   "components/common/Footer.tsx",
   "components/common/Navbar.tsx",
   "components/common/WhatsAppFAB.tsx",
