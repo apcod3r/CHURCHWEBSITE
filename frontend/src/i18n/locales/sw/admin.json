@@ -419,5 +419,102 @@
       "featured": "Onyesha kwenye ukurasa wa kwanza"
     },
     "confirmYes": "Ndiyo, ondoa"
+  },
+  "leaders": {
+    "title": "Viongozi wa Jimbo",
+    "help": "Viongozi wanaoonekana kwenye ukurasa wa Utawala, na viongozi wa zamani kwenye Historia.",
+    "add": "Ongeza Kiongozi",
+    "newTitle": "Ongeza kiongozi",
+    "editTitle": "Badilisha kiongozi",
+    "confirmTitle": "Ondoa kiongozi huyu?",
+    "confirmBody": "Ataondoka kwenye tovuti. Utakuwa na sekunde 10 za kurudisha.",
+    "confirmYes": "Ndiyo, ondoa",
+    "fields": {
+      "name": "Jina kamili",
+      "role": "Cheo",
+      "bio": "Wasifu",
+      "image": "Picha",
+      "email": "Barua pepe",
+      "phone": "Simu",
+      "sort_order": "Nambari ya mpangilio (ndogo inakuja kwanza)",
+      "is_former": "Kiongozi wa zamani – onyesha kwenye ukurasa wa Historia"
+    },
+    "former": "Kiongozi wa zamani"
+  },
+  "branches": {
+    "title": "Matawi",
+    "help": "Makanisa ya jimbo yanayoonekana kwenye ukurasa wa Shirika.",
+    "add": "Ongeza Tawi",
+    "newTitle": "Ongeza tawi",
+    "editTitle": "Badilisha tawi",
+    "confirmTitle": "Ondoa tawi hili?",
+    "confirmBody": "Litaondoka kwenye tovuti. Utakuwa na sekunde 10 za kurudisha.",
+    "confirmYes": "Ndiyo, ondoa",
+    "fields": {
+      "name": "Jina la kanisa",
+      "location": "Mahali",
+      "service_time": "Saa za ibada",
+      "leader": "Mchungaji",
+      "address": "Anwani",
+      "phone": "Simu",
+      "email": "Barua pepe",
+      "image": "Picha",
+      "map_url": "Kiungo cha Google Maps cha kanisa hili"
+    }
+  },
+  "departments_sec": {
+    "title": "Idara za Kanisa",
+    "help": "Idara zinazoonekana kwenye ukurasa wa Idara.",
+    "add": "Ongeza Idara",
+    "newTitle": "Ongeza idara",
+    "editTitle": "Badilisha idara",
+    "confirmTitle": "Ondoa idara hii?",
+    "confirmBody": "Itaondoka kwenye tovuti. Utakuwa na sekunde 10 za kurudisha.",
+    "confirmYes": "Ndiyo, ondoa",
+    "fields": {
+      "name": "Jina",
+      "description": "Maelezo",
+      "leader": "Kiongozi wa idara",
+      "contact_email": "Barua pepe ya idara",
+      "icon": "Alama",
+      "color": "Rangi",
+      "image": "Picha ya idara",
+      "leader_image": "Picha ya kiongozi"
+    }
+  },
+  "history_sec": {
+    "title": "Historia ya Kanisa",
+    "help": "Matukio ya ratiba ya wakati kwenye ukurasa wa Historia.",
+    "add": "Ongeza Tukio la Kihistoria",
+    "newTitle": "Ongeza tukio",
+    "editTitle": "Badilisha tukio",
+    "confirmTitle": "Ondoa tukio hili?",
+    "confirmBody": "Litaondoka kwenye tovuti. Utakuwa na sekunde 10 za kurudisha.",
+    "confirmYes": "Ndiyo, ondoa",
+    "fields": {
+      "year": "Mwaka",
+      "kind": "Aina (inaweka rangi kwenye ratiba)",
+      "title": "Kichwa",
+      "description": "Maelezo",
+      "image": "Picha",
+      "sort_order": "Nambari ya mpangilio (ndogo inakuja kwanza)"
+    }
+  },
+  "documents_sec": {
+    "title": "Nyaraka za Kanisa",
+    "help": "Katiba, sera na nyaraka nyingine zinazopakuliwa kwenye ukurasa wa Utawala. Faili za PDF tu, hadi MB 10.",
+    "add": "Ongeza Nyaraka",
+    "newTitle": "Ongeza nyaraka",
+    "editTitle": "Badilisha nyaraka",
+    "confirmTitle": "Ondoa nyaraka hii?",
+    "confirmBody": "Itaondoka kwenye tovuti. Utakuwa na sekunde 10 za kurudisha.",
+    "confirmYes": "Ndiyo, ondoa",
+    "fields": {
+      "title": "Jina",
+      "description": "Maelezo mafupi",
+      "file": "Faili la PDF",
+      "file_url": "Faili la PDF",
+      "sort_order": "Nambari ya mpangilio (ndogo inakuja kwanza)"
+    }
   }
 }

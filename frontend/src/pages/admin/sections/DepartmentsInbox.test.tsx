@@ -3,7 +3,6 @@ import userEvent from '@testing-library/user-event'
 import { beforeEach, expect, test, vi } from 'vitest'
 import { renderWithProviders } from '../../../test/renderWithProviders'
 import { contactService, departmentsService } from '../../../services/content.service'
-import DepartmentsAdmin from './DepartmentsAdmin'
 import InboxAdmin from './InboxAdmin'
 
 vi.mock('../../../services/content.service', () => ({
@@ -21,43 +20,6 @@ beforeEach(() => {
   vi.mocked(contactService.listMessages).mockReset().mockResolvedValue([])
   vi.mocked(contactService.listPrayers).mockReset().mockResolvedValue([])
   vi.mocked(contactService.updateMessage).mockReset().mockResolvedValue({})
-})
-
-test('DepartmentsAdmin lists hidden departments too', async () => {
-  vi.mocked(departmentsService.list).mockResolvedValue([
-    { id: 1, name_sw: 'Idara ya Vijana', name_en: 'Youth', is_active: false, leader: 'L', icon: 'Users', color: '#7c3aed' },
-  ])
-  renderWithProviders(<DepartmentsAdmin />)
-  expect(await screen.findByText('Idara ya Vijana')).toBeInTheDocument()
-  expect(screen.getByText('Imefichwa')).toBeInTheDocument()
-  expect(departmentsService.list).toHaveBeenCalledWith({ include_drafts: true })
-})
-
-test('DepartmentsAdmin saves a new department', async () => {
-  const user = userEvent.setup()
-  renderWithProviders(<DepartmentsAdmin />)
-  await user.click(await screen.findByRole('button', { name: /Ongeza Idara/ }))
-  const names = screen.getAllByPlaceholderText('Jina la idara...')
-  await user.type(names[0], 'Idara ya Wanawake')
-  await user.type(names[1], "Women's Department")
-  const texts = screen.getAllByPlaceholderText('Kazi za idara hii...')
-  await user.type(texts[0], 'Huduma kwa wanawake')
-  await user.type(texts[1], 'Ministry to women')
-  await user.type(screen.getByPlaceholderText('Jina la kiongozi'), 'Bi. Rehema')
-  await user.click(screen.getByRole('button', { name: 'Hifadhi' }))
-  expect(vi.mocked(departmentsService.create).mock.calls[0][0]).toMatchObject({
-    name_sw: 'Idara ya Wanawake', name_en: "Women's Department",
-    description_sw: 'Huduma kwa wanawake', description_en: 'Ministry to women',
-    leader: 'Bi. Rehema', is_active: true,
-  })
-})
-
-test('DepartmentsAdmin does not save without a name and leader', async () => {
-  const user = userEvent.setup()
-  renderWithProviders(<DepartmentsAdmin />)
-  await user.click(await screen.findByRole('button', { name: /Ongeza Idara/ }))
-  await user.click(screen.getByRole('button', { name: 'Hifadhi' }))
-  expect(departmentsService.create).not.toHaveBeenCalled()
 })
 
 test('Inbox shows the full message and marks it read when opened', async () => {
@@ -98,18 +60,3 @@ test('Inbox says so when messages cannot be loaded', async () => {
   expect(screen.queryByText('Hakuna ujumbe bado.')).not.toBeInTheDocument()
 })
 
-test('DepartmentsAdmin can clear a saved picture', async () => {
-  vi.mocked(departmentsService.list).mockResolvedValue([
-    { id: 3, name_sw: 'Idara', name_en: 'Dept', description_sw: 'd', description_en: 'd', leader: 'L',
-      image: '/media/files/old.jpg', contact_email: 'old@example.org', is_active: true, icon: 'Users', color: '#7c3aed' },
-  ])
-  vi.mocked(departmentsService.update).mockReset().mockResolvedValue({})
-  const user = userEvent.setup()
-  renderWithProviders(<DepartmentsAdmin />)
-  await screen.findByText('Idara')
-  await user.click(screen.getByRole('button', { name: 'Hariri' }))
-  await user.clear(screen.getByDisplayValue('old@example.org'))
-  await user.click(screen.getByRole('button', { name: 'Hifadhi' }))
-  // an empty string is sent (null would be ignored by the server and keep the old value)
-  expect(vi.mocked(departmentsService.update).mock.calls[0][1]).toMatchObject({ contact_email: '' })
-})

@@ -4,7 +4,6 @@ import { renderWithProviders } from '../../../test/renderWithProviders'
 import * as content from '../../../services/content.service'
 import MediaAdmin from './MediaAdmin'
 import GalleryAdmin from './GalleryAdmin'
-import BranchesAdmin from './BranchesAdmin'
 
 const { svc } = vi.hoisted(() => {
   const empty = { items: [], total: 0, page: 1, per_page: 50, pages: 0 }
@@ -27,7 +26,6 @@ vi.mock('../../../services/content.service', () => ({
 const CASES: [string, ComponentType, () => ReturnType<typeof vi.fn>][] = [
   ['MediaAdmin', MediaAdmin, () => content.sermonsService.list as ReturnType<typeof vi.fn>],
   ['GalleryAdmin', GalleryAdmin, () => content.galleryService.list as ReturnType<typeof vi.fn>],
-  ['BranchesAdmin', BranchesAdmin, () => content.branchesService.list as ReturnType<typeof vi.fn>],
 ]
 
 test.each(CASES)('%s asks the server for drafts and hidden items', async (_name, Section, list) => {

@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { motion } from 'framer-motion'
 import { Mail, Phone, Download, FileText } from 'lucide-react'
 import { useLeaders, useDocuments } from '../../hooks/useContent'
-import { formatSize } from '../admin/sections/DocumentsAdmin'
+import { formatSize } from '../../lib/fileSize'
 import { l } from '../../utils/lang'
 import { RichTextView, preview } from '../../utils/richText'
 

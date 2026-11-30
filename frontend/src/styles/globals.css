@@ -755,3 +755,4 @@ body {
 .a-login-field { margin-top: 20px; }
 .a-login-submit { width: 100%; justify-content: center; margin-top: 8px; }
 .a-login-back { display: block; text-align: center; margin-top: 16px; color: var(--c-muted); font-size: 14px; }
+.a-color { width: 64px; height: 44px; border: 1px solid var(--c-line); border-radius: 10px; background: var(--c-panel); padding: 3px; cursor: pointer; }

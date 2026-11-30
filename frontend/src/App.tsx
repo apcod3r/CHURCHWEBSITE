@@ -109,11 +109,11 @@ export default function App() {
             <Route path="sermons" element={<Legacy><MediaAdmin /></Legacy>} />
             <Route path="photos" element={<Legacy><GalleryAdmin /></Legacy>} />
             <Route path="live" element={<Legacy><SettingsAdmin /></Legacy>} />
-            <Route path="departments" element={<Legacy><DepartmentsAdmin /></Legacy>} />
-            <Route path="branches" element={<Legacy><BranchesAdmin /></Legacy>} />
-            <Route path="leaders" element={<Legacy><LeadersAdmin /></Legacy>} />
-            <Route path="history" element={<Legacy><HistoryAdmin /></Legacy>} />
-            <Route path="documents" element={<Legacy><DocumentsAdmin /></Legacy>} />
+            <Route path="departments" element={<DepartmentsAdmin />} />
+            <Route path="branches" element={<BranchesAdmin />} />
+            <Route path="leaders" element={<LeadersAdmin />} />
+            <Route path="history" element={<HistoryAdmin />} />
+            <Route path="documents" element={<DocumentsAdmin />} />
             <Route path="front-page" element={<Legacy><HeroAdmin /></Legacy>} />
             <Route path="messages" element={<Legacy><InboxAdmin initialTab="messages" /></Legacy>} />
             <Route path="prayers" element={<Legacy><InboxAdmin initialTab="prayers" /></Legacy>} />

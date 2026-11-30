@@ -419,5 +419,102 @@
       "featured": "Show on the home page"
     },
     "confirmYes": "Yes, remove"
+  },
+  "leaders": {
+    "title": "Province Leaders",
+    "help": "Leaders shown on the Leadership page, and former leaders on History.",
+    "add": "Add Leader",
+    "newTitle": "Add a leader",
+    "editTitle": "Change leader",
+    "confirmTitle": "Remove this leader?",
+    "confirmBody": "They will leave the website. You will have 10 seconds to undo.",
+    "confirmYes": "Yes, remove",
+    "fields": {
+      "name": "Full name",
+      "role": "Role",
+      "bio": "Biography",
+      "image": "Photo",
+      "email": "Email",
+      "phone": "Phone",
+      "sort_order": "Order number (smaller comes first)",
+      "is_former": "Former leader – show on the History page"
+    },
+    "former": "Former leader"
+  },
+  "branches": {
+    "title": "Branches",
+    "help": "The province’s churches, shown on the Congregations page.",
+    "add": "Add Branch",
+    "newTitle": "Add a branch",
+    "editTitle": "Change branch",
+    "confirmTitle": "Remove this branch?",
+    "confirmBody": "It will leave the website. You will have 10 seconds to undo.",
+    "confirmYes": "Yes, remove",
+    "fields": {
+      "name": "Church name",
+      "location": "Place",
+      "service_time": "Service times",
+      "leader": "Pastor",
+      "address": "Address",
+      "phone": "Phone",
+      "email": "Email",
+      "image": "Photo",
+      "map_url": "Google Maps link to this church"
+    }
+  },
+  "departments_sec": {
+    "title": "Church Departments",
+    "help": "Departments shown on the Departments page.",
+    "add": "Add Department",
+    "newTitle": "Add a department",
+    "editTitle": "Change department",
+    "confirmTitle": "Remove this department?",
+    "confirmBody": "It will leave the website. You will have 10 seconds to undo.",
+    "confirmYes": "Yes, remove",
+    "fields": {
+      "name": "Name",
+      "description": "Description",
+      "leader": "Department leader",
+      "contact_email": "Department email",
+      "icon": "Icon",
+      "color": "Colour",
+      "image": "Department photo",
+      "leader_image": "Leader photo"
+    }
+  },
+  "history_sec": {
+    "title": "Church History",
+    "help": "The timeline entries on the History page.",
+    "add": "Add History Entry",
+    "newTitle": "Add an entry",
+    "editTitle": "Change entry",
+    "confirmTitle": "Remove this entry?",
+    "confirmBody": "It will leave the website. You will have 10 seconds to undo.",
+    "confirmYes": "Yes, remove",
+    "fields": {
+      "year": "Year",
+      "kind": "Type (sets the colour on the timeline)",
+      "title": "Title",
+      "description": "Description",
+      "image": "Photo",
+      "sort_order": "Order number (smaller comes first)"
+    }
+  },
+  "documents_sec": {
+    "title": "Church Documents",
+    "help": "The constitution, policies and other downloads on the Leadership page. PDF files only, up to 10 MB.",
+    "add": "Add Document",
+    "newTitle": "Add a document",
+    "editTitle": "Change document",
+    "confirmTitle": "Remove this document?",
+    "confirmBody": "It will leave the website. You will have 10 seconds to undo.",
+    "confirmYes": "Yes, remove",
+    "fields": {
+      "title": "Title",
+      "description": "Short description",
+      "file": "PDF file",
+      "file_url": "PDF file",
+      "sort_order": "Order number (smaller comes first)"
+    }
   }
 }
