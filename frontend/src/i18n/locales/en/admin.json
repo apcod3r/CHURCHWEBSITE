@@ -147,7 +147,16 @@
     "private": "Private",
     "close": "Close",
     "loadErrorMessages": "The messages could not be loaded. Please try again.",
-    "loadErrorPrayers": "The prayer requests could not be loaded. Please try again."
+    "loadErrorPrayers": "The prayer requests could not be loaded. Please try again.",
+    "tabsAll": "All",
+    "tabsUnread": "Unread",
+    "tabsWaiting": "Waiting",
+    "messagesTitle": "Messages",
+    "messagesHelp": "Messages sent through the Contact page.",
+    "prayersTitle": "Prayer Requests",
+    "prayersHelp": "Prayer requests sent by visitors.",
+    "loadError": "Could not load. Please try again.",
+    "agoNow": "just now"
   },
   "account": {
     "title": "My Account",

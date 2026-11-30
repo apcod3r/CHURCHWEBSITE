@@ -147,7 +147,16 @@
     "private": "Siri",
     "close": "Funga",
     "loadErrorMessages": "Imeshindwa kupakia ujumbe. Jaribu tena.",
-    "loadErrorPrayers": "Imeshindwa kupakia maombi. Jaribu tena."
+    "loadErrorPrayers": "Imeshindwa kupakia maombi. Jaribu tena.",
+    "tabsAll": "Zote",
+    "tabsUnread": "Havijasomwa",
+    "tabsWaiting": "Yanayosubiri",
+    "messagesTitle": "Ujumbe",
+    "messagesHelp": "Ujumbe uliotumwa kupitia ukurasa wa Mawasiliano.",
+    "prayersTitle": "Maombi",
+    "prayersHelp": "Maombi yaliyotumwa na wageni wa tovuti.",
+    "loadError": "Imeshindwa kupakia. Jaribu tena.",
+    "agoNow": "sasa hivi"
   },
   "account": {
     "title": "Akaunti Yangu",
