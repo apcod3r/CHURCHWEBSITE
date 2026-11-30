@@ -224,5 +224,8 @@
   "roles": {
     "head": "Msimamizi Mkuu",
     "media": "Mhariri wa Media"
+  },
+  "undo": {
+    "removed": "{{label}} imeondolewa"
   }
 }

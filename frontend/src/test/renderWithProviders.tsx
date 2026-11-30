@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { HelmetProvider } from 'react-helmet-async'
 import i18n from '../i18n'
+import { UndoProvider } from '../lib/undo'
 
 export interface RenderOptions {
   route?: string
@@ -19,7 +20,7 @@ export function renderWithProviders(ui: ReactElement, opts: RenderOptions = {}) 
   const result = render(
     <HelmetProvider>
       <QueryClientProvider client={queryClient}>
-        <MemoryRouter initialEntries={[route]}>{ui}</MemoryRouter>
+        <MemoryRouter initialEntries={[route]}><UndoProvider>{ui}</UndoProvider></MemoryRouter>
       </QueryClientProvider>
     </HelmetProvider>,
   )

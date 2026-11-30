@@ -224,5 +224,8 @@
   "roles": {
     "head": "Head admin",
     "media": "Media staff"
+  },
+  "undo": {
+    "removed": "{{label}} removed"
   }
 }
