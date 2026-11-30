@@ -28,10 +28,10 @@ export default function Mawasiliano() {
   }
 
   const socialLinks = [
-    { label: 'Facebook', color: '#1877f2', emoji: '📘', href: st.facebook_url as string },
-    { label: 'YouTube', color: '#ff0000', emoji: '📺', href: st.youtube_url as string },
-    { label: 'Instagram', color: '#e1306c', emoji: '📸', href: st.instagram_url as string },
-    { label: 'WhatsApp', color: '#25d366', emoji: '💬', href: whatsappLink(st.whatsapp_number) ?? '' },
+    { label: 'Facebook', color: '#1877f2', href: st.facebook_url as string },
+    { label: 'YouTube', color: '#ff0000', href: st.youtube_url as string },
+    { label: 'Instagram', color: '#e1306c', href: st.instagram_url as string },
+    { label: 'WhatsApp', color: '#25d366', href: whatsappLink(st.whatsapp_number) ?? '' },
   ].filter((x) => x.href)
 
   const CONTACT_INFO = [
@@ -128,7 +128,7 @@ export default function Mawasiliano() {
               <div className="mt-8">
                 <h3 className="text-white font-semibold mb-4">{t('pages:contact.followUs')}</h3>
                 <div className="flex gap-3">
-                  {socialLinks.map(({ label, color, emoji, href }) => (
+                  {socialLinks.map(({ label, color, href }) => (
                     <a
                       key={label}
                       href={href}
@@ -137,7 +137,7 @@ export default function Mawasiliano() {
                       className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 cursor-pointer"
                       style={{ backgroundColor: color + '22', border: `1px solid ${color}44`, color }}
                     >
-                      {emoji} {label}
+                      {label}
                     </a>
                   ))}
                 </div>

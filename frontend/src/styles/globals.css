@@ -42,9 +42,9 @@
   --color-muted: #94a3b8;
 
   /* --- Typography --- */
-  --font-display: 'Playfair Display', Georgia, serif;
-  --font-body: 'Inter', system-ui, sans-serif;
-  --font-ui: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-display: 'Literata', Georgia, serif;
+  --font-body: 'Source Sans 3', system-ui, sans-serif;
+  --font-ui: 'Source Sans 3', system-ui, sans-serif;
 
   /* --- Spacing --- */
   --spacing-section: 5rem;

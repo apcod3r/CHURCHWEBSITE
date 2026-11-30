@@ -1,6 +1,6 @@
 import { type ReactNode, useState, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, Languages, CheckCircle2, AlertCircle, Upload, ImageIcon, Trash2 } from 'lucide-react'
+import { X, Languages, CheckCircle2, AlertCircle, Upload, ImageIcon, Trash2, Pencil } from 'lucide-react'
 import { translateText } from '../../services/content.service'
 import { api } from '../../services/api'
 
@@ -226,7 +226,7 @@ export function BilingualRow({
     <div className="space-y-2">
       <div className="grid sm:grid-cols-2 gap-3">
         {/* SW side */}
-        <FormField label={labelSw ?? '🇹🇿 Kiswahili'}>
+        <FormField label={labelSw ?? 'Kiswahili'}>
           <Comp value={sw} onChange={onSwChange} placeholder={`${placeholder ?? ''}...`} rows={rows} />
         </FormField>
 
@@ -235,7 +235,7 @@ export function BilingualRow({
           <div className="flex items-center justify-between mb-1.5">
             <label className="text-xs font-semibold uppercase tracking-wider"
               style={{ color: 'var(--color-muted)', fontFamily: 'var(--font-ui)' }}>
-              {labelEn ?? '🇬🇧 English'}
+              {labelEn ?? 'English'}
             </label>
             <button
               type="button"
@@ -464,8 +464,9 @@ export function RowActions({
         style={{ backgroundColor: 'rgba(124,58,237,0.15)', color: 'var(--color-accent-400)' }}
         onMouseEnter={e => (e.currentTarget.style.backgroundColor = 'rgba(124,58,237,0.3)')}
         onMouseLeave={e => (e.currentTarget.style.backgroundColor = 'rgba(124,58,237,0.15)')}
+        aria-label="Hariri" title="Hariri"
       >
-        ✎
+        <Pencil size={14} />
       </button>
       <button
         onClick={onDelete}
@@ -473,8 +474,9 @@ export function RowActions({
         style={{ backgroundColor: 'rgba(220,38,38,0.15)', color: 'var(--color-crimson-400)' }}
         onMouseEnter={e => (e.currentTarget.style.backgroundColor = 'rgba(220,38,38,0.3)')}
         onMouseLeave={e => (e.currentTarget.style.backgroundColor = 'rgba(220,38,38,0.15)')}
+        aria-label="Futa" title="Futa"
       >
-        ✕
+        <Trash2 size={14} />
       </button>
     </div>
   )

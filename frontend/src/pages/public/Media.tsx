@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Play, Radio, Image, Tv, ExternalLink, Clock, ChevronRight } from 'lucide-react'
+import { Play, Radio, Image, Tv, ExternalLink, Clock, ChevronRight, MonitorPlay } from 'lucide-react'
 import { useSermons, useGallery, useSiteSettings } from '../../hooks/useContent'
 import { useLocation } from 'react-router-dom'
 import Pagination from '../../components/ui/Pagination'
@@ -130,12 +130,12 @@ export default function Media() {
                   </div>
                   <div className="grid sm:grid-cols-2 gap-4">
                     {[
-                      { icon: '▶', label: t('pages:media.watchOnYouTube'), color: '#ff0000', href: st.youtube_url as string },
-                      { icon: '👍', label: t('pages:media.watchOnFacebook'), color: '#1877f2', href: st.facebook_url as string },
-                    ].filter((x) => x.href).map(({ icon, label, color, href }) => (
+                      { icon: Play, label: t('pages:media.watchOnYouTube'), color: '#ff0000', href: st.youtube_url as string },
+                      { icon: MonitorPlay, label: t('pages:media.watchOnFacebook'), color: '#1877f2', href: st.facebook_url as string },
+                    ].filter((x) => x.href).map(({ icon: Icon, label, color, href }) => (
                       <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="card-base p-5 flex items-center gap-4 group">
-                        <div className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl" style={{ backgroundColor: color + '22' }}>
-                          {icon}
+                        <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ backgroundColor: color + '22' }}>
+                          <Icon size={20} style={{ color }} />
                         </div>
                         <div className="flex-1">
                           <div className="text-white font-semibold text-sm mb-1">{label}</div>
@@ -226,7 +226,7 @@ export default function Media() {
                             <div className="flex-1 min-w-0">
                               <h3 className="text-white font-semibold text-sm mb-1 leading-snug">{l(sermon, 'title', lang)}</h3>
                               <p className="text-xs mb-2" style={{ color: 'var(--color-accent-400)' }}>{sermon.preacher as string}</p>
-                              {!!sermon.scripture && <p className="text-xs mb-2" style={{ color: 'var(--color-muted)' }}>📖 {sermon.scripture as string}</p>}
+                              {!!sermon.scripture && <p className="text-xs mb-2" style={{ color: 'var(--color-muted)' }}>{sermon.scripture as string}</p>}
                               <div className="flex items-center gap-3 text-xs" style={{ color: 'var(--color-muted)' }}>
                                 {!!sermon.duration && (
                                   <span className="flex items-center gap-1">

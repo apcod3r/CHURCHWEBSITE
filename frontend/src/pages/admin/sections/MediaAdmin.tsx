@@ -85,9 +85,9 @@ export default function MediaAdmin() {
                 </p>
                 <div className="flex items-center gap-3 mt-3 pt-3 border-t border-white/[0.06]">
                   {item.video_url && <a href={item.video_url} target="_blank" rel="noopener noreferrer"
-                    className="text-xs" style={{ color: 'var(--color-accent-400)' }}>▶ Video</a>}
+                    className="text-xs" style={{ color: 'var(--color-accent-400)' }}>Video</a>}
                   {item.audio_url && <a href={item.audio_url} target="_blank" rel="noopener noreferrer"
-                    className="text-xs" style={{ color: 'var(--color-gold-400)' }}>🎵 Sauti</a>}
+                    className="text-xs" style={{ color: 'var(--color-gold-400)' }}>Sauti</a>}
                 </div>
               </div>
             </motion.div>

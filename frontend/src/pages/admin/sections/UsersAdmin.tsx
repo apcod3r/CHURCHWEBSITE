@@ -163,7 +163,7 @@ export default function UsersAdmin() {
         </FormField>
 
         <p className="text-xs p-3 rounded-xl" style={{ backgroundColor: 'rgba(124,58,237,0.1)', color: 'var(--color-accent-400)' }}>
-          💡 Mtumiaji ataweza kubadilisha nywila yake baada ya kuingia mara ya kwanza.
+          Mtumiaji ataweza kubadilisha nywila yake baada ya kuingia mara ya kwanza.
         </p>
       </AdminModal>
 

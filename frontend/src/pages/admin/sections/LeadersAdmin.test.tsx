@@ -37,7 +37,7 @@ test('saves the former-leader switch', async () => {
   const user = userEvent.setup()
   renderWithProviders(<LeadersAdmin />)
   await screen.findByText('Mch. Daudi')
-  await user.click(screen.getByRole('button', { name: '✎' }))
+  await user.click(screen.getByRole('button', { name: 'Hariri' }))
   const toggle = screen
     .getByText('Kiongozi wa zamani – onyesha kwenye ukurasa wa Historia')
     .closest('label')!

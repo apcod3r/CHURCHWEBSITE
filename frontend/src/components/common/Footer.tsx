@@ -179,7 +179,7 @@ export default function Footer() {
                 onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = 'white' }}
                 onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = 'var(--color-muted)' }}
               >
-                🔐 {t('footer.adminPanel')}
+                {t('footer.adminPanel')}
               </Link>
             </div>
           </div>

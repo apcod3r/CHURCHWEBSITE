@@ -75,7 +75,7 @@ export default function Dashboard() {
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div>
             <h1 className="text-3xl font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
-              Karibu, {user?.name ?? 'Admin'} 👋
+              Karibu, {user?.name ?? 'Admin'}
             </h1>
             <p style={{ color: 'var(--color-muted)' }}>
               Kanisa la Moravian Tanzania – Jimbo la Kusini Magharibi &nbsp;·&nbsp;

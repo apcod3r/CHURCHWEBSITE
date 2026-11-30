@@ -107,7 +107,7 @@ test('DepartmentsAdmin can clear a saved picture', async () => {
   const user = userEvent.setup()
   renderWithProviders(<DepartmentsAdmin />)
   await screen.findByText('Idara')
-  await user.click(screen.getByRole('button', { name: '✎' }))
+  await user.click(screen.getByRole('button', { name: 'Hariri' }))
   await user.clear(screen.getByDisplayValue('old@example.org'))
   await user.click(screen.getByRole('button', { name: 'Hifadhi' }))
   // an empty string is sent (null would be ignored by the server and keep the old value)

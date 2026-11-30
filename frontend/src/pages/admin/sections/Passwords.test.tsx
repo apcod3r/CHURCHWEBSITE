@@ -64,7 +64,7 @@ test('an admin sets a new password for a staff member', async () => {
   const user = userEvent.setup()
   renderWithProviders(<UsersAdmin />)
   await screen.findByText('Mhariri')
-  await user.click(screen.getByRole('button', { name: '✎' }))
+  await user.click(screen.getByRole('button', { name: 'Hariri' }))
   await user.type(screen.getByLabelText('Nenosiri jipya'), 'imewekwa-na-admin')
   await user.click(screen.getByRole('button', { name: 'Hifadhi' }))
   expect(usersService.setPassword).toHaveBeenCalledWith(7, 'imewekwa-na-admin')

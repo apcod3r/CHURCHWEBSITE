@@ -108,7 +108,7 @@ export default function BranchesAdmin() {
               {item.map_url && (
                 <a href={item.map_url} target="_blank" rel="noopener noreferrer"
                   className="text-xs mb-3 block" style={{ color: 'var(--color-accent-400)' }}>
-                  📍 Tazama Ramani
+                  Tazama Ramani
                 </a>
               )}
               <div className="pt-3 border-t border-white/[0.06]">

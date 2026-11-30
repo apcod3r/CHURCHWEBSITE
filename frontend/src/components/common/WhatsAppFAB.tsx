@@ -36,7 +36,7 @@ export default function WhatsAppFAB() {
               </div>
             </div>
             <p className="text-sm mb-4" style={{ color: 'var(--color-muted)' }}>
-              Karibu! Tutakusaidia haraka iwezekanavyo. 🙏
+              Karibu! Tutakusaidia haraka iwezekanavyo.
             </p>
             <a
               href={href}
