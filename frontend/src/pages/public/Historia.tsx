@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { useHistory, useLeaders } from '../../hooks/useContent'
 import { l } from '../../utils/lang'
+import { RichTextView, preview } from '../../utils/richText'
 
 type Row = Record<string, unknown>
 
@@ -61,9 +62,9 @@ function TimelineItem({ milestone, index }: { milestone: Row; index: number }) {
         <h3 className="text-white font-semibold text-lg mb-2" style={{ fontFamily: 'var(--font-display)' }}>
           {l(milestone, 'title', lang)}
         </h3>
-        <p className="text-sm leading-relaxed" style={{ color: 'var(--color-muted)' }}>
-          {l(milestone, 'description', lang)}
-        </p>
+        <div className="text-sm leading-relaxed" style={{ color: 'var(--color-muted)' }}>
+          <RichTextView html={l(milestone, 'description', lang)} />
+        </div>
       </motion.div>
 
       {/* Center dot */}
@@ -148,7 +149,7 @@ export default function Historia() {
                 <h3 className="text-white font-semibold text-lg mb-1">{leader.name as string}</h3>
                 <p className="text-sm mb-3" style={{ color: 'var(--color-accent-400)' }}>{l(leader, 'role', lang)}</p>
                 <p className="text-sm leading-relaxed" style={{ color: 'var(--color-muted)' }}>
-                  {l(leader, 'bio', lang).length > 100 ? `${l(leader, 'bio', lang).substring(0, 100)}...` : l(leader, 'bio', lang)}
+                  {preview(l(leader, 'bio', lang), 100)}
                 </p>
               </motion.div>
             ))}

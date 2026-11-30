@@ -1,5 +1,6 @@
 from datetime import date
 from typing import Optional
+from app.core import bilingual
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
@@ -55,6 +56,7 @@ def get_event(
 
 @router.post("/", response_model=EventResponse, dependencies=[Depends(get_current_editor)])
 def create_event(payload: EventCreate, db: Session = Depends(get_db)):
+    bilingual.check(payload.model_dump(), "published", ['title', 'description', 'location'], [])
     obj = crud_event.create(db, obj_in=payload.model_dump())
     cache_delete_prefix(_PREFIX)
     return obj
@@ -65,6 +67,7 @@ def update_event(event_id: int, payload: EventUpdate, db: Session = Depends(get_
     obj = crud_event.get(db, event_id)
     if not obj:
         raise HTTPException(status_code=404, detail="Event not found.")
+    bilingual.check(bilingual.merged(obj, payload.model_dump(exclude_none=True)), "published", ['title', 'description', 'location'], [])
     updated = crud_event.update(db, db_obj=obj, obj_in=payload.model_dump(exclude_none=True))
     cache_delete_prefix(_PREFIX)
     return updated

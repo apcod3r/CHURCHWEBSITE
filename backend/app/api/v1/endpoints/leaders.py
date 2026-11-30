@@ -1,5 +1,6 @@
 from typing import Optional
 
+from app.core import bilingual
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
@@ -52,6 +53,7 @@ def get_leader(
 
 @router.post("/", response_model=LeaderResponse, dependencies=[Depends(get_current_editor)])
 def create_leader(payload: LeaderCreate, db: Session = Depends(get_db)):
+    bilingual.check(payload.model_dump(), "is_active", ['role', 'bio'], [])
     obj = crud_leader.create(db, obj_in=payload.model_dump())
     cache_delete_prefix(_PREFIX)
     return obj
@@ -62,6 +64,7 @@ def update_leader(leader_id: int, payload: LeaderUpdate, db: Session = Depends(g
     obj = crud_leader.get(db, leader_id)
     if not obj:
         raise HTTPException(status_code=404, detail="Leader not found.")
+    bilingual.check(bilingual.merged(obj, payload.model_dump(exclude_none=True)), "is_active", ['role', 'bio'], [])
     updated = crud_leader.update(db, db_obj=obj, obj_in=payload.model_dump(exclude_none=True))
     cache_delete_prefix(_PREFIX)
     return updated

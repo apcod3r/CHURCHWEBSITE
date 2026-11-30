@@ -5,6 +5,7 @@ import { Clock, User } from 'lucide-react'
 import { usePrograms, useEvents } from '../../hooks/useContent'
 import Pagination from '../../components/ui/Pagination'
 import { l } from '../../utils/lang'
+import { preview } from '../../utils/richText'
 
 const CATS = ['Zote', 'kanisa', 'vijana', 'wanawake', 'jamii']
 const PER_PAGE = 12
@@ -121,7 +122,7 @@ export default function Programu() {
                           {l(prog, 'title', lang)}
                         </h3>
                         <p className="text-sm leading-relaxed mb-5" style={{ color: 'var(--color-muted)' }}>
-                          {l(prog, 'description', lang).substring(0, 120)}...
+                          {preview(l(prog, 'description', lang), 120)}
                         </p>
                         <div className="space-y-2 pt-4 border-t border-white/[0.06]">
                           <div className="flex items-center gap-2 text-xs" style={{ color: 'var(--color-muted)' }}>
@@ -203,7 +204,7 @@ export default function Programu() {
                       {l(event, 'title', lang)}
                     </h3>
                     <p className="text-xs mb-2" style={{ color: 'var(--color-muted)' }}>
-                      {l(event, 'description', lang).substring(0, 60)}...
+                      {preview(l(event, 'description', lang), 60)}
                     </p>
                     <div className="flex items-center gap-3 text-xs" style={{ color: 'var(--color-muted)' }}>
                       <span className="flex items-center gap-1">

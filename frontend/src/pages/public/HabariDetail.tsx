@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, Calendar, User } from 'lucide-react'
 import { useNewsItem } from '../../hooks/useContent'
 import { l } from '../../utils/lang'
+import { RichTextView } from '../../utils/richText'
 
 function isNotFound(error: unknown): boolean {
   const status = (error as { response?: { status?: number } } | null)?.response?.status
@@ -107,9 +108,9 @@ export default function HabariDetail() {
               />
             )}
             <div className="card-base p-8">
-              <p className="whitespace-pre-line leading-relaxed text-base" style={{ color: 'var(--color-muted)' }}>
-                {l(article, 'content', lang)}
-              </p>
+              <div className="leading-relaxed text-base" style={{ color: 'var(--color-muted)' }}>
+                <RichTextView html={l(article, 'content', lang)} />
+              </div>
             </div>
             <div className="mt-10">
               <BackLink label={t('pages:news.backToNews')} />

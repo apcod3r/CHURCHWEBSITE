@@ -1,5 +1,6 @@
 from typing import Optional
 
+from app.core import bilingual
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
@@ -53,6 +54,7 @@ def get_history(
 
 @router.post("/", response_model=HistoryResponse, dependencies=[Depends(get_current_editor)])
 def create_history(payload: HistoryCreate, db: Session = Depends(get_db)):
+    bilingual.check(payload.model_dump(), "published", ['title', 'description'], [])
     obj = crud_history.create(db, obj_in=payload.model_dump())
     cache_delete_prefix(_PREFIX)
     return obj
@@ -63,6 +65,7 @@ def update_history(milestone_id: int, payload: HistoryUpdate, db: Session = Depe
     obj = crud_history.get(db, milestone_id)
     if not obj:
         raise HTTPException(status_code=404, detail="History entry not found.")
+    bilingual.check(bilingual.merged(obj, payload.model_dump(exclude_none=True)), "published", ['title', 'description'], [])
     updated = crud_history.update(db, db_obj=obj, obj_in=payload.model_dump(exclude_unset=True))
     cache_delete_prefix(_PREFIX)
     return updated

@@ -5,11 +5,11 @@ from app.schemas.base import TimestampSchema
 
 class BranchBase(BaseModel):
     name: str
-    location_sw: str
-    location_en: str
+    location_sw: str = ""
+    location_en: str = ""
     leader: str
-    service_time_sw: str
-    service_time_en: str
+    service_time_sw: str = ""
+    service_time_en: str = ""
     is_active: bool = True
     address: Optional[str] = None
     phone: Optional[str] = None

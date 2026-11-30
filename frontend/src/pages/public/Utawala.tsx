@@ -4,6 +4,7 @@ import { Mail, Phone, Download, FileText } from 'lucide-react'
 import { useLeaders, useDocuments } from '../../hooks/useContent'
 import { formatSize } from '../admin/sections/DocumentsAdmin'
 import { l } from '../../utils/lang'
+import { RichTextView, preview } from '../../utils/richText'
 
 export default function Utawala() {
   const { t, i18n } = useTranslation(['common', 'pages'])
@@ -96,9 +97,9 @@ export default function Utawala() {
                 </h2>
                 <p className="text-lg mb-1" style={{ color: 'var(--color-accent-400)' }}>{l(seniorLeader, 'role', lang)}</p>
                 <div className="divider-accent mb-6" />
-                <p className="leading-relaxed mb-6" style={{ color: 'var(--color-muted)' }}>
-                  {l(seniorLeader, 'bio', lang)}
-                </p>
+                <div className="leading-relaxed mb-6" style={{ color: 'var(--color-muted)' }}>
+                  <RichTextView html={l(seniorLeader, 'bio', lang)} />
+                </div>
                 <div className="flex gap-3">
                   {!!seniorLeader.email && (
                     <a href={`mailto:${seniorLeader.email as string}`} className="btn-outline flex items-center gap-2 text-sm">
@@ -150,7 +151,7 @@ export default function Utawala() {
                     </div>
                   </div>
                   <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--color-muted)' }}>
-                    {l(leader, 'bio', lang).substring(0, 120)}...
+                    {preview(l(leader, 'bio', lang), 120)}
                   </p>
                   {!!leader.email && (
                     <div className="flex gap-3 pt-3 border-t border-white/[0.06]">

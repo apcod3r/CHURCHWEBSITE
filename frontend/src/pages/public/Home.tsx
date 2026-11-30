@@ -10,6 +10,7 @@ import {
 import { useNews, useEvents, usePrograms, useHeroSettings, useBranches, useSiteSettings } from '../../hooks/useContent'
 import { parseCount } from '../../utils/siteSettings'
 import { l } from '../../utils/lang'
+import { preview } from '../../utils/richText'
 import { HeroSlider, HeroVideo } from '../../components/home/HeroBackground'
 
 const EASE_SPRING = [0.22, 1, 0.36, 1] as [number, number, number, number]
@@ -390,7 +391,7 @@ export default function Home() {
                       {l(prog, 'title', lang)}
                     </h3>
                     <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--color-muted)' }}>
-                      {l(prog, 'description', lang).substring(0, 100)}...
+                      {preview(l(prog, 'description', lang), 100)}
                     </p>
                     <div className="flex items-center gap-2 text-xs" style={{ color: 'var(--color-muted)' }}>
                       <Clock size={12} style={{ color: 'var(--color-accent-400)' }} />
@@ -448,7 +449,7 @@ export default function Home() {
                     </div>
                     <h3 className="text-white font-semibold text-base mb-2">{l(event, 'title', lang)}</h3>
                     <p className="text-sm mb-4" style={{ color: 'var(--color-muted)' }}>
-                      {l(event, 'description', lang).substring(0, 100)}...
+                      {preview(l(event, 'description', lang), 100)}
                     </p>
                     <div className="space-y-1.5">
                       <div className="flex items-center gap-2 text-xs" style={{ color: 'var(--color-muted)' }}>

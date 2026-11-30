@@ -13,8 +13,8 @@ class PhotoSchema(BaseModel):
 
 
 class GalleryAlbumBase(BaseModel):
-    title_sw: str
-    title_en: str
+    title_sw: str = ""
+    title_en: str = ""
     category: str
     description_sw: Optional[str] = None
     description_en: Optional[str] = None
