@@ -75,3 +75,13 @@ test('a Bible verse needs both languages before it is saved', async () => {
   await user.type(screen.getByLabelText('Mstari (Kiswahili)'), 'Bwana ndiye mchungaji wangu')
   expect(screen.getByRole('button', { name: 'Hifadhi' })).toBeDisabled()
 })
+
+test('clearing words in both languages really clears them', async () => {
+  const user = userEvent.setup()
+  renderWithProviders(<HeroAdmin />)
+  await user.clear(await screen.findByLabelText(/^Kitufe cha pili \(Kiswahili\)/))
+  await user.clear(screen.getByLabelText(/^Kitufe cha pili \(English\)/))
+  await user.click(screen.getByRole('checkbox'))
+  await user.click(screen.getByRole('button', { name: 'Chapisha mabadiliko' }))
+  expect(vi.mocked(heroService.update).mock.calls[0][0]).toEqual(expect.objectContaining({ btn2_label_sw: '', btn2_label_en: '' }))
+})

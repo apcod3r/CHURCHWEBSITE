@@ -52,6 +52,11 @@ export default function HeroView({ hero, lang, preview }: {
   const overlayColor: string = (heroData as any)?.overlay_color ?? '#020817'
   const todayVerse = (heroData as any)?.today_verse ?? null
   const position = textPosition(heroData?.text_position)
+  // Words cleared in the admin are not shown; words never set fall back to the usual ones.
+  const tagline: string = (heroData as any)?.[`tagline_${lang}`] ?? t('pages:home.heroTagline')
+  const subtitle: string = (heroData as any)?.[`subtitle_${lang}`] ?? t('pages:home.heroSubtitle')
+  const btn1: string = (heroData as any)?.[`btn1_label_${lang}`] ?? (lang === 'sw' ? 'Huduma Zetu' : 'Our Ministries')
+  const btn2: string = (heroData as any)?.[`btn2_label_${lang}`] ?? (lang === 'sw' ? 'Tazama Mahubiri' : 'Watch Sermons')
 
   return (
       <section ref={heroRef} className={`keep-dark relative ${preview ? '' : 'min-h-screen '}flex items-center overflow-hidden`}
@@ -150,6 +155,7 @@ export default function HeroView({ hero, lang, preview }: {
 
             <div data-position={position} className={ALIGN[position].block}>
             {/* 2. Tagline chip */}
+            {tagline && (
             <motion.div
               variants={fadeUpVariant} initial="hidden" animate="visible" custom={2}
               className="inline-flex items-center gap-2 mb-8"
@@ -158,10 +164,11 @@ export default function HeroView({ hero, lang, preview }: {
                 <Sparkles size={14} style={{ color: 'var(--color-accent-400)' }} />
                 <span className="text-xs font-semibold tracking-widest uppercase"
                   style={{ color: 'var(--color-accent-400)', fontFamily: 'var(--font-ui)' }}>
-                  {(heroData as any)?.[`tagline_${lang}`] ?? t('pages:home.heroTagline')}
+                  {tagline}
                 </span>
               </div>
             </motion.div>
+            )}
 
             {/* 3. Church name */}
             <motion.h1
@@ -177,32 +184,38 @@ export default function HeroView({ hero, lang, preview }: {
             </motion.h1>
 
             {/* 4. Subtitle */}
+            {subtitle && (
             <motion.p
               variants={fadeUpVariant} initial="hidden" animate="visible" custom={4}
               className={`section-subtitle text-lg mb-10 max-w-2xl${ALIGN[position].subtitle}`}
             >
-              {(heroData as any)?.[`subtitle_${lang}`] ?? t('pages:home.heroSubtitle')}
+              {subtitle}
             </motion.p>
+            )}
 
             {/* 5. CTA buttons */}
             <motion.div
               variants={fadeUpVariant} initial="hidden" animate="visible" custom={5}
               className={`flex flex-wrap gap-4${ALIGN[position].buttons}`}
             >
+              {btn1 && (
               <Link
                 to={(heroData as any)?.btn1_href ?? '/programu'}
                 className="btn-primary"
               >
-                <span>{(heroData as any)?.[`btn1_label_${lang}`] ?? (lang === 'sw' ? 'Huduma Zetu' : 'Our Ministries')}</span>
+                <span>{btn1}</span>
                 <ArrowRight size={16} />
               </Link>
+              )}
+              {btn2 && (
               <Link
                 to={(heroData as any)?.btn2_href ?? '/media'}
                 className="btn-outline"
               >
                 <Play size={16} />
-                <span>{(heroData as any)?.[`btn2_label_${lang}`] ?? (lang === 'sw' ? 'Tazama Mahubiri' : 'Watch Sermons')}</span>
+                <span>{btn2}</span>
               </Link>
+              )}
             </motion.div>
             </div>
           </div>

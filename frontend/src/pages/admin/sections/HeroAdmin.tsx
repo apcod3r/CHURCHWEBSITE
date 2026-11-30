@@ -63,17 +63,17 @@ function backgroundType(v: Values) {
   return (v.bg_images as HeroImage[]).length > 1 ? 'slider' : 'single'
 }
 
-/** What the website needs: blank words become empty so the site shows its usual words. */
+/** What the website needs. Blank words are sent as empty text (the server keeps a missing value as it was). */
 function toBody(v: Values) {
   const body: Values = {}
-  for (const k of PAIR_KEYS) body[k] = String(v[k] ?? '').trim() || null
+  for (const k of PAIR_KEYS) body[k] = String(v[k] ?? '').trim()
   return {
     ...body,
     btn1_href: v.btn1_href || '/programu',
     btn2_href: v.btn2_href || '/media',
     bg_type: backgroundType(v),
     bg_images: v.bg_images,
-    bg_video_url: String(v.bg_video_url ?? '').trim() || null,
+    bg_video_url: String(v.bg_video_url ?? '').trim(),
     slider_interval: Math.max(2, Number(v.slider_interval) || 5),
     overlay_opacity: v.overlay_opacity,
     text_position: v.text_position,

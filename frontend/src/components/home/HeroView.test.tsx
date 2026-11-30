@@ -20,3 +20,9 @@ test('left is the look the site has always had', () => {
   expect(block.className).not.toContain('text-right')
   expect(block.className).not.toContain('text-center')
 })
+
+test('a cleared line or button is not shown', () => {
+  renderWithProviders(<HeroView hero={{ ...hero, tagline_sw: '', btn2_label_sw: '', btn1_label_sw: 'Huduma' }} lang="sw" />)
+  expect(screen.queryByText('Karibu')).not.toBeInTheDocument()
+  expect(screen.getAllByRole('link').map((a) => a.textContent)).toEqual(['Huduma'])
+})
