@@ -191,10 +191,10 @@ export function useSendPrayer() {
   return useMutation({ mutationFn: contactService.sendPrayer })
 }
 export function useContactMessages() {
-  return useQuery({ queryKey: KEYS.messages, queryFn: contactService.listMessages })
+  return useQuery({ queryKey: KEYS.messages, queryFn: contactService.listMessages, refetchInterval: 60_000 })
 }
 export function usePrayerRequests() {
-  return useQuery({ queryKey: KEYS.prayers, queryFn: contactService.listPrayers })
+  return useQuery({ queryKey: KEYS.prayers, queryFn: contactService.listPrayers, refetchInterval: 60_000 })
 }
 
 // ── Media ─────────────────────────────────────────────────────────────────────
