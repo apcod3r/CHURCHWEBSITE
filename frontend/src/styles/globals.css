@@ -792,3 +792,12 @@ body {
 .a-pill-new { background: var(--c-accent-soft); color: var(--c-accent); }
 .a-pill-private { background: var(--c-panel2); color: var(--c-muted); display: inline-flex; align-items: center; gap: 4px; }
 .a-inbox .a-row-actions .a-btn { text-decoration: none; }
+.a-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+@media (max-width: 700px) { .a-two { grid-template-columns: minmax(0, 1fr); } }
+.a-card-focus { box-shadow: 0 0 0 3px var(--c-accent); }
+.a-look { display: flex; align-items: center; gap: 10px; padding: 14px; border-radius: 12px; cursor: pointer; border: 2px solid var(--c-line); min-height: 52px; }
+.a-look.on { border-color: var(--c-accent); }
+.a-look-dark { background: #0a1628; color: #ffffff; }
+.a-look-light { background: #f4f6fb; color: #0a1f44; }
+.a-settings-save { position: sticky; bottom: 0; display: flex; justify-content: flex-end; align-items: center; gap: 14px;
+  padding: 14px 0; background: var(--c-bg); flex-wrap: wrap; }

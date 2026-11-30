@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Save } from 'lucide-react'
-import toast from 'react-hot-toast'
-import { FormField, TextInput, TextArea, Toggle } from '../../../components/admin/AdminModal'
+import Field from '../../../components/admin/ui/Field'
+import { Switch, TextArea, TextInput } from '../../../components/admin/ui/inputs'
 import { useSiteSettings, useUpdateSiteSettings } from '../../../hooks/useContent'
+import { siteSettingsService } from '../../../services/content.service'
+import { friendlyErrorKey } from '../../../lib/friendlyError'
+import { videoEmbedUrl } from '../../../lib/video'
 
 type Values = { [key: string]: string | boolean }
 
@@ -14,159 +16,183 @@ const TEXT_KEYS = [
   'facebook_url', 'youtube_url', 'instagram_url',
   'live_tv_url', 'radio_stream_url', 'schedule_sw', 'schedule_en', 'members_count',
 ]
-const URL_KEYS = ['facebook_url', 'youtube_url', 'instagram_url', 'live_tv_url', 'radio_stream_url']
 const PAIR_KEYS = ['address', 'office_hours', 'schedule']
 
 function toForm(data: Record<string, unknown> | undefined): Values {
-  const v: Values = { is_live: !!data?.is_live, theme: data?.theme === 'light' ? 'light' : 'dark' }
+  const v: Values = { theme: data?.theme === 'light' ? 'light' : 'dark' }
   for (const k of TEXT_KEYS) v[k] = (data?.[k] as string) ?? ''
   return v
 }
 
-/** Which kind of message to show for a field the server rejected. */
+/** Which plain sentence to show next to a field the server refused. */
 function errorKind(field: string): string {
   if (field === 'map_embed_url') return 'map'
   if (field === 'whatsapp_number') return 'whatsapp'
-  if (URL_KEYS.includes(field)) return 'url'
   if (PAIR_KEYS.some((p) => field.startsWith(p))) return 'pair'
   return 'url'
 }
 
-/** Admin: contacts, social links, live TV/radio and the members figure. */
-export default function SettingsAdmin() {
-  // Swahili-only like the rest of the admin until it gets its own language switch.
-  const { i18n } = useTranslation()
-  const t = i18n.getFixedT('sw', 'admin', 'settings')
-
+/**
+ * Admin, Settings: Live TV & Radio first (its switch saves at once), then contacts, office
+ * hours, social pages, map, the website look and the members figure. One "Save changes".
+ * With section="live" (the sidebar's Live TV & Radio) the Live card is highlighted.
+ */
+export default function SettingsAdmin({ section }: { section?: 'live' }) {
   const { data, isLoading, isError } = useSiteSettings()
-  const save = useUpdateSiteSettings()
-  const [form, setForm] = useState<Values>(toForm(undefined))
-  const [fieldError, setFieldError] = useState('')
+  return <SettingsState data={data as Record<string, unknown> | undefined} isLoading={isLoading} isError={isError} section={section} />
+}
 
-  useEffect(() => { if (data) setForm(toForm(data)) }, [data])
-
-  const text = (k: string) => (v: string) => { setForm((p) => ({ ...p, [k]: v })); setFieldError('') }
-  const val = (k: string) => form[k] as string
-
-  function Error({ field }: { field: string }) {
-    if (fieldError !== field) return null
-    return (
-      <p className="text-xs mt-1.5" style={{ color: 'var(--color-crimson-400)' }}>
-        {t(`errors.${errorKind(field)}`)}
-      </p>
-    )
+function SettingsState({ data, isLoading, isError, section }: {
+  data?: Record<string, unknown>; isLoading: boolean; isError: boolean; section?: 'live'
+}) {
+  const { t } = useTranslation('admin')
+  if (isError) {
+    return <p className="a-state" role="alert">{t('settings.loadError')}</p>
   }
+  if (isLoading || !data) {
+    return <div className="a-page"><div className="a-card a-skeleton" /></div>
+  }
+  return <SettingsForm data={data} section={section} />
+}
 
-  function Field({ k, label, placeholder, area }: { k: string; label: string; placeholder?: string; area?: boolean }) {
-    return (
-      <div>
-        <FormField label={label}>
-          {area
-            ? <TextArea value={val(k)} onChange={text(k)} placeholder={placeholder} rows={2} />
-            : <TextInput value={val(k)} onChange={text(k)} placeholder={placeholder} />}
-        </FormField>
-        <Error field={k} />
-      </div>
-    )
+function SettingsForm({ data, section }: { data: Record<string, unknown>; section?: 'live' }) {
+  const { t } = useTranslation('admin')
+  const save = useUpdateSiteSettings()
+  const [form, setForm] = useState<Values>(toForm(data))
+  const [isLive, setIsLive] = useState(!!data.is_live)
+  const [liveNote, setLiveNote] = useState(null as string | null)
+  const [fieldError, setFieldError] = useState('')
+  const [notice, setNotice] = useState(null as { ok: boolean; text: string } | null)
+  const liveRef = useRef(null as HTMLElement | null)
+
+  useEffect(() => {
+    if (section === 'live') liveRef.current?.scrollIntoView?.({ block: 'start' })
+  }, [section])
+
+  const set = (k: string) => (v: string) => { setForm((p) => ({ ...p, [k]: v })); setFieldError(''); setNotice(null) }
+  const val = (k: string) => String(form[k] ?? '')
+  const err = (k: string) => (fieldError === k ? t(`settings.errors.${errorKind(k)}`) : null)
+
+  async function toggleLive(on: boolean) {
+    setIsLive(on)
+    try {
+      await siteSettingsService.update({ is_live: on })
+      setLiveNote(t(on ? 'settings.liveOn' : 'settings.liveOff'))
+    } catch (e) {
+      setIsLive(!on)
+      setLiveNote(t(friendlyErrorKey(e)))
+    }
   }
 
   async function handleSave() {
     setFieldError('')
     try {
       await save.mutateAsync({ ...form })
-      toast.success(t('saved'))
-    } catch (err) {
-      const detail = (err as { response?: { status?: number; data?: { detail?: { field?: string } } } })?.response
-      const field = detail?.status === 422 ? detail.data?.detail?.field : undefined
+      setNotice({ ok: true, text: t('settings.saved') })
+    } catch (e) {
+      const res = (e as { response?: { status?: number; data?: { detail?: { field?: string } } } })?.response
+      const field = res?.status === 422 ? res.data?.detail?.field : undefined
       if (field) setFieldError(field)
-      toast.error(t('error'))
+      setNotice(field ? null : { ok: false, text: t(friendlyErrorKey(e)) })
     }
   }
 
-  if (isError) {
-    return <div className="card-base p-10 text-center" style={{ color: 'var(--color-muted)' }}>{t('loadError')}</div>
+  const embed = val('live_tv_url').trim() ? videoEmbedUrl(val('live_tv_url')) : null
+  function text(k: string, labelKey: string, placeholderKey?: string, area?: boolean) {
+    return <TextField k={k} label={t(labelKey)} value={val(k)} onChange={set(k)} error={err(k)} area={area}
+      placeholder={placeholderKey ? t(placeholderKey) : undefined} />
   }
-  if (isLoading) {
-    return <div className="space-y-4">{[0, 1, 2].map((i) => <div key={i} className="card-base h-40 animate-pulse" />)}</div>
+  function pair(name: string, labelKey: string, placeholderKey: string) {
+    return (
+      <div className="a-two">
+        {text(`${name}_sw`, labelKey, placeholderKey, true)}
+        {text(`${name}_en`, labelKey.replace(/Sw$/, 'En'), placeholderKey, true)}
+      </div>
+    )
   }
 
   return (
-    <div className="max-w-4xl space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-white mb-2" style={{ fontFamily: 'var(--font-display)' }}>{t('title')}</h1>
-        <p className="text-sm" style={{ color: 'var(--color-muted)' }}>{t('intro')}</p>
-      </div>
+    <div className="a-page a-settings">
+      <h1 className="a-title">{t('settings.title')}</h1>
+      <p className="a-subtitle">{t('settings.intro')}</p>
 
-      <Card title={t('look')}>
-        <p className="text-sm" style={{ color: 'var(--color-muted)' }}>{t('lookIntro')}</p>
-        <div role="radiogroup" aria-label={t('look')} className="grid sm:grid-cols-2 gap-3">
+      <Card id="settings-live" title={t('settings.liveCard')} focus={section === 'live'} cardRef={liveRef}>
+        <Switch id="s-is-live" checked={isLive} onChange={toggleLive} label={t('settings.isLive')} />
+        {liveNote && <p className="a-ok" role="status">{liveNote}</p>}
+        {text('live_tv_url', 'settings.liveTv', 'settings.liveTvPlaceholder')}
+        {embed && <iframe className="a-video" src={embed} title={t('settings.liveTv')} loading="lazy" allowFullScreen />}
+        {text('radio_stream_url', 'settings.radio', 'settings.radioPlaceholder')}
+        {pair('schedule', 'settings.scheduleSw', 'settings.schedulePlaceholder')}
+      </Card>
+
+      <Card title={t('settings.contacts')}>
+        {pair('address', 'settings.addressSw', 'settings.addressPlaceholder')}
+        <div className="a-two">
+          {text('phone_primary', 'settings.phonePrimary')}
+          {text('phone_secondary', 'settings.phoneSecondary')}
+          {text('email_primary', 'settings.emailPrimary')}
+          {text('email_secondary', 'settings.emailSecondary')}
+        </div>
+        {text('whatsapp_number', 'settings.whatsapp', 'settings.whatsappPlaceholder')}
+      </Card>
+
+      <Card title={t('settings.hoursCard')}>{pair('office_hours', 'settings.hoursSw', 'settings.hoursPlaceholder')}</Card>
+
+      <Card title={t('settings.social')}>
+        {text('facebook_url', 'settings.facebook', 'settings.facebookPlaceholder')}
+        {text('youtube_url', 'settings.youtube', 'settings.youtubePlaceholder')}
+        {text('instagram_url', 'settings.instagram', 'settings.instagramPlaceholder')}
+      </Card>
+
+      <Card title={t('settings.mapCard')}>
+        <p className="a-help">{t('settings.mapHelp')}</p>
+        {text('map_embed_url', 'settings.map', 'settings.mapPlaceholder')}
+      </Card>
+
+      <Card title={t('settings.look')}>
+        <p className="a-help">{t('settings.lookIntro')}</p>
+        <div role="radiogroup" aria-label={t('settings.look')} className="a-two">
           {(['dark', 'light'] as const).map((value) => (
-            <label key={value} className="flex items-center gap-3 p-4 rounded-xl cursor-pointer"
-              style={{
-                border: `2px solid ${form.theme === value ? 'var(--color-accent-500)' : 'rgba(255,255,255,0.1)'}`,
-                backgroundColor: value === 'dark' ? '#0a1628' : '#f4f6fb',
-                color: value === 'dark' ? 'white' : '#0a1f44',
-              }}>
+            <label key={value} className={`a-look a-look-${value}${form.theme === value ? ' on' : ''}`}>
               <input type="radio" name="site-theme" value={value} checked={form.theme === value}
                 onChange={() => setForm((p) => ({ ...p, theme: value }))} />
-              <span className="font-medium">{t(value === 'dark' ? 'lookDark' : 'lookLight')}</span>
+              <span>{t(value === 'dark' ? 'settings.lookDark' : 'settings.lookLight')}</span>
             </label>
           ))}
         </div>
       </Card>
 
-      <Card title={t('contacts')}>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {Field({ k: 'address_sw', label: t('addressSw'), placeholder: t('addressPlaceholder'), area: true })}
-          {Field({ k: 'address_en', label: t('addressEn'), placeholder: t('addressPlaceholder'), area: true })}
-          {Field({ k: 'phone_primary', label: t('phonePrimary'), placeholder: '+255 ...' })}
-          {Field({ k: 'phone_secondary', label: t('phoneSecondary'), placeholder: '+255 ...' })}
-          {Field({ k: 'email_primary', label: t('emailPrimary'), placeholder: 'info@...' })}
-          {Field({ k: 'email_secondary', label: t('emailSecondary'), placeholder: 'info@...' })}
-          {Field({ k: 'whatsapp_number', label: t('whatsapp'), placeholder: t('whatsappPlaceholder') })}
-          <div />
-          {Field({ k: 'office_hours_sw', label: t('hoursSw'), placeholder: t('hoursPlaceholder'), area: true })}
-          {Field({ k: 'office_hours_en', label: t('hoursEn'), placeholder: t('hoursPlaceholder'), area: true })}
-        </div>
-        {Field({ k: 'map_embed_url', label: t('map'), placeholder: t('mapPlaceholder') })}
-      </Card>
+      <Card title={t('settings.numbers')}>{text('members_count', 'settings.members', 'settings.membersPlaceholder')}</Card>
 
-      <Card title={t('social')}>
-        {Field({ k: 'facebook_url', label: t('facebook'), placeholder: t('facebookPlaceholder') })}
-        {Field({ k: 'youtube_url', label: t('youtube'), placeholder: t('youtubePlaceholder') })}
-        {Field({ k: 'instagram_url', label: t('instagram'), placeholder: t('instagramPlaceholder') })}
-      </Card>
-
-      <Card title={t('broadcast')}>
-        {Field({ k: 'live_tv_url', label: t('liveTv'), placeholder: t('liveTvPlaceholder') })}
-        <Toggle value={!!form.is_live} onChange={(v) => setForm((p) => ({ ...p, is_live: v }))} label={t('isLive')} />
-        {Field({ k: 'radio_stream_url', label: t('radio'), placeholder: t('radioPlaceholder') })}
-        <div className="grid sm:grid-cols-2 gap-3">
-          {Field({ k: 'schedule_sw', label: t('scheduleSw'), placeholder: t('schedulePlaceholder'), area: true })}
-          {Field({ k: 'schedule_en', label: t('scheduleEn'), placeholder: t('schedulePlaceholder'), area: true })}
-        </div>
-      </Card>
-
-      <Card title={t('numbers')}>
-        {Field({ k: 'members_count', label: t('members'), placeholder: t('membersPlaceholder') })}
-      </Card>
-
-      <div className="flex justify-end">
-        <button onClick={handleSave} disabled={save.isPending}
-          className="btn-primary flex items-center gap-2 disabled:opacity-60">
-          <Save size={16} />
-          <span>{t('save')}</span>
+      <div className="a-settings-save">
+        {notice && <p className={notice.ok ? 'a-ok' : 'a-error'} role="status">{notice.text}</p>}
+        <button type="button" onClick={handleSave} disabled={save.isPending} className="a-btn a-btn-primary a-btn-big">
+          {t('settings.saveChanges')}
         </button>
       </div>
     </div>
   )
 }
 
-function Card({ title, children }: { title: string; children: ReactNode }) {
+function Card({ id, title, focus, cardRef, children }: {
+  id?: string; title: string; focus?: boolean; cardRef?: React.Ref<HTMLElement>; children: ReactNode
+}) {
   return (
-    <section className="card-base p-6 space-y-4">
-      <h2 className="text-lg font-semibold text-white" style={{ fontFamily: 'var(--font-display)' }}>{title}</h2>
+    <section id={id} ref={cardRef} className={`a-card a-section${focus ? ' a-card-focus' : ''}`}>
+      <h2 className="a-card-title">{title}</h2>
       {children}
     </section>
+  )
+}
+
+function TextField({ k, label, value, onChange, error, area, placeholder }: {
+  k: string; label: string; value: string; onChange: (v: string) => void; error: string | null; area?: boolean; placeholder?: string
+}) {
+  return (
+    <Field id={`s-${k}`} label={label} error={error}>
+      {area
+        ? <TextArea id={`s-${k}`} value={value} onChange={onChange} rows={2} placeholder={placeholder} />
+        : <TextInput id={`s-${k}`} value={value} onChange={onChange} placeholder={placeholder} />}
+    </Field>
   )
 }

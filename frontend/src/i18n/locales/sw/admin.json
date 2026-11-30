@@ -83,7 +83,14 @@
     "look": "Muonekano wa Tovuti",
     "lookIntro": "Chagua rangi za tovuti kwa wageni. Paneli hii ya usimamizi haibadiliki.",
     "lookDark": "Giza (kama ilivyo sasa)",
-    "lookLight": "Nyeupe"
+    "lookLight": "Nyeupe",
+    "liveCard": "TV na Redio Live",
+    "liveOn": "Alama ya Live sasa inaonekana kwenye tovuti.",
+    "liveOff": "Alama ya Live imeondolewa kwenye tovuti.",
+    "hoursCard": "Saa za ofisi",
+    "mapHelp": "Kwenye Google Maps: tafuta kanisa, bofya \"Shiriki\", chagua \"Weka ramani\", kisha nakili kiungo kilicho ndani ya src=\"...\". Kinaanza na https://www.google.com/maps/embed",
+    "mapCard": "Ramani",
+    "saveChanges": "Hifadhi mabadiliko"
   },
   "departments": {
     "title": "Idara za Kanisa",

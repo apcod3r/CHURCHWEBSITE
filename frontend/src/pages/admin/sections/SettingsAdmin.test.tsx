@@ -40,7 +40,7 @@ test('saves an edited phone number', async () => {
   const phone = await screen.findByDisplayValue('+255 25 250 0001')
   await user.clear(phone)
   await user.type(phone, '+255 700 111 222')
-  await user.click(screen.getByRole('button', { name: 'Hifadhi Mipangilio' }))
+  await user.click(screen.getByRole('button', { name: 'Hifadhi mabadiliko' }))
   expect(siteSettingsService.update).toHaveBeenCalledTimes(1)
   expect(vi.mocked(siteSettingsService.update).mock.calls[0][0]).toMatchObject({
     phone_primary: '+255 700 111 222',
@@ -56,7 +56,7 @@ test('shows the field error from the server next to that field', async () => {
   renderWithProviders(<SettingsAdmin />)
   await screen.findByDisplayValue('+255 25 250 0001')
   await user.type(screen.getByPlaceholderText('https://facebook.com/ukurasa-wenu'), 'facebook')
-  await user.click(screen.getByRole('button', { name: 'Hifadhi Mipangilio' }))
+  await user.click(screen.getByRole('button', { name: 'Hifadhi mabadiliko' }))
   expect(await screen.findByText('Kiungo hiki si sahihi. Kianze na https://')).toBeInTheDocument()
 })
 
@@ -65,6 +65,28 @@ test('switches the public site to the white look', async () => {
   renderWithProviders(<SettingsAdmin />)
   await screen.findByDisplayValue('+255 25 250 0001')
   await user.click(screen.getByRole('radio', { name: /Nyeupe/ }))
-  await user.click(screen.getByRole('button', { name: 'Hifadhi Mipangilio' }))
+  await user.click(screen.getByRole('button', { name: 'Hifadhi mabadiliko' }))
   expect(vi.mocked(siteSettingsService.update).mock.calls[0][0]).toMatchObject({ theme: 'light' })
+})
+
+test('live switch saves immediately and says so', async () => {
+  const user = userEvent.setup()
+  renderWithProviders(<SettingsAdmin />)
+  await screen.findByDisplayValue('+255 25 250 0001')
+  await user.click(screen.getByRole('switch', { name: /Tuko hewani sasa/ }))
+  expect(siteSettingsService.update).toHaveBeenCalledWith({ is_live: true })
+  expect(await screen.findByText('Alama ya Live sasa inaonekana kwenye tovuti.')).toBeInTheDocument()
+})
+
+test('/admin/live opens with the Live card highlighted', async () => {
+  renderWithProviders(<SettingsAdmin section="live" />)
+  await screen.findByDisplayValue('+255 25 250 0001')
+  expect(document.getElementById('settings-live')?.className).toContain('a-card-focus')
+})
+
+test('a TV link shows a preview', async () => {
+  vi.mocked(siteSettingsService.get).mockResolvedValue({ ...SAVED, live_tv_url: 'https://youtu.be/dQw4w9WgXcQ' })
+  renderWithProviders(<SettingsAdmin />)
+  await screen.findByDisplayValue('+255 25 250 0001')
+  expect(document.querySelector('iframe')?.getAttribute('src')).toBe('https://www.youtube.com/embed/dQw4w9WgXcQ')
 })

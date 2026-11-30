@@ -83,7 +83,14 @@
     "look": "Website Look",
     "lookIntro": "Choose the colours visitors see. This admin panel does not change.",
     "lookDark": "Dark (as it is now)",
-    "lookLight": "White"
+    "lookLight": "White",
+    "liveCard": "Live TV & Radio",
+    "liveOn": "The Live badge is now on the website.",
+    "liveOff": "The Live badge has been taken off the website.",
+    "hoursCard": "Office hours",
+    "mapHelp": "In Google Maps: find the church, click \"Share\", choose \"Embed a map\", then copy the link inside src=\"...\". It starts with https://www.google.com/maps/embed",
+    "mapCard": "Map",
+    "saveChanges": "Save changes"
   },
   "departments": {
     "title": "Church Departments",

@@ -108,7 +108,7 @@ export default function App() {
             <Route path="programs" element={<ProgramsAdmin />} />
             <Route path="sermons" element={<SermonsAdmin />} />
             <Route path="photos" element={<PhotosAdmin />} />
-            <Route path="live" element={<Legacy><SettingsAdmin /></Legacy>} />
+            <Route path="live" element={<SettingsAdmin section="live" />} />
             <Route path="departments" element={<DepartmentsAdmin />} />
             <Route path="branches" element={<BranchesAdmin />} />
             <Route path="leaders" element={<LeadersAdmin />} />
@@ -117,7 +117,7 @@ export default function App() {
             <Route path="front-page" element={<Legacy><HeroAdmin /></Legacy>} />
             <Route path="messages" element={<InboxAdmin kind="messages" />} />
             <Route path="prayers" element={<InboxAdmin kind="prayers" />} />
-            <Route path="settings" element={<Legacy><SettingsAdmin /></Legacy>} />
+            <Route path="settings" element={<SettingsAdmin />} />
             <Route path="users" element={<UsersAdmin />} />
             <Route path="account" element={<Legacy><AccountAdmin /></Legacy>} />
             {/* Old addresses still work */}
