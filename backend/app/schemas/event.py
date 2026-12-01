@@ -1,6 +1,7 @@
 from app.core.html import RichText
 from pydantic import BaseModel
 from typing import Optional
+import datetime as dt
 from datetime import date
 from app.schemas.base import TimestampSchema
 
@@ -29,7 +30,7 @@ class EventUpdate(BaseModel):
     title_en: Optional[str] = None
     description_sw: Optional[RichText] = None
     description_en: Optional[RichText] = None
-    date: Optional[date] = None
+    date: Optional[dt.date] = None
     time: Optional[str] = None
     location_sw: Optional[str] = None
     location_en: Optional[str] = None

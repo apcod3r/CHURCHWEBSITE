@@ -1,5 +1,6 @@
 from pydantic import BaseModel
 from typing import Optional
+import datetime as dt
 from datetime import date
 from app.schemas.base import TimestampSchema
 
@@ -28,7 +29,7 @@ class SermonUpdate(BaseModel):
     title_sw: Optional[str] = None
     title_en: Optional[str] = None
     preacher: Optional[str] = None
-    date: Optional[date] = None
+    date: Optional[dt.date] = None
     featured: Optional[bool] = None
     published: Optional[bool] = None
     duration: Optional[str] = None

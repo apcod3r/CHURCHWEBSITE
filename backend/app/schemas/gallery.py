@@ -1,5 +1,6 @@
 from pydantic import BaseModel
 from typing import Optional, List
+import datetime as dt
 from datetime import date
 from app.schemas.base import TimestampSchema
 
@@ -19,7 +20,7 @@ class GalleryAlbumBase(BaseModel):
     description_sw: Optional[str] = None
     description_en: Optional[str] = None
     cover_image: Optional[str] = None
-    date: Optional[date] = None
+    date: Optional[dt.date] = None
     published: bool = True
 
 
@@ -34,7 +35,7 @@ class GalleryAlbumUpdate(BaseModel):
     description_sw: Optional[str] = None
     description_en: Optional[str] = None
     cover_image: Optional[str] = None
-    date: Optional[date] = None
+    date: Optional[dt.date] = None
     published: Optional[bool] = None
     # When sent, the album's photos are replaced by this list (add, remove, reorder).
     photos: Optional[List[PhotoSchema]] = None
