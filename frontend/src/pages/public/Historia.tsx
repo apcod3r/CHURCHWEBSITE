@@ -22,7 +22,7 @@ function PageHero({ title, subtitle }: { title: string; subtitle: string }) {
       <div className="absolute inset-0 bg-hero-gradient" />
       <div className="absolute inset-0 opacity-[0.03]"
         style={{
-          backgroundImage: `linear-gradient(rgba(124,58,237,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(124,58,237,0.5) 1px, transparent 1px)`,
+          backgroundImage: `linear-gradient(rgba(77,104,64,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(77,104,64,0.5) 1px, transparent 1px)`,
           backgroundSize: '60px 60px',
         }}
       />

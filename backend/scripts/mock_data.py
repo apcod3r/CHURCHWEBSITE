@@ -153,7 +153,7 @@ def rows(files: list) -> list:
                image=p("branch2"), lat=-9.2560, lng=33.6413, is_active=True),
     ]
     for i, (sw, en, icon, color, acts) in enumerate([
-        ("Idara ya Vijana", "Youth Department", "Star", "#7c3aed",
+        ("Idara ya Vijana", "Youth Department", "Star", "#4d6840",
          [("Makongamano ya vijana", "Youth conferences"), ("Michezo na sanaa", "Sport and arts")]),
         ("Idara ya Muziki", "Music Department", "Music", "#0f766e",
          [("Mafunzo ya kwaya", "Choir training"), ("Tamasha la nyimbo", "Song festival")]),

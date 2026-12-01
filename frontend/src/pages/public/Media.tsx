@@ -219,7 +219,7 @@ export default function Media() {
                                 </span>
                               )}
                               <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                                style={{ backgroundColor: 'rgba(124,58,237,0.6)' }}>
+                                style={{ backgroundColor: 'rgba(77,104,64,0.6)' }}>
                                 <Play size={20} className="text-white" />
                               </div>
                             </div>
@@ -288,7 +288,7 @@ export default function Media() {
                                   </span>
                                 )}
                                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300"
-                                  style={{ backgroundColor: 'rgba(124,58,237,0.4)' }}>
+                                  style={{ backgroundColor: 'rgba(77,104,64,0.4)' }}>
                                   <div className="glass rounded-full px-4 py-2 text-white text-sm font-semibold">{t('pages:media.labels.viewAlbum')}</div>
                                 </div>
                                 <div className="absolute bottom-3 right-3 glass rounded-lg px-2 py-1 text-xs text-white">

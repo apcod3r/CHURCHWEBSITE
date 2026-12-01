@@ -70,7 +70,7 @@ export default function Mawasiliano() {
   return (
     <div>
       <Toaster position="top-right" toastOptions={{
-        style: { background: 'var(--color-primary-900)', color: 'white', border: '1px solid rgba(124,58,237,0.3)' }
+        style: { background: 'var(--color-primary-900)', color: 'white', border: '1px solid rgba(77,104,64,0.3)' }
       }} />
 
       {/* Hero */}

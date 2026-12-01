@@ -192,7 +192,7 @@ function InfoRow({ icon: Icon, text }: { icon: typeof MapPin; text: string }) {
   return (
     <div className="flex items-start gap-3">
       <div className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5"
-        style={{ backgroundColor: 'rgba(124,58,237,0.1)' }}>
+        style={{ backgroundColor: 'rgba(77,104,64,0.1)' }}>
         <Icon size={12} style={{ color: 'var(--color-accent-400)' }} />
       </div>
       <span className="text-sm" style={{ color: 'var(--color-muted)' }}>{text}</span>

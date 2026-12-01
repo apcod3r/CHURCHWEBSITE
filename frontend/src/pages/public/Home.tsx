@@ -264,7 +264,7 @@ export default function Home() {
                   <div className="p-5">
                     <div className="flex items-start justify-between mb-4">
                       <div className="glass rounded-xl p-3 text-center min-w-[56px]"
-                        style={{ borderColor: 'rgba(124,58,237,0.2)' }}>
+                        style={{ borderColor: 'rgba(77,104,64,0.2)' }}>
                         <div className="text-2xl font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
                           {new Date(event.date as string).getDate()}
                         </div>

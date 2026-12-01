@@ -17,7 +17,7 @@ class Department(TimestampMixin, Base):
     image = Column(String(1000), nullable=True)
     icon = Column(String(100), nullable=False, default="Users")
     contact_email = Column(String(255), nullable=True)
-    color = Column(String(20), nullable=False, default="#7c3aed")
+    color = Column(String(20), nullable=False, default="#4d6840")
     is_active = Column(Boolean, nullable=False, default=True)
 
     activities = relationship("DepartmentActivity", back_populates="department",

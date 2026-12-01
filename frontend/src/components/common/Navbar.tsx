@@ -208,7 +208,7 @@ export default function Navbar() {
                           : 'text-slate-400 hover:text-white hover:bg-white/5'
                       )}
                       style={isActive(item.path) ? {
-                        backgroundColor: 'rgba(124,58,237,0.15)',
+                        backgroundColor: 'rgba(77,104,64,0.15)',
                         color: 'var(--color-accent-400)',
                         borderLeft: '3px solid var(--color-accent-600)',
                       } : {}}

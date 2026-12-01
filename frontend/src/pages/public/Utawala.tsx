@@ -185,7 +185,7 @@ export default function Utawala() {
               <motion.div key={doc.id as number} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
                 className="card-base p-5 flex items-center gap-5">
                 <div className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
-                  style={{ backgroundColor: 'rgba(124,58,237,0.15)' }}>
+                  style={{ backgroundColor: 'rgba(77,104,64,0.15)' }}>
                   <FileText size={20} style={{ color: 'var(--color-accent-400)' }} />
                 </div>
                 <div className="flex-1 min-w-0">

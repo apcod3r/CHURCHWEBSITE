@@ -17,7 +17,7 @@ class DepartmentBase(BaseModel):
     description_en: RichText = ""
     leader: str
     icon: str = "Users"
-    color: str = "#7c3aed"
+    color: str = "#4d6840"
     leader_image: Optional[str] = None
     image: Optional[str] = None
     contact_email: Optional[str] = None

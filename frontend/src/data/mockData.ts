@@ -453,7 +453,7 @@ export const mockDepartments: Department[] = [
       { sw: 'Mafunzo ya Uongozi wa Kanisa', en: 'Church Leadership Training' },
     ],
     contactEmail: 'vijana@moravian-tz.or.tz',
-    color: '#7c3aed',
+    color: '#4d6840',
   },
   {
     id: '2',

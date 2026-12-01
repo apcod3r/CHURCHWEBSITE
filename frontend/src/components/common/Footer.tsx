@@ -136,7 +136,7 @@ export default function Footer() {
               {contacts.map(({ icon: Icon, text }) => (
                 <li key={text} className="flex gap-3">
                   <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5"
-                    style={{ backgroundColor: 'rgba(124,58,237,0.15)' }}>
+                    style={{ backgroundColor: 'rgba(77,104,64,0.15)' }}>
                     <Icon size={14} style={{ color: 'var(--color-accent-400)' }} />
                   </div>
                   <span className="text-sm whitespace-pre-line leading-relaxed"

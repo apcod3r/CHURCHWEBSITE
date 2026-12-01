@@ -88,11 +88,11 @@ export default function HeroView({ hero, lang, preview }: {
 
         {/* Overlay */}
         <div className="absolute inset-0" style={{
-          background: `linear-gradient(${overlayAngle(position)}deg, ${overlayColor}e0 0%, ${overlayColor}b0 45%, rgba(76,29,149,0.45) 100%)`,
+          background: `linear-gradient(${overlayAngle(position)}deg, ${overlayColor}e0 0%, ${overlayColor}b0 45%, rgba(38,52,29,0.45) 100%)`,
           opacity: overlayOpacity,
         }} />
         <div className="absolute inset-0" style={{
-          background: 'linear-gradient(135deg, rgba(2,8,23,0.20) 0%, rgba(5,15,39,0.10) 45%, rgba(76,29,149,0.20) 100%)',
+          background: 'linear-gradient(135deg, rgba(2,8,23,0.20) 0%, rgba(5,15,39,0.10) 45%, rgba(38,52,29,0.20) 100%)',
         }} />
 
         {/* Bottom fade */}
@@ -105,7 +105,7 @@ export default function HeroView({ hero, lang, preview }: {
 
         {/* Accent glows */}
         <div className="absolute -top-1/4 -right-1/4 w-[700px] h-[700px] rounded-full pointer-events-none"
-          style={{ background: 'radial-gradient(circle, rgba(124,58,237,0.18) 0%, transparent 70%)' }} />
+          style={{ background: 'radial-gradient(circle, rgba(77,104,64,0.18) 0%, transparent 70%)' }} />
         <div className="absolute -bottom-1/4 -left-1/4 w-[500px] h-[500px] rounded-full pointer-events-none"
           style={{ background: 'radial-gradient(circle, rgba(220,38,38,0.10) 0%, transparent 70%)' }} />
 

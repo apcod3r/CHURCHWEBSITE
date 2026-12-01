@@ -10,7 +10,7 @@ function ColourField({ form }: { form: Form }) {
   const { t } = useTranslation('admin')
   return (
     <Field id="dept-color" label={t('departments_sec.fields.color')}>
-      <input id="dept-color" type="color" className="a-color" value={String(form.values.color || '#7c3aed')}
+      <input id="dept-color" type="color" className="a-color" value={String(form.values.color || '#4d6840')}
         onChange={(e) => form.set('color', e.target.value)} />
     </Field>
   )
@@ -33,7 +33,7 @@ const config: SectionConfig = {
     { name: 'image', labelKey: 'departments_sec.fields.image', kind: 'image', optional: true },
     { name: 'leader_image', labelKey: 'departments_sec.fields.leader_image', kind: 'image', optional: true },
   ],
-  defaults: { leader: '', contact_email: '', icon: 'Users', color: '#7c3aed', image: '', leader_image: '', is_active: false },
+  defaults: { leader: '', contact_email: '', icon: 'Users', color: '#4d6840', image: '', leader_image: '', is_active: false },
   required: ['leader'],
   imageOf: (x) => (x.image as string) || undefined,
   metaOf: (x) => String(x.leader ?? ''),

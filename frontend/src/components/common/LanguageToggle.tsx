@@ -73,7 +73,7 @@ export default function LanguageToggle({ variant = 'pill', className }: Language
                     ? 'text-white font-semibold'
                     : 'text-slate-400 hover:text-white hover:bg-white/5'
                 )}
-                style={current === code ? { backgroundColor: 'rgba(124,58,237,0.2)', color: 'var(--color-accent-400)' } : {}}
+                style={current === code ? { backgroundColor: 'rgba(77,104,64,0.2)', color: 'var(--color-accent-400)' } : {}}
               >
                 <span>{label}</span>
                 {current === code && (
