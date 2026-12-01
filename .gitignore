@@ -7,3 +7,4 @@ backend/venv_linux/
 backend/.venv/
 backend/media_uploads/
 frontend/.env.production
+backend/scripts/mock_manifest.json
