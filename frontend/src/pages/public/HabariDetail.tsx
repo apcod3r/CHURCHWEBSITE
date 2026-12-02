@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { useCategoryLabel } from '../../hooks/useCategoryLabel'
 import { motion } from 'framer-motion'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, Calendar, User } from 'lucide-react'
@@ -23,6 +24,7 @@ function BackLink({ label }: { label: string }) {
 /** The full news article, at /habari/:id. */
 export default function HabariDetail() {
   const { t, i18n } = useTranslation(['common', 'pages'])
+  const catLabel = useCategoryLabel()
   const lang = i18n.language
   const { id: rawId } = useParams()
   const id = Number(rawId)
@@ -69,7 +71,7 @@ export default function HabariDetail() {
         <div className="absolute inset-0 bg-hero-gradient" />
         <div className="section-container max-w-4xl relative z-10 text-center">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            {!!article.category && <div className="tag mb-5 mx-auto w-fit">{article.category as string}</div>}
+            {!!article.category && <div className="tag mb-5 mx-auto w-fit">{catLabel('news', article.category)}</div>}
             <h1 className="section-title text-white mb-4" style={{ fontFamily: 'var(--font-display)' }}>
               {l(article, 'title', lang)}
             </h1>

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useCategoryLabel } from '../../hooks/useCategoryLabel'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Clock, User } from 'lucide-react'
 import { usePrograms, useEvents } from '../../hooks/useContent'
@@ -7,11 +8,12 @@ import Pagination from '../../components/ui/Pagination'
 import { l } from '../../utils/lang'
 import { preview } from '../../utils/richText'
 
-const CATS = ['Zote', 'kanisa', 'vijana', 'wanawake', 'jamii']
+const CATS = ['Zote', 'kanisa', 'vijana', 'wanawake', 'watoto', 'jamii']
 const PER_PAGE = 12
 
 export default function Programu() {
   const { t, i18n } = useTranslation(['common', 'pages'])
+  const catLabel = useCategoryLabel()
   const lang = i18n.language
   const [active, setActive] = useState('Zote')
   const [page, setPage] = useState(1)
@@ -59,7 +61,7 @@ export default function Programu() {
               <button
                 key={cat}
                 onClick={() => handleCategory(cat)}
-                className="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 cursor-pointer capitalize"
+                className="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 cursor-pointer"
                 style={active === cat ? {
                   background: 'linear-gradient(135deg, var(--color-accent-700), var(--color-accent-600))',
                   color: 'white',
@@ -70,7 +72,7 @@ export default function Programu() {
                   color: 'var(--color-muted)',
                 }}
               >
-                {cat}
+                {cat === 'Zote' ? t('common:categories.all') : catLabel('programs', cat)}
               </button>
             ))}
           </div>
@@ -117,7 +119,7 @@ export default function Programu() {
                         )}
                       </div>
                       <div className="p-6">
-                        <span className="tag capitalize mb-3 inline-block">{prog.category as string}</span>
+                        <span className="tag mb-3 inline-block">{catLabel('programs', prog.category)}</span>
                         <h3 className="text-white font-bold text-lg mb-2" style={{ fontFamily: 'var(--font-display)' }}>
                           {l(prog, 'title', lang)}
                         </h3>
@@ -196,7 +198,7 @@ export default function Programu() {
                       {new Date(event.date as string).getDate()}
                     </div>
                     <div className="text-[10px] uppercase tracking-wider" style={{ color: 'var(--color-accent-400)' }}>
-                      {new Date(event.date as string).toLocaleString('sw', { month: 'short' })}
+                      {new Date(event.date as string).toLocaleString(lang === 'en' ? 'en-GB' : 'sw', { month: 'short' })}
                     </div>
                   </div>
                   <div className="flex-1 min-w-0">

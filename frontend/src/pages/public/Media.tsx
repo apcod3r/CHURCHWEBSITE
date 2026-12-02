@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useCategoryLabel } from '../../hooks/useCategoryLabel'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Play, Radio, Image, Tv, ExternalLink, Clock, ChevronRight, MonitorPlay } from 'lucide-react'
 import { useSermons, useGallery, useSiteSettings } from '../../hooks/useContent'
@@ -12,6 +13,7 @@ const PER_PAGE = 12
 
 export default function Media() {
   const { t, i18n } = useTranslation(['common', 'pages'])
+  const catLabel = useCategoryLabel()
   const lang = i18n.language
   const { pathname } = useLocation()
   // /media/radio and /media/gallery open their own tab
@@ -292,11 +294,11 @@ export default function Media() {
                                   <div className="glass rounded-full px-4 py-2 text-white text-sm font-semibold">{t('pages:media.labels.viewAlbum')}</div>
                                 </div>
                                 <div className="absolute bottom-3 right-3 glass rounded-lg px-2 py-1 text-xs text-white">
-                                  {((album.photos as unknown[]) ?? []).length} picha
+                                  {t('common:common.photoCount', { count: ((album.photos as unknown[]) ?? []).length })}
                                 </div>
                               </div>
                               <div className="p-5">
-                                <span className="tag mb-3 inline-block">{album.category as string}</span>
+                                <span className="tag mb-3 inline-block">{catLabel('gallery', album.category)}</span>
                                 <h3 className="text-white font-semibold mb-1">{l(album, 'title', lang)}</h3>
                                 <p className="text-sm" style={{ color: 'var(--color-muted)' }}>
                                   {album.date ? new Date(album.date as string).toLocaleDateString('sw-KE') : ''}

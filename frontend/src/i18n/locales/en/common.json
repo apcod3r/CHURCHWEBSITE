@@ -76,11 +76,44 @@
     "play": "Play",
     "pause": "Pause",
     "volume": "Volume",
-    "toggleMenu": "Open or close the menu"
+    "toggleMenu": "Open or close the menu",
+    "photoCount_one": "{{count}} photo",
+    "photoCount_other": "{{count}} photos"
   },
   "whatsapp": {
     "title": "Church Support",
     "welcome": "Welcome! We will help you as quickly as we can.",
     "start": "Start a chat"
+  },
+  "categories": {
+    "all": "All",
+    "news": {
+      "matukio": "Events",
+      "matangazo": "Announcements",
+      "miradi": "Projects",
+      "vijana": "Youth",
+      "jamii": "Community",
+      "teknolojia": "Technology"
+    },
+    "events": {
+      "ibada": "Service",
+      "programu": "Programme",
+      "maalum": "Special",
+      "mkutano": "Meeting"
+    },
+    "programs": {
+      "kanisa": "Church",
+      "vijana": "Youth (JUWATA)",
+      "wanawake": "Women (UMKV)",
+      "watoto": "Children",
+      "jamii": "Community and Development"
+    },
+    "gallery": {
+      "matukio": "Events",
+      "ibada": "Worship",
+      "vijana": "Youth",
+      "miradi": "Projects",
+      "sinodi": "Synod"
+    }
   }
 }

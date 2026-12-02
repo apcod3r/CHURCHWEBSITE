@@ -6,7 +6,9 @@ import {
   ArrowRight, Play,
   Users, MapPin, Clock
 } from 'lucide-react'
-import { useNews, useEvents, usePrograms, useHeroSettings, useBranches, useSiteSettings } from '../../hooks/useContent'
+import { useNews, useEvents, usePrograms, useHeroSettings, useBranches, useSiteSettings, useGallery } from '../../hooks/useContent'
+import { useCategoryLabel } from '../../hooks/useCategoryLabel'
+import { pickIntroTiles } from '../../utils/introTiles'
 import { parseCount } from '../../utils/siteSettings'
 import { l } from '../../utils/lang'
 import { preview } from '../../utils/richText'
@@ -45,6 +47,9 @@ export default function Home() {
   const { data: eventData } = useEvents({ page: 1, per_page: 3, upcoming: true })
   const { data: branchData } = useBranches({ page: 1, per_page: 1 })
   const { data: settingsData } = useSiteSettings()
+  const { data: galleryData } = useGallery({ page: 1, per_page: 12 })
+  const catLabel = useCategoryLabel()
+  const introTiles = pickIntroTiles((galleryData?.items ?? []) as Record<string, unknown>[])
 
   // Real figures: counts from the database, years since the first missionaries (1891),
   // members as typed in Mipangilio. A figure that is 0 or missing is not shown.
@@ -80,7 +85,7 @@ export default function Home() {
       <section className="py-20 bg-section-gradient">
         <div className="section-container">
           <SectionHeader
-            tag="Habari"
+            tag={t('pages:home.tags.news')}
             title={t('pages:home.latestNews')}
             subtitle={t('pages:home.latestNewsSubtitle')}
           />
@@ -155,25 +160,33 @@ export default function Home() {
               transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
               className="grid grid-cols-2 gap-4"
             >
-              {['Historia', 'Ibada', 'Jamii', 'Vijana'].map((label, i) => (
+              {introTiles.map(({ key, image }, i) => (
                 <motion.div
-                  key={label}
+                  key={key}
                   whileHover={{ scale: 1.03, rotate: i % 2 === 0 ? 1 : -1 }}
                   transition={{ duration: 0.3 }}
-                  className={`relative overflow-hidden rounded-2xl ${i === 0 ? 'row-span-2' : ''}`}
-                  style={{ aspectRatio: i === 0 ? '1/2' : '1/1' }}
+                  className="relative overflow-hidden rounded-2xl"
+                  style={{ aspectRatio: '1/1' }}
                 >
-                  <div className="absolute inset-0 bg-card-gradient" />
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="text-2xl font-bold text-white/20" style={{ fontFamily: 'var(--font-display)' }}>
-                      {label}
-                    </span>
-                  </div>
-                  <div className="absolute bottom-3 left-3 right-3">
-                    <div className="glass rounded-lg px-3 py-1.5 text-xs font-medium text-white">
-                      {label}
+                  <Link to="/media/gallery" className="absolute inset-0 block">
+                    {image ? (
+                      <img loading="lazy" src={image} alt="" className="absolute inset-0 w-full h-full object-cover" />
+                    ) : (
+                      <>
+                        <div className="absolute inset-0 bg-card-gradient" />
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <span className="text-2xl font-bold text-white/20" style={{ fontFamily: 'var(--font-display)' }}>
+                            {t(`pages:home.tiles.${key}`)}
+                          </span>
+                        </div>
+                      </>
+                    )}
+                    <div className="absolute bottom-3 left-3 right-3">
+                      <div className="glass rounded-lg px-3 py-1.5 text-xs font-medium text-white">
+                        {t(`pages:home.tiles.${key}`)}
+                      </div>
                     </div>
-                  </div>
+                  </Link>
                 </motion.div>
               ))}
             </motion.div>
@@ -185,7 +198,7 @@ export default function Home() {
       <section className="py-20 bg-section-gradient">
         <div className="section-container">
           <SectionHeader
-            tag="Programu"
+            tag={t('pages:home.tags.programs')}
             title={t('pages:home.programs')}
             subtitle={t('pages:home.programsSubtitle')}
             centered
@@ -213,7 +226,7 @@ export default function Home() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   </div>
                   <div className="p-5">
-                    <div className="tag mb-3">{prog.category as string}</div>
+                    <div className="tag mb-3">{catLabel('programs', prog.category)}</div>
                     <h3 className="text-white font-semibold text-lg mb-2" style={{ fontFamily: 'var(--font-display)' }}>
                       {l(prog, 'title', lang)}
                     </h3>
@@ -245,7 +258,7 @@ export default function Home() {
       <section style={{ backgroundColor: 'var(--color-primary-900)' }} className="py-20">
         <div className="section-container">
           <SectionHeader
-            tag="Matukio"
+            tag={t('pages:home.tags.events')}
             title={t('pages:home.upcoming')}
             subtitle={t('pages:home.upcomingSubtitle')}
           />
@@ -269,10 +282,10 @@ export default function Home() {
                           {new Date(event.date as string).getDate()}
                         </div>
                         <div className="text-xs uppercase tracking-wider" style={{ color: 'var(--color-accent-400)' }}>
-                          {new Date(event.date as string).toLocaleString('sw', { month: 'short' })}
+                          {new Date(event.date as string).toLocaleString(lang === 'en' ? 'en-GB' : 'sw', { month: 'short' })}
                         </div>
                       </div>
-                      <span className="tag">{event.category as string}</span>
+                      <span className="tag">{catLabel('events', event.category)}</span>
                     </div>
                     <h3 className="text-white font-semibold text-base mb-2">{l(event, 'title', lang)}</h3>
                     <p className="text-sm mb-4" style={{ color: 'var(--color-muted)' }}>
@@ -362,6 +375,7 @@ function SectionHeader({ tag, title, subtitle, centered = false }: {
 
 function NewsCard({ item, lang, index }: { item: Record<string, unknown>; lang: string; index: number }) {
   const { t } = useTranslation('common')
+  const catLabel = useCategoryLabel()
   return (
     <motion.article
       variants={fadeUpVariant}
@@ -377,12 +391,12 @@ function NewsCard({ item, lang, index }: { item: Record<string, unknown>; lang: 
             <img loading="lazy" src={item.image as string} alt="" className="w-full h-full object-cover" />
           ) : (
             <span className="text-white/20 font-bold text-xl" style={{ fontFamily: 'var(--font-display)' }}>
-              {item.category as string}
+              {catLabel('news', item.category)}
             </span>
           )}
           {!!item.featured && (
             <div className="absolute top-3 left-3">
-              <span className="badge-live text-[10px]">{(item.category as string)?.toUpperCase()}</span>
+              <span className="badge-live text-[10px]">{catLabel('news', item.category).toUpperCase()}</span>
             </div>
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
@@ -394,7 +408,7 @@ function NewsCard({ item, lang, index }: { item: Record<string, unknown>; lang: 
 
         <div className="p-5">
           <div className="flex items-center gap-2 mb-3">
-            <span className="tag">{item.category as string}</span>
+            <span className="tag">{catLabel('news', item.category)}</span>
             <span className="text-xs" style={{ color: 'var(--color-surface-500)' }}>
               {item.published_at
                 ? new Date(item.published_at as string).toLocaleDateString('sw-KE')

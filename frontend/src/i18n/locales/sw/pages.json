@@ -28,6 +28,17 @@
       "mission": "Dhamira",
       "vision": "Maono",
       "fullHistory": "Historia Kamili"
+    },
+    "tiles": {
+      "history": "Historia",
+      "worship": "Ibada",
+      "community": "Jamii",
+      "youth": "Vijana"
+    },
+    "tags": {
+      "news": "Habari",
+      "programs": "Programu",
+      "events": "Matukio"
     }
   },
   "history": {

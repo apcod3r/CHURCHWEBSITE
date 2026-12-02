@@ -28,6 +28,17 @@
       "mission": "Mission",
       "vision": "Vision",
       "fullHistory": "Full History"
+    },
+    "tiles": {
+      "history": "History",
+      "worship": "Worship",
+      "community": "Community",
+      "youth": "Youth"
+    },
+    "tags": {
+      "news": "News",
+      "programs": "Programs",
+      "events": "Events"
     }
   },
   "history": {

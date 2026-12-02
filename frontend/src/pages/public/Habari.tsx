@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useCategoryLabel } from '../../hooks/useCategoryLabel'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { Search, ArrowRight, Calendar } from 'lucide-react'
@@ -12,6 +13,7 @@ const PER_PAGE = 12
 
 export default function Habari() {
   const { t, i18n } = useTranslation(['common', 'pages'])
+  const catLabel = useCategoryLabel()
   const lang = i18n.language
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('Zote')
@@ -90,7 +92,7 @@ export default function Habari() {
                     </div>
                   </div>
                   <div className="p-8 flex flex-col justify-center">
-                    <span className="tag mb-4">{featured.category as string}</span>
+                    <span className="tag mb-4">{catLabel('news', featured.category)}</span>
                     <h2 className="text-2xl font-bold text-white mb-3 group-hover:text-accent-400 transition-colors"
                       style={{ fontFamily: 'var(--font-display)' }}>
                       {l(featured, 'title', lang)}
@@ -156,7 +158,7 @@ export default function Habari() {
                     color: 'var(--color-muted)',
                   }}
                 >
-                  {cat}
+                  {cat === 'Zote' ? t('common:categories.all') : catLabel('news', cat)}
                 </button>
               ))}
             </div>
@@ -202,14 +204,14 @@ export default function Habari() {
                           <img loading="lazy" src={item.image as string} alt="" className="w-full h-full object-cover" />
                         ) : (
                           <span className="text-white/20 font-bold text-xl" style={{ fontFamily: 'var(--font-display)' }}>
-                            {item.category as string}
+                            {catLabel('news', item.category)}
                           </span>
                         )}
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                       </div>
                       <div className="p-5">
                         <div className="flex items-center gap-2 mb-3">
-                          <span className="tag">{item.category as string}</span>
+                          <span className="tag">{catLabel('news', item.category)}</span>
                           <span className="text-xs" style={{ color: 'var(--color-surface-500)' }}>
                             {item.published_at
                               ? new Date(item.published_at as string).toLocaleDateString('sw-KE')

@@ -76,11 +76,44 @@
     "play": "Cheza",
     "pause": "Simamisha",
     "volume": "Sauti",
-    "toggleMenu": "Fungua au funga menyu"
+    "toggleMenu": "Fungua au funga menyu",
+    "photoCount_one": "picha {{count}}",
+    "photoCount_other": "picha {{count}}"
   },
   "whatsapp": {
     "title": "Kanisa Support",
     "welcome": "Karibu! Tutakusaidia haraka iwezekanavyo.",
     "start": "Anza Mazungumzo"
+  },
+  "categories": {
+    "all": "Zote",
+    "news": {
+      "matukio": "Matukio",
+      "matangazo": "Matangazo",
+      "miradi": "Miradi",
+      "vijana": "Vijana",
+      "jamii": "Jamii",
+      "teknolojia": "Teknolojia"
+    },
+    "events": {
+      "ibada": "Ibada",
+      "programu": "Programu",
+      "maalum": "Maalum",
+      "mkutano": "Mkutano"
+    },
+    "programs": {
+      "kanisa": "Kanisa",
+      "vijana": "Vijana (JUWATA)",
+      "wanawake": "Wanawake (UMKV)",
+      "watoto": "Watoto",
+      "jamii": "Jamii na Maendeleo"
+    },
+    "gallery": {
+      "matukio": "Matukio",
+      "ibada": "Ibada",
+      "vijana": "Vijana",
+      "miradi": "Miradi",
+      "sinodi": "Sinodi"
+    }
   }
 }
